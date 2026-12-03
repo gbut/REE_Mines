@@ -188,12 +188,14 @@ def parse_mw(text):
 
 def parse_bvc(text, prev):
     rows = list(csv.reader(io.StringIO(text)))
-    head = [h.strip().lower() for h in rows[0]]
-    if not (len(head) >= 6 and head[1] == "title" and head[5] == "link"):
-        raise SystemExit(f"BVC Archive: unexpected columns {rows[0]}")
+    # The column header row (Date, Title, Source, Author, Notes, Link) may sit below a note row, so look for it.
+    is_head = lambda r: len(r) >= 6 and r[1].strip().lower() == "title" and r[5].strip().lower() == "link"
+    h = next((i for i, r in enumerate(rows[:20]) if is_head(r)), None)
+    if h is None:
+        raise SystemExit(f"BVC Archive: no Date/Title/.../Link header row in the first 20 rows; first row was {rows[0] if rows else []}")
     snap_date = {r[5]: r[0] for r in prev if r[0]}
     sec, kept = None, []
-    for r in rows[1:]:
+    for r in rows[h + 1:]:
         r = (r + [""] * 6)[:6]
         if r[0].strip() and not any(x.strip() for x in r[1:]):
             sec = r[0].strip()
