@@ -202,7 +202,7 @@ code{font-size:12px;overflow-wrap:anywhere}
   <p class="small">The two layers overlap heavily: Stimson credits Myanmar Witness for many Kachin points, and <b id="ovl"></b> of the <span id="nM2">–</span> Myanmar Witness sites sit within 300 m of a Stimson point. Each detail card names the nearest point in the other layer, so you can compare them.</p>
   <h2>Live data status</h2>
   <ul class="small" id="dsrc"></ul>
-  <p class="small">Each time the page opens, it fetches the latest Stimson sheet rows, the Myanmar Witness layer, the BVC Archive sheet and the Reports list. If a source can't be reached, the page uses the copy saved inside it. A Stimson site's ID is its row number in Stimson's sheet (S0634 is row 634), so it stays the same when Stimson edits that row or others. IDs move only if Stimson inserts or deletes rows above it; the change list below records when that happens.</p>
+  <p class="small">Each time the page opens, it fetches the latest Stimson sheet rows, the Myanmar Witness layer and the Reports list. If a source can't be reached, the page uses the copy saved inside it. The BVC Archive sheet is private; the page shows a copy of its Articles and Reports section, refreshed weekly. A Stimson site's ID is its row number in Stimson's sheet (S0634 is row 634), so it stays the same when Stimson edits that row or others. IDs move only if Stimson inserts or deletes rows above it; the change list below records when that happens.</p>
   <h2>Changes to Stimson's rows</h2>
   <p class="small" id="chgNote"></p>
   <div id="chgList"></div>
@@ -304,7 +304,6 @@ function renderCounts(){const t=id=>document.getElementById(id);
 
 /* ---------- live sources ---------- */
 const STIMSON_SHEET="1bfGeMKv3piuMtmnJJq_XW3cBwVwtYISSjX1o4jqRLZE",STIMSON_GID="1355866538";
-const BVC_SHEET="1QNfqAaXdOlTA9PiWYg-fo8wqJ8dhZYWQytxXUMHMNPg",BVC_GID="0";
 const MW_URL="https://services-eu1.arcgis.com/06WOSMGHsCnaFyMp/arcgis/rest/services/rare_earth_arcgis_data_view/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=5000&f=json";
 const gviz=(id,gid,q)=>`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=1&gid=${gid}&tq=${encodeURIComponent(q)}&_=${Date.now()}`;
 function parseCSV(s){const rows=[];let row=[],f="",q=false;for(let i=0;i<s.length;i++){const c=s[i];
@@ -526,20 +525,9 @@ function fillArcFilters(){const s=arSrc.value,y=arYr.value;
 fillArcFilters();
 const normDate=v=>{v=(v||"").trim();if(!v)return"";if(/^\d{4}-\d{2}-\d{2}/.test(v))return v.slice(0,10);if(/^\d{4}(-\d{2})?$/.test(v))return v;
  let m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)return `${m[3]}-${m[1].padStart(2,"0")}-${m[2].padStart(2,"0")}`;const t=Date.parse(v);return isNaN(t)?v:new Date(t).toISOString().slice(0,10)};
-/* The BVC sheet is read through Google's CSV export (columns A–F only). Unlike the gviz endpoint, it keeps the section header rows
-   ("Articles and Reports", "Social Media") and dates exactly as typed. Only rows under "Articles and Reports" are shown. */
-const BVC_SECTION=/^articles and reports$/i;
-async function liveArchive(){const rows=parseCSV(await getText(`https://docs.google.com/spreadsheets/d/${BVC_SHEET}/export?format=csv&gid=${BVC_GID}&range=A1:F5000&_=${Date.now()}`));const h=rows.shift().map(x=>x.trim().toLowerCase());
- if(!(h[1]==="title"&&h[5]==="link"))throw Error("unexpected columns: "+h.join("|"));
- let sec=null;const kept=[];
- for(const r of rows){const isHead=(r[0]||"").trim()&&!r.slice(1).some(x=>(x||"").trim());
-  if(isHead){sec=r[0].trim();continue}if(sec&&BVC_SECTION.test(sec))kept.push(r)}
- if(sec===null)throw Error("no section headers found");
- rows.length=0;rows.push(...kept);
- const snapDate=Object.fromEntries(ARC.filter(r=>r[0]).map(r=>[r[5],r[0]]));
- const out=rows.filter(r=>r.length>=6&&r[1].trim()&&r[5].trim()).map(r=>{const c=x=>(x||"").replace(/\s+/g," ").trim();const link=c(r[5]);
-  return [normDate(r[0])||snapDate[link]||"",c(r[1]),c(r[2]),c(r[3]),c(r[4]),link]});
- if(out.length<10)throw Error("only "+out.length+" rows");return out.sort((a,b)=>(b[0]||"0").localeCompare(a[0]||"0"))}
+/* The BVC Archive sheet is private (shared only with named people), so the page never requests it. It shows only the
+   "Articles and Reports" rows saved in src/data/archive_snapshot.json, which scripts/refresh_data.py refreshes with
+   authorised access. The "Social Media" section is never published. */
 function renderArc(){const q=arQ.value.trim().toLowerCase(),s=arSrc.value,y=arYr.value;
  const list=A.filter(x=>(!s||x.s===s)&&(!y||x.y===y)&&(!q||(x.t+" "+x.s+" "+x.a+" "+x.n).toLowerCase().includes(q)));
  document.getElementById("arN").textContent=`${list.length} of ${A.length} items.`;
@@ -564,13 +552,13 @@ const b=L.latLngBounds(ALL.map(p=>[p.la,p.lo]));map.fitBounds(b.pad(.08));
 /* ---------- load the latest data ---------- */
 const stamp=()=>new Date().toLocaleString([], {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
 const status={};const SNAP_DATE="{{SNAPSHOT_DATE}}";
-function showStatus(){const part=(k,lab)=>status[k]==="live"?`${lab}: live`:status[k]==="snap"?`${lab}: saved copy (${SNAP_DATE})`:`${lab}: loading…`;
+function showStatus(){const part=(k,lab)=>status[k]==="copy"?`${lab}: copy of ${SNAP_DATE}`:status[k]==="live"?`${lab}: live`:status[k]==="snap"?`${lab}: saved copy (${SNAP_DATE})`:`${lab}: loading…`;
  document.getElementById("dstat").textContent=[part("s","Stimson"),part("m","Myanmar Witness"),part("a","BVC Archive"),part("r","Reports")].join(" · ")+(Object.values(status).includes("live")?` · checked ${stamp()}`:"");
- document.getElementById("dsrc").innerHTML=Object.entries({s:"Stimson sheet",m:"Myanmar Witness ArcGIS layer",a:"BVC Archive sheet",r:"reports.json"}).map(([k,l])=>`<li>${l}: <b>${status[k]==="live"?"loaded live":status[k]==="snap"?"unavailable, using the copy saved "+SNAP_DATE:"loading"}</b>${status.err&&status.err[k]?` <span class="small">(${esc(status.err[k])})</span>`:""}</li>`).join("")}
+ document.getElementById("dsrc").innerHTML=Object.entries({s:"Stimson sheet",m:"Myanmar Witness ArcGIS layer",a:"BVC Archive",r:"reports.json"}).map(([k,l])=>`<li>${l}: <b>${status[k]==="copy"?"published copy of the Articles and Reports section, taken "+SNAP_DATE+" (the sheet itself is private)":status[k]==="live"?"loaded live":status[k]==="snap"?"unavailable, using the copy saved "+SNAP_DATE:"loading"}</b>${status.err&&status.err[k]?` <span class="small">(${esc(status.err[k])})</span>`:""}</li>`).join("")}
 status.err={};
 (async()=>{
  const getJSON=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()});
- const [rs,rm,ra,rr,rc]=await Promise.allSettled([liveStimson(),liveMW(),liveArchive(),getJSON("reports.json"),getJSON("changes.json")]);
+ const [rs,rm,rr,rc]=await Promise.allSettled([liveStimson(),liveMW(),getJSON("reports.json"),getJSON("changes.json")]);
  if(rc.status==="fulfilled"&&rc.value&&Array.isArray(rc.value.changes))indexChanges(rc.value);
  if(rs.status==="fulfilled"||rm.status==="fulfilled"){
   if(rs.status==="fulfilled")S=rs.value;if(rm.status==="fulfilled")M=rm.value;
@@ -579,9 +567,9 @@ status.err={};
   document.getElementById("ovl").textContent=M.filter(m=>m.nd<300).length;
   const sel=st.sel;st.sel=null;buildMarkers();fillBasins();fillSubs();setYears();syncY();renderAreas();renderCounts();if(sel&&byId[sel]&&det.classList.contains("on"))select(sel,false)}
  status.s=rs.status==="fulfilled"?"live":"snap";status.m=rm.status==="fulfilled"?"live":"snap";
- if(ra.status==="fulfilled"){A=ra.value.map(toArc);fillArcFilters();renderArc()}status.a=ra.status==="fulfilled"?"live":"snap";
+ status.a="copy";
  if(rr.status==="fulfilled"&&Array.isArray(rr.value)&&rr.value.length)renderReports(rr.value);status.r=rr.status==="fulfilled"?"live":"snap";
- [["s",rs],["m",rm],["a",ra],["r",rr]].forEach(([k,r])=>{if(r.status==="rejected")status.err[k]=String(r.reason&&r.reason.message||r.reason)});
+ [["s",rs],["m",rm],["r",rr]].forEach(([k,r])=>{if(r.status==="rejected")status.err[k]=String(r.reason&&r.reason.message||r.reason)});
  renderChanges();showStatus()})();
 }
 </script>

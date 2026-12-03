@@ -3,6 +3,7 @@
 
 Run by .github/workflows/refresh-data.yml every week (and on demand). It:
   1. fetches the Stimson sheet, the Myanmar Witness ArcGIS layer and the BVC Archive sheet;
+     the BVC sheet is private, so it is read with a Google service account (see below) or skipped;
   2. rewrites src/data/sites_snapshot.json, src/data/archive_snapshot.json and src/data/snapshot.json;
   3. compares the new Stimson rows with the previous saved copy and appends any differences to changes.json;
   4. leaves build.py to the workflow, which rebuilds index.html.
@@ -10,8 +11,14 @@ Run by .github/workflows/refresh-data.yml every week (and on demand). It:
 Stimson site IDs are the sheet row number: S0634 is row 634 of the sheet (the header is row 1).
 They stay put when a row is edited or re-tagged, and only move if Stimson deletes or inserts rows above.
 
+The BVC Archive sheet is shared only with named accounts. To read it, share it (Viewer) with a Google service
+account and put that account's JSON key in the GOOGLE_SERVICE_ACCOUNT_JSON environment variable (a GitHub
+Actions secret of the same name). Without the key, the BVC step is skipped and the saved copy is kept as it is.
+Only rows under the "Articles and Reports" header are ever written; "Social Media" rows are never saved.
+
 Usage:
   python3 scripts/refresh_data.py                  # live fetch
+  python3 scripts/refresh_data.py --bvc FILE       # read the BVC sheet's CSV (columns A-F) from FILE instead
   python3 scripts/refresh_data.py --from DIR       # read stimson.csv, mw.json, bvc.csv from DIR (testing)
   python3 scripts/refresh_data.py --date 2026-12-01
 """
@@ -37,6 +44,26 @@ MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "ju
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "REE_Mines data refresh (github.com/gbut/REE_Mines)"})
     with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read().decode("utf-8-sig")
+
+
+def get_private_sheet(url):
+    """Fetch a private Google Sheet export with the service account key in GOOGLE_SERVICE_ACCOUNT_JSON.
+    Returns None when no key is configured."""
+    import os
+    key = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
+    if not key:
+        return None
+    from google.oauth2 import service_account          # pip install google-auth requests
+    from google.auth.transport.requests import Request
+    creds = service_account.Credentials.from_service_account_info(
+        json.loads(key), scopes=["https://www.googleapis.com/auth/drive.readonly"])
+    creds.refresh(Request())
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {creds.token}",
+                                               "User-Agent": "REE_Mines data refresh (github.com/gbut/REE_Mines)"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        if "text/csv" not in r.headers.get("Content-Type", ""):
+            raise SystemExit("BVC Archive: the export did not return CSV; is the sheet shared with the service account?")
         return r.read().decode("utf-8-sig")
 
 
@@ -258,6 +285,7 @@ def main():
     args = sys.argv[1:]
     date = args[args.index("--date") + 1] if "--date" in args else datetime.date.today().isoformat()
     src_dir = pathlib.Path(args[args.index("--from") + 1]) if "--from" in args else None
+    bvc_file = pathlib.Path(args[args.index("--bvc") + 1]) if "--bvc" in args else None
 
     prev = json.loads((DATA / "sites_snapshot.json").read_text(encoding="utf-8"))
     prev_arc = json.loads((DATA / "archive_snapshot.json").read_text(encoding="utf-8"))
@@ -270,11 +298,16 @@ def main():
         except Exception as e:  # export blocked: gviz "select *" keeps every row in sheet order
             print(f"Stimson CSV export failed ({e}); using gviz select *", file=sys.stderr)
             st_text, how = get(STIMSON_GVIZ), "gviz"
-        mw_text, bvc_text = get(MW_URL), get(BVC_EXPORT)
+        mw_text = get(MW_URL)
+        bvc_text = bvc_file.read_text(encoding="utf-8-sig") if bvc_file else get_private_sheet(BVC_EXPORT)
 
     S, total = parse_stimson(st_text)
     M = parse_mw(mw_text)
-    A = parse_bvc(bvc_text, prev_arc)
+    if bvc_text is None:
+        print("BVC Archive: no GOOGLE_SERVICE_ACCOUNT_JSON key, so the private sheet was not read; keeping the saved copy.")
+        A = prev_arc
+    else:
+        A = parse_bvc(bvc_text, prev_arc)
     if len(M) < 50:
         raise SystemExit(f"Myanmar Witness layer: only {len(M)} sites")
 

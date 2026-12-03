@@ -24,7 +24,7 @@ The page loads each source live every time it opens. If a source can't be reache
 |---|---|---|
 | Stimson mine points | Stimson Center "Mining in Southeast Asia" Google Sheet, filtered to `Country = Myanmar` and `Metal = Rare Earth` | Copy refreshed weekly |
 | Myanmar Witness points | Myanmar Witness / CIR public ArcGIS layer | Copy refreshed weekly |
-| BVC Archive | BVC "REE Mines – Archive" Google Sheet, read through its CSV export (columns A–F: Date, Title, Source, Author, Notes, Link). Only rows under the **Articles and Reports** header row are shown; rows under **Social Media** are left out. | Copy refreshed weekly |
+| BVC Archive | Not loaded live. The BVC "REE Mines – Archive" Google Sheet is private (shared only with named people). The page shows a copy of its **Articles and Reports** section (Date, Title, Source, Author, Notes, Link). The **Social Media** section is never published. | Copy refreshed weekly by an authorised reader |
 | Reports | `reports.json` in this repository | Copy saved inside `index.html` |
 
 Notes on the live sources:
@@ -32,7 +32,7 @@ Notes on the live sources:
 - **Stimson site IDs** are the row number in Stimson's sheet (S0634 is row 634). Edits to a row, or to other rows, don't change them; only inserting or deleting rows above does, and the change log records that.
 - **Stimson changes:** Stimson's own "Last Updated" column is shown on each site card and can be filtered on. Each week the sheet is also compared with the previous saved copy, and any additions, removals or edited values are listed in the **Data** tab.
 - **BVC Archive sections:** a section header is a row with text in column A and nothing in columns B–F. Every row after a header belongs to that section until the next header. Dates are shown as typed (full dates, `YYYY-MM` or a bare year).
-- **BVC Archive changes** appear on the next page load, usually within a few minutes of the edit.
+- **BVC Archive changes** appear after the next weekly refresh. The refresh reads the private sheet with a Google service account. The service account's JSON key is stored as the `GOOGLE_SERVICE_ACCOUNT_JSON` repository secret, and the sheet is shared with that account as Viewer. Without the secret, the archive copy stays as it is.
 
 ## `reports.json` format
 
