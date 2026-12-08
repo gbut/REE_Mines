@@ -18,7 +18,7 @@ This repository holds a single-page satellite-map dashboard of in-situ leach rar
 | `reports.json` | Claude's finds. Shown in the **Reports & Articles** tab, merged with the BVC Archive items, newest first, each tagged "✦ Found by Claude"; the tab can filter by origin. The header stat tile shows the total number of reports & articles and how many are new (published, or added by Claude, in the last 30 days). **Page text calls the BVC Archive items "manually collected"; it never names the BVC Archive and never mentions social media.** The page fetches it live; a copy is also embedded at build time. |
 | `changes.json` | Stimson change log, written by `scripts/refresh_data.py`. The page fetches it live; a copy is also embedded at build time. |
 | `scripts/refresh_data.py` | Fetches all three sources (the BVC sheet only with a service account key, or from `--bvc FILE`), rewrites the saved copies in `src/data/`, and appends Stimson differences to `changes.json`. `--from DIR` reads `stimson.csv`, `mw.json`, `bvc.csv` from a folder for testing. |
-| `.github/workflows/refresh-data.yml` | Runs the refresh script (with the `GOOGLE_SERVICE_ACCOUNT_JSON` secret for the private BVC sheet), then `build.py`, every Sunday at 15:17 UTC, on manual dispatch, and on any push that changes the script or workflow. Commits to `main` if anything changed. |
+| `.github/workflows/refresh-data.yml` | Runs the refresh script (with the `GOOGLE_SERVICE_ACCOUNT_JSON` secret for the private BVC sheet), then `build.py`, every day at 15:17 UTC (after the daily Reports task), on manual dispatch, and on any push that changes the script or workflow. Commits to `main` if anything changed. |
 | `build.py` | Builds `index.html`. Run `python3 build.py --check` to confirm the built file is current. |
 
 ## Workflow for any change
@@ -30,14 +30,14 @@ This repository holds a single-page satellite-map dashboard of in-situ leach rar
 
 ## Data sources
 
-The page loads each source live on every visit, and falls back to its embedded copy if the request fails. The header's **Run all updates** button repeats that load (plus `changes.json`, `src/data/archive_snapshot.json` and `src/data/snapshot.json`) without a page reload, and shows the last update time in the viewer's local time zone. It can't start the GitHub workflow or the Reports task: a public page can't hold a token.
+The page loads each source on every visit (plus `changes.json`, `src/data/archive_snapshot.json` and `src/data/snapshot.json`), and falls back to its embedded copy if a request fails. Only Stimson and Myanmar Witness are truly live. Reports & Articles change once a day, so the header status reads "Reports & Articles: updated daily (last <snapshot.json `updated`, in the viewer's time zone>)". The header's "Last update" line shows when this page load fetched the data. (A "Run all updates" button was removed on 8 Dec 2026: it only repeated the page-load fetch.)
 
 | Data | Live request (made from the browser; all allow CORS) | Rules |
 |---|---|---|
 | Stimson sites | Google Sheet `1bfGeMKv3piuMtmnJJq_XW3cBwVwtYISSjX1o4jqRLZE`, gid `1355866538`. The **whole sheet** is read (CSV export; fallback gviz `select *`, which keeps sheet order) and filtered to `Country = Myanmar` and `Metal = Rare Earth` in the browser. Columns are found by header name. | Only Burma rare earth rows; never show other countries or metals. **Site ID = sheet row number** (`S0634` = row 634; header is row 1), so edits or re-tagging of other rows don't move IDs. Points are split into layers by the credited Source. Column K "Last Updated" is shown on cards and in the Updates filter. |
 | Myanmar Witness (CIR) / Mizzima sites | ArcGIS `services-eu1.arcgis.com/06WOSMGHsCnaFyMp/arcgis/rest/services/rare_earth_arcgis_data_view/FeatureServer/0/query` | Layer is **off by default**, including after "Reset filters". |
 | BVC Archive | **Not loaded by the page.** The sheet `1QNfqAaXdOlTA9PiWYg-fo8wqJ8dhZYWQytxXUMHMNPg` (gid `0`) is **private**, shared only with named accounts (since 3 Dec 2026). The page shows only `src/data/archive_snapshot.json`. `scripts/refresh_data.py` reads the sheet's CSV export (`/export?format=csv&gid=0&range=A1:F5000`) with the service account key in the `GOOGLE_SERVICE_ACCOUNT_JSON` secret. Without the key, it keeps the copy unchanged. A Claude session that can read the sheet (for example through the Google Sheets connector) can save it as CSV and run `python3 scripts/refresh_data.py --bvc FILE`. | Columns A–F only: Date, Title, Source, Author, Notes, Link. Publish **only rows under the "Articles and Reports" header row**. Never commit, embed or fetch-in-browser the "Social Media" section. A header row has text in A and nothing in B–F. Never make the sheet public again, and never write to it. |
-| Reports | `reports.json` in this repository | Claude's own finds. Must not repeat anything in the BVC Archive, including reposts of the same story. The weekly task checks against `archive_snapshot.json`, since it can't read the private sheet. |
+| Reports | `reports.json` in this repository | Claude's own finds. Must not repeat anything in the BVC Archive, including reposts of the same story. The daily task checks against `archive_snapshot.json`, since it can't read the private sheet. |
 
 Calculated in the browser: the "near China border" flag and the nearest site in the other dataset.
 - **Border flag:** the distance in km beyond the Natural Earth 1:10m Myanmar outline. Points are kept and flagged, not dropped, because every source records them in Kachin.
@@ -70,7 +70,7 @@ The file is an object with these keys:
 
 ## Refreshing the saved copies and the change log
 
-The GitHub Actions workflow does this weekly; don't hand-edit `src/data/` snapshots or `changes.json`.
+The GitHub Actions workflow does this daily; don't hand-edit `src/data/` snapshots or `changes.json`.
 - The cloud sandbox's shell can't reach docs.google.com or arcgis.com, so run the script there only with `--from` and mock files.
 - The comparison matches rows by ID and coordinates first, then by identical coordinates under a different ID (reported once per run as `renumbered`, with `[old, new]` pairs), then by ID (`edited`); the rest are `added` or `removed`.
 - If the previous snapshot is older than format 2, the run records a `baseline` date and no changes.
@@ -86,10 +86,10 @@ The GitHub Actions workflow does this weekly; don't hand-edit `src/data/` snapsh
 
 ## Scheduled task
 
-**"Weekly Burma rare earth Reports update"** (`trig_01Rx5LmXAn8tULbeHqySTgLB`)
-- Runs Mondays at 1:23 pm America/Los_Angeles, in the cloud.
+**"Daily Burma rare earth Reports update"** (`trig_01Rx5LmXAn8tULbeHqySTgLB`)
+- Runs daily at 5:23 am America/Los_Angeles, in the cloud, before the 15:17 UTC refresh workflow (so the refresh time covers both).
 - Searches for new reporting, de-duplicates against `reports.json` and `src/data/archive_snapshot.json` (the published Articles and Reports copy), appends to `reports.json`, and pushes to `main`. There's no review step, by the owner's choice.
-- It edits only `reports.json`. It doesn't need to run `build.py`, because the page fetches `reports.json` live. The embedded fallback copy catches up at the next build.
+- It edits only `reports.json`. It doesn't need to run `build.py`, because the page fetches `reports.json` live. The embedded fallback copy catches up at the next daily build.
 
 ## Commits
 

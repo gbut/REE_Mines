@@ -1,10 +1,10 @@
-# Weekly refresh of the saved data copies, plus the Stimson change log (changes.json).
+# Daily refresh of the saved data copies, plus the Stimson change log (changes.json).
 # The live page doesn't depend on this; it keeps the fallback copies current and records what Stimson changed.
 name: Refresh saved data
 
 on:
   schedule:
-    - cron: "17 15 * * 0"   # Sundays 15:17 UTC (Sunday morning in California), away from the Monday Reports task
+    - cron: "17 15 * * *"   # Daily 15:17 UTC (7:17 am PST), after the daily Reports task (5:23 am Pacific)
   workflow_dispatch:
   push:
     branches: [main]

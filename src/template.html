@@ -118,8 +118,7 @@ code{font-size:12px;overflow-wrap:anywhere}
   <h1>Rare earth mining in Burma (Myanmar)</h1>
   <p class="sub">In-situ leach rare earth mines identified from satellite imagery in Kachin and Shan states. Click any point for details.</p>
   <div class="upd">
-   <button class="btn" id="runUpd" type="button" title="Reload the Stimson sheet, the Myanmar Witness layer, the change log, and all reports and articles">↻ Run all updates</button>
-   <div aria-live="polite"><div id="lastUpd">Last update: loading…</div><div class="small" id="snapUpd"></div></div>
+   <div aria-live="polite"><div id="lastUpd">Last update: loading…</div></div>
   </div>
   <p class="small" id="dstat" style="margin:6px 0 0">Loading the latest data…</p>
   <div class="kpis">
@@ -181,7 +180,7 @@ code{font-size:12px;overflow-wrap:anywhere}
    <option value="lu">Any Stimson “Last Updated” date</option>
    <option value="chg">Changed since this dashboard began tracking</option>
   </select>
-  <p class="small">“Last Updated” is the date Stimson enters in its sheet. It doesn't say what changed. “Changed since tracking began” comes from the weekly comparison of the sheet with the previous saved copy; the Data tab lists those changes.</p>
+  <p class="small">“Last Updated” is the date Stimson enters in its sheet. It doesn't say what changed. “Changed since tracking began” comes from the daily comparison of the sheet with the previous saved copy; the Data tab lists those changes.</p>
   <h2>Border proximity</h2>
   <label class="chk"><input type="checkbox" id="nbOnly"> Show only points flagged near the China border</label>
   <p class="small">Points that fall up to 4 km on the Chinese side of the coarse Natural Earth border line are kept (every source records them in Kachin State) but flagged.</p>
@@ -194,7 +193,7 @@ code{font-size:12px;overflow-wrap:anywhere}
 
  <section class="tab" id="t-archive">
   <h2>Reports &amp; Articles</h2>
-  <p class="small">Reporting, research and datasets on rare earth mining in Burma, newest first. Most items were collected manually. Items tagged <span class="tag claude">✦ Found by Claude</span> were found automatically by Claude's searches of recent reporting (now weekly). Items tagged <span class="tag new">New</span> were published or added in the last 30 days.</p>
+  <p class="small">Reporting, research and datasets on rare earth mining in Burma, newest first. Most items were collected manually. Items tagged <span class="tag claude">✦ Found by Claude</span> were found automatically by Claude's daily search of recent reporting. Items tagged <span class="tag new">New</span> were published or added in the last 30 days.</p>
   <input type="search" id="arQ" placeholder="Search title, source, author or notes" aria-label="Search reports and articles">
   <select id="arOrig" aria-label="Filter by where the item came from" style="margin-top:8px"><option value="">All items</option><option value="manual">Manually collected only</option><option value="claude">Found by Claude only</option></select>
   <div class="range" style="margin-top:8px"><select id="arSrc" aria-label="Filter by source"><option value="">All sources</option></select><select id="arYr" aria-label="Filter by year"><option value="">All years</option></select></div>
@@ -208,7 +207,7 @@ code{font-size:12px;overflow-wrap:anywhere}
   <p class="small">The two layers overlap heavily: Stimson credits Myanmar Witness for many Kachin points, and <b id="ovl"></b> of the <span id="nM2">–</span> Myanmar Witness sites sit within 300 m of a Stimson point. Each detail card names the nearest point in the other layer, so you can compare them.</p>
   <h2>Live data status</h2>
   <ul class="small" id="dsrc"></ul>
-  <p class="small">Each time the page opens, it fetches the latest Stimson sheet rows, the Myanmar Witness layer and Claude's finds for Reports &amp; Articles. If a source can't be reached, the page uses the copy saved inside it. The manually collected reports and articles are a saved copy, refreshed weekly. <b>Run all updates</b> (at the top) repeats all of this without reopening the page, and also reloads the latest saved copy of the manually collected items; times are shown in your own time zone. The weekly refresh of the saved copies runs on GitHub, and the repository owner can also <a href="https://github.com/gbut/REE_Mines/actions/workflows/refresh-data.yml" target="_blank" rel="noopener">start it there</a>. A Stimson site's ID is its row number in Stimson's sheet (S0634 is row 634), so it stays the same when Stimson edits that row or others. IDs move only if Stimson inserts or deletes rows above it; the change list below records when that happens.</p>
+  <p class="small">Each time the page opens, it fetches the latest Stimson sheet rows and the Myanmar Witness layer directly from their sources, so those are always current. Reports &amp; Articles are updated once a day: Claude searches for new reporting each morning, and the saved copy of the manually collected items is refreshed shortly after. If a source can't be reached, the page uses the copy saved inside it. Times are shown in your own time zone. The daily refresh runs on GitHub, and the repository owner can also <a href="https://github.com/gbut/REE_Mines/actions/workflows/refresh-data.yml" target="_blank" rel="noopener">start it there</a>. A Stimson site's ID is its row number in Stimson's sheet (S0634 is row 634), so it stays the same when Stimson edits that row or others. IDs move only if Stimson inserts or deletes rows above it; the change list below records when that happens.</p>
   <h2>Changes to Stimson's rows</h2>
   <p class="small" id="chgNote"></p>
   <div id="chgList"></div>
@@ -270,7 +269,7 @@ let M=D.m.map(r=>({k:"m",id:r[0],la:r[1],lo:r[2],y:r[3],pits:r[4],tw:D.T[r[5]][0
 let ALL=[...S,...M], byId=Object.fromEntries(ALL.map(p=>[p.id,p]));
 document.getElementById("ovl").textContent=M.filter(m=>m.nd<300).length;
 
-/* ---------- Stimson change log (changes.json, written by the weekly refresh workflow) ---------- */
+/* ---------- Stimson change log (changes.json, written by the daily refresh workflow) ---------- */
 let CHG={log:{baseline:null,changes:[]},byId:{}};
 function indexChanges(log){
  /* Walk the log oldest first. A "renumbered" entry moves earlier history to the row's new ID, so each site's history follows it. */
@@ -286,9 +285,9 @@ function chgLine(e){const f=Object.entries(e.fields||{});
  if(e.kind==="added")return `<li>${fdate(e.date)}: added to the sheet's Burma rare earth rows</li>`;
  return `<li>${fdate(e.date)}: ${f.map(([k,[a,b]])=>`${esc(k)} ${fv(a)} → ${fv(b)}`).join("; ")||"edited"}${e.prev_id?` (row was ${esc(e.prev_id)} before renumbering)`:""}</li>`}
 function renderChanges(){const {log}=CHG,list=document.getElementById("chgList"),note=document.getElementById("chgNote");
- if(!log.baseline){note.textContent="The weekly comparison hasn't run yet. Once it has, edits, additions and removals in Stimson's Burma rare earth rows will be listed here.";list.innerHTML="";return}
+ if(!log.baseline){note.textContent="The daily comparison hasn't run yet. Once it has, edits, additions and removals in Stimson's Burma rare earth rows will be listed here.";list.innerHTML="";return}
  const real=log.changes.filter(e=>e.kind!=="renumbered");
- note.textContent=`Tracking since ${fdate(log.baseline)}. Each week the sheet is compared with the previous saved copy. ${real.length?real.length+" change"+(real.length>1?"s":"")+" recorded":"No changes recorded yet"}.`;
+ note.textContent=`Tracking since ${fdate(log.baseline)}. Each day the sheet is compared with the previous saved copy. ${real.length?real.length+" change"+(real.length>1?"s":"")+" recorded":"No changes recorded yet"}.`;
  const dates=[...new Set(log.changes.map(e=>e.date))].sort().reverse();
  const go=(e,id)=>e._cur&&byId[e._cur]?`<a href="#" data-go="${e._cur}">${esc(id)}</a>`:esc(id);
  list.innerHTML=dates.slice(0,12).map(d=>{const day=log.changes.filter(e=>e.date===d);
@@ -488,7 +487,7 @@ function select(id,fly){
   <tr><td>Coordinates</td><td>${fmt(p.la)}, ${fmt(p.lo)}</td></tr><tr><td>Credited source</td><td>${esc(p.srcName||D.S[p.src])}</td></tr>
   <tr><td>Stimson “Last Updated”</td><td>${p.lu?fdate(p.lu):"Not given"}</td></tr>
   ${p.row?`<tr><td>Sheet row</td><td><a href="https://docs.google.com/spreadsheets/d/${STIMSON_SHEET}/edit#gid=${STIMSON_GID}&range=A${p.row}" target="_blank" rel="noopener">Row ${p.row} in Stimson's sheet</a></td></tr>`:""}${near}</table>
-  ${(CHG.byId[p.id]||[]).length?`<div class="small"><b>Changes seen by the weekly check</b></div><ul class="small" style="margin:4px 0 0;padding-left:18px">${CHG.byId[p.id].map(chgLine).join("")}</ul>`:""}`}
+  ${(CHG.byId[p.id]||[]).length?`<div class="small"><b>Changes seen by the daily check</b></div><ul class="small" style="margin:4px 0 0;padding-left:18px">${CHG.byId[p.id].map(chgLine).join("")}</ul>`:""}`}
  else{body=`<div class="small" style="color:${MWC}">◯ Myanmar Witness / Mizzima</div><h3>Site ${p.id}</h3>${flag}
   <table><tr><td>Location</td><td>${p.tw} Township, ${p.st} State</td></tr><tr><td>Built by</td><td>${p.y} (first visible in Google Earth imagery)</td></tr>
   <tr><td>Pits counted</td><td>${p.pits}</td></tr><tr><td>Coordinates</td><td>${fmt(p.la)}, ${fmt(p.lo)}</td></tr>${near}</table>
@@ -530,7 +529,7 @@ function fillArcFilters(){const s=arSrc.value,y=arYr.value,I=allItems();
  arYr.innerHTML='<option value="">All years</option>'+[...new Set(I.map(x=>x.y))].sort().reverse().map(y=>`<option>${y}</option>`).join("");arSrc.value=s;arYr.value=y}
 const normDate=v=>{v=(v||"").trim();if(!v)return"";if(/^\d{4}-\d{2}-\d{2}/.test(v))return v.slice(0,10);if(/^\d{4}(-\d{2})?$/.test(v))return v;
  let m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)return `${m[3]}-${m[1].padStart(2,"0")}-${m[2].padStart(2,"0")}`;const t=Date.parse(v);return isNaN(t)?v:new Date(t).toISOString().slice(0,10)};
-/* The manually collected items come only from src/data/archive_snapshot.json, which scripts/refresh_data.py refreshes weekly.
+/* The manually collected items come only from src/data/archive_snapshot.json, which scripts/refresh_data.py refreshes daily.
    The page never requests the private source sheet. */
 /* "New": published in the last 30 days, or a Claude find added in the last 30 days (after the first batch of 20 Nov 2026). */
 const recent=d=>{const t=Date.parse(d);return !isNaN(t)&&Date.now()-t<30*864e5};
@@ -557,23 +556,23 @@ document.getElementById("cp").onclick=()=>{const m=document.getElementById("cpms
 fillBasins();fillSubs();setYears();syncY();renderCounts();renderChanges();
 const b=L.latLngBounds(ALL.map(p=>[p.la,p.lo]));map.fitBounds(b.pad(.08));
 
-/* ---------- load the latest data ("Run all updates") ---------- */
-/* Times are shown in the viewer's own time zone. */
-const localTime=t=>new Date(t).toLocaleString([],{year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
+/* ---------- load the latest data (on every page open) ---------- */
+/* Times are shown in the viewer's own time zone, e.g. "8 Dec 2026, 1:33 PM PST". */
+const localTime=v=>{const d=new Date(v);return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+", "+d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZoneName:"short"})};
 const status={};let SNAP_DATE="{{SNAPSHOT_DATE}}",SNAP_UPDATED="{{SNAPSHOT_UPDATED}}";
 let lastOk=null,lastTry=null,lastFailed=[];
-function showStatus(){const part=(k,lab)=>status[k]==="copy"?`${lab}: copy of ${SNAP_DATE}`:status[k]==="live"?`${lab}: live`:status[k]==="snap"?`${lab}: saved copy (${SNAP_DATE})`:`${lab}: loading…`;
- document.getElementById("dstat").textContent=[part("s","Stimson"),part("m","Myanmar Witness"),part("r","Reports & Articles")].join(" · ");
- document.getElementById("dsrc").innerHTML=Object.entries({s:"Stimson sheet",m:"Myanmar Witness ArcGIS layer",a:"Reports & Articles, manually collected",r:"Reports & Articles, found by Claude"}).map(([k,l])=>`<li>${l}: <b>${status[k]==="copy"?"saved copy taken "+SNAP_DATE:status[k]==="live"?"loaded live":status[k]==="snap"?"unavailable, using the copy saved "+SNAP_DATE:"loading"}</b>${status.err&&status.err[k]?` <span class="small">(${esc(status.err[k])})</span>`:""}</li>`).join("");
+/* Reports & Articles change once a day (Claude's search, then the GitHub refresh); SNAP_UPDATED is the time of the last refresh. */
+const repLast=()=>SNAP_UPDATED?localTime(SNAP_UPDATED):SNAP_DATE;
+function showStatus(){const part=(k,lab)=>status[k]==="live"?`${lab}: live`:status[k]==="snap"?`${lab}: saved copy (${SNAP_DATE})`:`${lab}: loading…`;
+ const rep=status.r?`Reports & Articles: updated daily (last ${repLast()})`:"Reports & Articles: loading…";
+ document.getElementById("dstat").textContent=[part("s","Stimson"),part("m","Myanmar Witness"),rep].join(" · ");
+ const d={s:status.s==="live"?"loaded live from the source":"unavailable, using the copy saved "+SNAP_DATE,m:status.m==="live"?"loaded live from the source":"unavailable, using the copy saved "+SNAP_DATE,
+  a:"saved copy, refreshed daily (last "+repLast()+")",r:status.r==="live"?"refreshed daily by Claude's search (list last refreshed "+repLast()+")":"unavailable, using the copy saved "+SNAP_DATE};
+ document.getElementById("dsrc").innerHTML=Object.entries({s:"Stimson sheet",m:"Myanmar Witness ArcGIS layer",a:"Reports & Articles, manually collected",r:"Reports & Articles, found by Claude"}).map(([k,l])=>`<li>${l}: <b>${status[k]||k==="a"?d[k]:"loading"}</b>${status.err&&status.err[k]?` <span class="small">(${esc(status.err[k])})</span>`:""}</li>`).join("");
  const lu=document.getElementById("lastUpd");
- if(lastOk&&lastOk===lastTry)lu.innerHTML=`Last update: <b>${localTime(lastOk)}</b>${lastFailed.length?` <span class="small">(${esc(andList(lastFailed))} unavailable)</span>`:""}`;
- else if(lastOk)lu.innerHTML=`Last update: <b>${localTime(lastOk)}</b> <span class="small">(the run at ${localTime(lastTry)} couldn't reach the sources)</span>`;
- else if(lastTry)lu.innerHTML=`Last update attempt: <b>${localTime(lastTry)}</b> <span class="small">(sources unavailable; showing saved copies)</span>`;
- document.getElementById("snapUpd").textContent="Saved copies refreshed "+(SNAP_UPDATED?localTime(SNAP_UPDATED):SNAP_DATE)}
-let running=null;
-async function runUpdates(){if(running)return running;
- const btn=document.getElementById("runUpd");btn.disabled=true;btn.textContent="Updating…";
- running=(async()=>{status.err={};
+ if(lastOk)lu.innerHTML=`Last update: <b>${localTime(lastOk)}</b>${lastFailed.length?` <span class="small">(${esc(andList(lastFailed))} unavailable)</span>`:""}`;
+ else if(lastTry)lu.innerHTML=`Last update attempt: <b>${localTime(lastTry)}</b> <span class="small">(sources unavailable; showing saved copies)</span>`}
+(async()=>{status.err={};
  const getJSON=u=>fetch(u+(u.includes("?")?"&":"?")+"_="+Date.now(),{cache:"no-store",signal:timeout(20000)}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()});
  const [rs,rm,rr,rc,ra,rn]=await Promise.allSettled([liveStimson(),liveMW(),getJSON("reports.json"),getJSON("changes.json"),getJSON("src/data/archive_snapshot.json"),getJSON("src/data/snapshot.json")]);
  if(rc.status==="fulfilled"&&rc.value&&Array.isArray(rc.value.changes))indexChanges(rc.value);
@@ -583,20 +582,17 @@ async function runUpdates(){if(running)return running;
   ALL=[...S,...M];byId=Object.fromEntries(ALL.map(p=>[p.id,p]));
   document.getElementById("ovl").textContent=M.filter(m=>m.nd<300).length;
   const sel=st.sel;st.sel=null;buildMarkers();fillBasins();fillSubs();setYears();syncY();renderAreas();renderCounts();if(sel&&byId[sel]&&det.classList.contains("on"))select(sel,false)}
- /* The saved copy of the manually collected items is refreshed weekly on GitHub; reloading it here picks up a newer copy without reopening the page. */
+ /* Fetching the saved copy picks up the latest daily refresh even if the browser cached an older page. */
  if(ra.status==="fulfilled"&&Array.isArray(ra.value)&&ra.value.length){A=ra.value.map(toArc);fillArcFilters();renderArc()}
  if(rn.status==="fulfilled"&&rn.value&&rn.value.short){SNAP_DATE=rn.value.short;SNAP_UPDATED=rn.value.updated||""}
  status.s=rs.status==="fulfilled"?"live":"snap";status.m=rm.status==="fulfilled"?"live":"snap";
- status.a="copy";
  if(rr.status==="fulfilled"&&Array.isArray(rr.value)&&rr.value.length)renderReports(rr.value);status.r=rr.status==="fulfilled"?"live":"snap";
  [["s",rs],["m",rm],["r",rr]].forEach(([k,r])=>{if(r.status==="rejected")status.err[k]=String(r.reason&&r.reason.message||r.reason)});
- const names={s:"Stimson",m:"Myanmar Witness",r:"Reports"};
+ const names={s:"Stimson",m:"Myanmar Witness",r:"Reports & Articles"};
  lastTry=Date.now();lastFailed=Object.keys(names).filter(k=>status[k]!=="live").map(k=>names[k]);
  if(lastFailed.length<3)lastOk=lastTry;
  renderChanges();showStatus()})();
- try{await running}finally{running=null;btn.disabled=false;btn.textContent="↻ Run all updates"}}
-document.getElementById("runUpd").onclick=()=>runUpdates();
-showStatus();runUpdates();
+showStatus();
 }
 </script>
 </body>

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refresh the saved data copies and record what changed in the Stimson sheet.
 
-Run by .github/workflows/refresh-data.yml every week (and on demand). It:
+Run by .github/workflows/refresh-data.yml every day (and on demand). It:
   1. fetches the Stimson sheet, the Myanmar Witness ArcGIS layer and the BVC Archive sheet;
      the BVC sheet is private, so it is read with a Google service account (see below) or skipped;
   2. rewrites src/data/sites_snapshot.json, src/data/archive_snapshot.json and src/data/snapshot.json;
