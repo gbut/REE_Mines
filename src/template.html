@@ -95,6 +95,9 @@ button,select,input{font-family:inherit}
 .arc{padding:10px 0;border-bottom:1px solid var(--line)}
 .arc a{font-weight:600;text-decoration:none}.arc a:hover{text-decoration:underline}
 .arc .meta{font-size:12px;color:var(--mute)}
+.tag.claude{color:#c9b8ff;border-color:#8f7ad9}
+.tag.new{color:var(--acc);border-color:var(--acc)}
+.cnt{margin:4px 0 10px;font-size:14px}.cnt b{color:var(--acc)}
 .arc p{margin:3px 0 0;font-size:13px;color:#cfe0dc}
 .leaflet-control-attribution{background:rgba(15,28,27,.8)!important;color:var(--mute)!important}
 .leaflet-control-attribution a{color:var(--acc)!important}
@@ -129,8 +132,7 @@ code{font-size:12px;overflow-wrap:anywhere}
   <button role="tab" aria-selected="true" data-t="layers">Layers</button>
   <button role="tab" aria-selected="false" data-t="filters">Filters</button>
   <button role="tab" aria-selected="false" data-t="areas">Areas</button>
-  <button role="tab" aria-selected="false" data-t="reports">Reports</button>
-  <button role="tab" aria-selected="false" data-t="archive">BVC Archive</button>
+  <button role="tab" aria-selected="false" data-t="archive">Reports &amp; Articles</button>
   <button role="tab" aria-selected="false" data-t="about">Data</button>
  </nav>
 
@@ -189,16 +191,12 @@ code{font-size:12px;overflow-wrap:anywhere}
   <div id="areaList"></div>
  </section>
 
- <section class="tab" id="t-reports">
-  <h2>Reports, datasets and reporting</h2>
-  <p class="small">Additional references not already in the BVC Archive. Items that appear in the archive are listed only there.</p>
-  <div id="repList"></div>
- </section>
-
  <section class="tab" id="t-archive">
-  <h2>BVC Archive</h2>
-  <p class="small">References from the "Articles and Reports" section of the BVC rare earth mines archive (REE Mines – Archive), newest first. Social media items are not included. <b id="arN"></b></p>
-  <input type="search" id="arQ" placeholder="Search title, source, author or notes" aria-label="Search the BVC Archive">
+  <h2>Reports &amp; Articles</h2>
+  <p class="small">Reporting, research and datasets on rare earth mining in Burma, newest first. Most items come from the "Articles and Reports" section of the BVC rare earth mines archive (REE Mines – Archive); social media items are not included. Items tagged <span class="tag claude">✦ Found by Claude</span> were found automatically by Claude's searches of recent reporting (now weekly) and are not in the archive.</p>
+  <p id="arN" class="cnt"></p>
+  <input type="search" id="arQ" placeholder="Search title, source, author or notes" aria-label="Search reports and articles">
+  <select id="arOrig" aria-label="Filter by where the item came from" style="margin-top:8px"><option value="">All items</option><option value="bvc">BVC Archive only</option><option value="claude">Found by Claude only</option></select>
   <div class="range" style="margin-top:8px"><select id="arSrc" aria-label="Filter by source"><option value="">All sources</option></select><select id="arYr" aria-label="Filter by year"><option value="">All years</option></select></div>
   <div id="arList"></div>
  </section>
@@ -219,7 +217,7 @@ code{font-size:12px;overflow-wrap:anywhere}
    <li>Points mark mine sites, not their footprints. One site can have dozens of leach pools.</li>
    <li>“Year” is the year in the source record: when the site first appears in imagery for Stimson, and the year it was built by for Myanmar Witness. It doesn't show whether a mine is active now.</li>
    <li>Default satellite imagery (Esri) is often several years old. Switch to Sentinel-2 cloudless, or use the per-site Esri Wayback and Google links, for other dates.</li>
-   <li>Other mapped work, including Global Witness, Crisis Group and SHRF, is published as images or proprietary map styles, not open coordinates. Those findings are linked under Reports, BVC Archive and Areas but aren't plotted as points.</li>
+   <li>Other mapped work, including Global Witness, Crisis Group and SHRF, is published as images or proprietary map styles, not open coordinates. Those findings are linked under Reports &amp; Articles and Areas but aren't plotted as points.</li>
   </ul>
   <h2>Export</h2>
   <div class="row"><button class="btn" id="dl">Download filtered GeoJSON</button><button class="btn" id="cp">Copy filtered GeoJSON</button></div>
@@ -514,11 +512,10 @@ function renderAreas(){document.getElementById("areaList").innerHTML=AREAS.map((
  <div class="links"><button data-area="${i}">Zoom to area</button>${a.l.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}</div></div>`}).join("")}
 renderAreas();
 document.getElementById("areaList").onclick=e=>{const b=e.target.closest("[data-area]");if(b){flyArea(+b.dataset.area);if(innerWidth<820)scrollTo({top:0,behavior:"smooth"})}};
-const fdateR=d=>!d?"":/^\d{4}$/.test(d)?d:/^\d{4}-\d{2}$/.test(d)?`${MON[+d.slice(5,7)-1]} ${d.slice(0,4)}`:`${+d.slice(8,10)} ${MON[+d.slice(5,7)-1]} ${d.slice(0,4)}`;
-function renderReports(list){const now=Date.now();
- list=[...list].sort((a,b)=>(b.date||"0").localeCompare(a.date||"0"));
- document.getElementById("repList").innerHTML=list.map(r=>{const isNew=r.added&&now-Date.parse(r.added)<30*864e5&&r.added>"2026-11-20";
-  return `<div class="rep"><span class="tag">${esc(r.type)}</span>${isNew?'<span class="tag" style="color:var(--acc);border-color:var(--acc)">New</span>':""}<span class="meta">${esc(r.org)}${r.date?" · "+fdateR(r.date):""}</span><br><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>${r.note?`<p>${esc(r.note)}</p>`:""}</div>`}).join("")}
+/* Reports (reports.json) are Claude's own finds; they are merged with the BVC Archive into one "Reports & Articles" list. */
+const toRep=r=>({d:r.date||"",t:r.title,s:r.org||"",a:"",n:r.note||"",u:r.url,y:r.date?r.date.slice(0,4):"Undated",type:r.type,added:r.added||"",c:1});
+let R=[];
+function renderReports(list){R=list.map(toRep);fillArcFilters();renderArc()}
 
 /* ---------- BVC archive ---------- */
 const linkify=s=>esc(s).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u.length>48?u.slice(0,45)+"…":u}</a>`);
@@ -526,21 +523,24 @@ const fdate=d=>!d?"Undated":/^\d{4}$/.test(d)?d:/^\d{4}-\d{2}$/.test(d)?`${MON[+
 const normSrc=s=>s.replace(/^ISP-Myanmar$/,"ISP Myanmar");
 const toArc=r=>({d:r[0],t:r[1],s:normSrc(r[2]),a:r[3],n:r[4],u:r[5],y:r[0]?r[0].slice(0,4):"Undated"});
 let A=ARC.map(toArc);
-const arSrc=document.getElementById("arSrc"),arYr=document.getElementById("arYr"),arQ=document.getElementById("arQ");
-function fillArcFilters(){const s=arSrc.value,y=arYr.value;
- arSrc.innerHTML='<option value="">All sources</option>'+[...new Set(A.map(x=>x.s))].sort((a,b)=>a.localeCompare(b)).map(s=>`<option>${esc(s)}</option>`).join("");
- arYr.innerHTML='<option value="">All years</option>'+[...new Set(A.map(x=>x.y))].sort().reverse().map(y=>`<option>${y}</option>`).join("");arSrc.value=s;arYr.value=y}
-fillArcFilters();
+const arSrc=document.getElementById("arSrc"),arYr=document.getElementById("arYr"),arQ=document.getElementById("arQ"),arOrig=document.getElementById("arOrig");
+const allItems=()=>[...A,...R].sort((a,b)=>(b.d||"0").localeCompare(a.d||"0"));
+function fillArcFilters(){const s=arSrc.value,y=arYr.value,I=allItems();
+ arSrc.innerHTML='<option value="">All sources</option>'+[...new Set(I.map(x=>x.s).filter(Boolean))].sort((a,b)=>a.localeCompare(b)).map(s=>`<option>${esc(s)}</option>`).join("");
+ arYr.innerHTML='<option value="">All years</option>'+[...new Set(I.map(x=>x.y))].sort().reverse().map(y=>`<option>${y}</option>`).join("");arSrc.value=s;arYr.value=y}
 const normDate=v=>{v=(v||"").trim();if(!v)return"";if(/^\d{4}-\d{2}-\d{2}/.test(v))return v.slice(0,10);if(/^\d{4}(-\d{2})?$/.test(v))return v;
  let m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)return `${m[3]}-${m[1].padStart(2,"0")}-${m[2].padStart(2,"0")}`;const t=Date.parse(v);return isNaN(t)?v:new Date(t).toISOString().slice(0,10)};
 /* The BVC Archive sheet is private (shared only with named people), so the page never requests it. It shows only the
    "Articles and Reports" rows saved in src/data/archive_snapshot.json, which scripts/refresh_data.py refreshes with
    authorised access. The "Social Media" section is never published. */
-function renderArc(){const q=arQ.value.trim().toLowerCase(),s=arSrc.value,y=arYr.value;
- const list=A.filter(x=>(!s||x.s===s)&&(!y||x.y===y)&&(!q||(x.t+" "+x.s+" "+x.a+" "+x.n).toLowerCase().includes(q)));
- document.getElementById("arN").textContent=`${list.length} of ${A.length} items.`;
- document.getElementById("arList").innerHTML=list.length?list.map(x=>`<div class="arc"><span class="meta">${fdate(x.d)} · ${esc(x.s)}${x.a?" · "+esc(x.a):""}</span><br><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>${/\.pdf($|\?)/i.test(x.u)?' <span class="tag">PDF</span>':""}${x.n?`<p>${linkify(x.n)}</p>`:""}</div>`).join(""):'<p class="small">No items match.</p>'}
-arQ.oninput=arSrc.onchange=arYr.onchange=renderArc;renderArc();
+const isNew=x=>x.c&&x.added&&Date.now()-Date.parse(x.added)<30*864e5&&x.added>"2026-11-20";
+function renderArc(){const q=arQ.value.trim().toLowerCase(),s=arSrc.value,y=arYr.value,o=arOrig.value,I=allItems();
+ const list=I.filter(x=>(!o||(o==="claude")===!!x.c)&&(!s||x.s===s)&&(!y||x.y===y)&&(!q||(x.t+" "+x.s+" "+x.a+" "+x.n).toLowerCase().includes(q)));
+ const nC=I.filter(x=>x.c).length,lC=list.filter(x=>x.c).length,filtered=list.length!==I.length;
+ document.getElementById("arN").innerHTML=`<b>${I.length}</b> items: ${I.length-nC} from the BVC Archive, ${nC} found by Claude.`+(filtered?`<br><span class="small">Showing ${list.length} (${list.length-lC} BVC Archive, ${lC} found by Claude).</span>`:"");
+ document.getElementById("arList").innerHTML=list.length?list.map(x=>`<div class="arc">${x.c?'<span class="tag claude">✦ Found by Claude</span>':""}${x.c&&x.type?`<span class="tag">${esc(x.type)}</span>`:""}${isNew(x)?'<span class="tag new">New</span>':""}<span class="meta">${fdate(x.d)}${x.s?" · "+esc(x.s):""}${x.a?" · "+esc(x.a):""}</span><br><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>${/\.pdf($|\?)/i.test(x.u)?' <span class="tag">PDF</span>':""}${x.n?`<p>${linkify(x.n)}</p>`:""}</div>`).join(""):'<p class="small">No items match.</p>'}
+R=REPS_SNAP.map(toRep);fillArcFilters();
+arQ.oninput=arSrc.onchange=arYr.onchange=arOrig.onchange=renderArc;renderArc();
 
 /* ---------- tabs ---------- */
 document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;
@@ -554,7 +554,7 @@ function geojson(){return JSON.stringify({type:"FeatureCollection",features:visi
 document.getElementById("dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([geojson()],{type:"application/geo+json"}));a.download="burma_ree_mines_filtered.geojson";document.body.appendChild(a);a.click();a.remove()};
 document.getElementById("cp").onclick=()=>{const m=document.getElementById("cpmsg");navigator.clipboard?.writeText(geojson()).then(()=>m.textContent=`Copied ${visible.length} features.`,()=>m.textContent="Clipboard blocked in this viewer. Use Download instead.")};
 
-fillBasins();fillSubs();setYears();syncY();renderReports(REPS_SNAP);renderCounts();renderChanges();
+fillBasins();fillSubs();setYears();syncY();renderCounts();renderChanges();
 const b=L.latLngBounds(ALL.map(p=>[p.la,p.lo]));map.fitBounds(b.pad(.08));
 
 /* ---------- load the latest data ("Run all updates") ---------- */
