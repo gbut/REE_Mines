@@ -21,7 +21,7 @@ aside{display:flex;flex-direction:column;border-right:1px solid var(--line);back
 header{padding:18px 20px 12px;border-bottom:1px solid var(--line)}
 h1{font:800 24px/1.1 Archivo,sans-serif;margin:0 0 6px;text-wrap:balance}
 .sub{color:var(--mute);font-size:13px;margin:0}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .kpi b{display:block;font:800 clamp(20px,2.4vw,26px)/1 Archivo;color:var(--acc)}
 .kpi span{font-size:12px;color:var(--mute)}
 nav{display:flex;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
@@ -118,7 +118,7 @@ code{font-size:12px;overflow-wrap:anywhere}
   <h1>Rare earth mining in Burma (Myanmar)</h1>
   <p class="sub">In-situ leach rare earth mines identified from satellite imagery in Kachin and Shan states. Click any point for details.</p>
   <div class="upd">
-   <button class="btn" id="runUpd" type="button" title="Reload the Stimson sheet, the Myanmar Witness layer, Reports, the change log and the saved BVC Archive copy">↻ Run all updates</button>
+   <button class="btn" id="runUpd" type="button" title="Reload the Stimson sheet, the Myanmar Witness layer, the change log, and all reports and articles">↻ Run all updates</button>
    <div aria-live="polite"><div id="lastUpd">Last update: loading…</div><div class="small" id="snapUpd"></div></div>
   </div>
   <p class="small" id="dstat" style="margin:6px 0 0">Loading the latest data…</p>
@@ -126,6 +126,7 @@ code{font-size:12px;overflow-wrap:anywhere}
    <div class="kpi"><b id="kAll">–</b><span>points shown</span></div>
    <div class="kpi"><b id="kS">–</b><span>Stimson sites</span></div>
    <div class="kpi"><b id="kM">–</b><span>Myanmar Witness sites</span></div>
+   <div class="kpi"><b id="kR">–</b><span>reports &amp; articles<br><span id="kRn">–</span> new</span></div>
   </div>
  </header>
  <nav role="tablist">
@@ -193,10 +194,9 @@ code{font-size:12px;overflow-wrap:anywhere}
 
  <section class="tab" id="t-archive">
   <h2>Reports &amp; Articles</h2>
-  <p class="small">Reporting, research and datasets on rare earth mining in Burma, newest first. Most items come from the "Articles and Reports" section of the BVC rare earth mines archive (REE Mines – Archive); social media items are not included. Items tagged <span class="tag claude">✦ Found by Claude</span> were found automatically by Claude's searches of recent reporting (now weekly) and are not in the archive.</p>
-  <p id="arN" class="cnt"></p>
+  <p class="small">Reporting, research and datasets on rare earth mining in Burma, newest first. Most items were collected manually. Items tagged <span class="tag claude">✦ Found by Claude</span> were found automatically by Claude's searches of recent reporting (now weekly). Items tagged <span class="tag new">New</span> were published or added in the last 30 days.</p>
   <input type="search" id="arQ" placeholder="Search title, source, author or notes" aria-label="Search reports and articles">
-  <select id="arOrig" aria-label="Filter by where the item came from" style="margin-top:8px"><option value="">All items</option><option value="bvc">BVC Archive only</option><option value="claude">Found by Claude only</option></select>
+  <select id="arOrig" aria-label="Filter by where the item came from" style="margin-top:8px"><option value="">All items</option><option value="manual">Manually collected only</option><option value="claude">Found by Claude only</option></select>
   <div class="range" style="margin-top:8px"><select id="arSrc" aria-label="Filter by source"><option value="">All sources</option></select><select id="arYr" aria-label="Filter by year"><option value="">All years</option></select></div>
   <div id="arList"></div>
  </section>
@@ -208,7 +208,7 @@ code{font-size:12px;overflow-wrap:anywhere}
   <p class="small">The two layers overlap heavily: Stimson credits Myanmar Witness for many Kachin points, and <b id="ovl"></b> of the <span id="nM2">–</span> Myanmar Witness sites sit within 300 m of a Stimson point. Each detail card names the nearest point in the other layer, so you can compare them.</p>
   <h2>Live data status</h2>
   <ul class="small" id="dsrc"></ul>
-  <p class="small">Each time the page opens, it fetches the latest Stimson sheet rows, the Myanmar Witness layer and the Reports list. If a source can't be reached, the page uses the copy saved inside it. The BVC Archive sheet is private; the page shows a copy of its Articles and Reports section, refreshed weekly. <b>Run all updates</b> (at the top) repeats all of this without reopening the page, and also reloads the latest saved BVC Archive copy; times are shown in your own time zone. The weekly refresh of the saved copies runs on GitHub, and the repository owner can also <a href="https://github.com/gbut/REE_Mines/actions/workflows/refresh-data.yml" target="_blank" rel="noopener">start it there</a>. A Stimson site's ID is its row number in Stimson's sheet (S0634 is row 634), so it stays the same when Stimson edits that row or others. IDs move only if Stimson inserts or deletes rows above it; the change list below records when that happens.</p>
+  <p class="small">Each time the page opens, it fetches the latest Stimson sheet rows, the Myanmar Witness layer and Claude's finds for Reports &amp; Articles. If a source can't be reached, the page uses the copy saved inside it. The manually collected reports and articles are a saved copy, refreshed weekly. <b>Run all updates</b> (at the top) repeats all of this without reopening the page, and also reloads the latest saved copy of the manually collected items; times are shown in your own time zone. The weekly refresh of the saved copies runs on GitHub, and the repository owner can also <a href="https://github.com/gbut/REE_Mines/actions/workflows/refresh-data.yml" target="_blank" rel="noopener">start it there</a>. A Stimson site's ID is its row number in Stimson's sheet (S0634 is row 634), so it stays the same when Stimson edits that row or others. IDs move only if Stimson inserts or deletes rows above it; the change list below records when that happens.</p>
   <h2>Changes to Stimson's rows</h2>
   <p class="small" id="chgNote"></p>
   <div id="chgList"></div>
@@ -1685,12 +1685,12 @@ function renderAreas(){document.getElementById("areaList").innerHTML=AREAS.map((
  <div class="links"><button data-area="${i}">Zoom to area</button>${a.l.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}</div></div>`}).join("")}
 renderAreas();
 document.getElementById("areaList").onclick=e=>{const b=e.target.closest("[data-area]");if(b){flyArea(+b.dataset.area);if(innerWidth<820)scrollTo({top:0,behavior:"smooth"})}};
-/* Reports (reports.json) are Claude's own finds; they are merged with the BVC Archive into one "Reports & Articles" list. */
+/* Reports (reports.json) are Claude's own finds; they are merged with the manually collected items into one "Reports & Articles" list. */
 const toRep=r=>({d:r.date||"",t:r.title,s:r.org||"",a:"",n:r.note||"",u:r.url,y:r.date?r.date.slice(0,4):"Undated",type:r.type,added:r.added||"",c:1});
 let R=[];
 function renderReports(list){R=list.map(toRep);fillArcFilters();renderArc()}
 
-/* ---------- BVC archive ---------- */
+/* ---------- manually collected reports & articles ---------- */
 const linkify=s=>esc(s).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u.length>48?u.slice(0,45)+"…":u}</a>`);
 const fdate=d=>!d?"Undated":/^\d{4}$/.test(d)?d:/^\d{4}-\d{2}$/.test(d)?`${MON[+d.slice(5,7)-1]} ${d.slice(0,4)}`:/^\d{4}-\d{2}-\d{2}$/.test(d)?`${+d.slice(8,10)} ${MON[+d.slice(5,7)-1]} ${d.slice(0,4)}`:d;
 const normSrc=s=>s.replace(/^ISP-Myanmar$/,"ISP Myanmar");
@@ -1703,14 +1703,14 @@ function fillArcFilters(){const s=arSrc.value,y=arYr.value,I=allItems();
  arYr.innerHTML='<option value="">All years</option>'+[...new Set(I.map(x=>x.y))].sort().reverse().map(y=>`<option>${y}</option>`).join("");arSrc.value=s;arYr.value=y}
 const normDate=v=>{v=(v||"").trim();if(!v)return"";if(/^\d{4}-\d{2}-\d{2}/.test(v))return v.slice(0,10);if(/^\d{4}(-\d{2})?$/.test(v))return v;
  let m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)return `${m[3]}-${m[1].padStart(2,"0")}-${m[2].padStart(2,"0")}`;const t=Date.parse(v);return isNaN(t)?v:new Date(t).toISOString().slice(0,10)};
-/* The BVC Archive sheet is private (shared only with named people), so the page never requests it. It shows only the
-   "Articles and Reports" rows saved in src/data/archive_snapshot.json, which scripts/refresh_data.py refreshes with
-   authorised access. The "Social Media" section is never published. */
-const isNew=x=>x.c&&x.added&&Date.now()-Date.parse(x.added)<30*864e5&&x.added>"2026-11-20";
+/* The manually collected items come only from src/data/archive_snapshot.json, which scripts/refresh_data.py refreshes weekly.
+   The page never requests the private source sheet. */
+/* "New": published in the last 30 days, or a Claude find added in the last 30 days (after the first batch of 20 Nov 2026). */
+const recent=d=>{const t=Date.parse(d);return !isNaN(t)&&Date.now()-t<30*864e5};
+const isNew=x=>(/^\d{4}-\d{2}/.test(x.d)&&recent(x.d))||(x.c&&x.added>"2026-11-20"&&recent(x.added));
 function renderArc(){const q=arQ.value.trim().toLowerCase(),s=arSrc.value,y=arYr.value,o=arOrig.value,I=allItems();
+ document.getElementById("kR").textContent=I.length;document.getElementById("kRn").textContent=I.filter(isNew).length;
  const list=I.filter(x=>(!o||(o==="claude")===!!x.c)&&(!s||x.s===s)&&(!y||x.y===y)&&(!q||(x.t+" "+x.s+" "+x.a+" "+x.n).toLowerCase().includes(q)));
- const nC=I.filter(x=>x.c).length,lC=list.filter(x=>x.c).length,filtered=list.length!==I.length;
- document.getElementById("arN").innerHTML=`<b>${I.length}</b> items: ${I.length-nC} from the BVC Archive, ${nC} found by Claude.`+(filtered?`<br><span class="small">Showing ${list.length} (${list.length-lC} BVC Archive, ${lC} found by Claude).</span>`:"");
  document.getElementById("arList").innerHTML=list.length?list.map(x=>`<div class="arc">${x.c?'<span class="tag claude">✦ Found by Claude</span>':""}${x.c&&x.type?`<span class="tag">${esc(x.type)}</span>`:""}${isNew(x)?'<span class="tag new">New</span>':""}<span class="meta">${fdate(x.d)}${x.s?" · "+esc(x.s):""}${x.a?" · "+esc(x.a):""}</span><br><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>${/\.pdf($|\?)/i.test(x.u)?' <span class="tag">PDF</span>':""}${x.n?`<p>${linkify(x.n)}</p>`:""}</div>`).join(""):'<p class="small">No items match.</p>'}
 R=REPS_SNAP.map(toRep);fillArcFilters();
 arQ.oninput=arSrc.onchange=arYr.onchange=arOrig.onchange=renderArc;renderArc();
@@ -1736,8 +1736,8 @@ const localTime=t=>new Date(t).toLocaleString([],{year:"numeric",month:"short",d
 const status={};let SNAP_DATE="8 Dec 2026",SNAP_UPDATED="2026-12-08T21:33:54Z";
 let lastOk=null,lastTry=null,lastFailed=[];
 function showStatus(){const part=(k,lab)=>status[k]==="copy"?`${lab}: copy of ${SNAP_DATE}`:status[k]==="live"?`${lab}: live`:status[k]==="snap"?`${lab}: saved copy (${SNAP_DATE})`:`${lab}: loading…`;
- document.getElementById("dstat").textContent=[part("s","Stimson"),part("m","Myanmar Witness"),part("a","BVC Archive"),part("r","Reports")].join(" · ");
- document.getElementById("dsrc").innerHTML=Object.entries({s:"Stimson sheet",m:"Myanmar Witness ArcGIS layer",a:"BVC Archive",r:"reports.json"}).map(([k,l])=>`<li>${l}: <b>${status[k]==="copy"?"published copy of the Articles and Reports section, taken "+SNAP_DATE+" (the sheet itself is private)":status[k]==="live"?"loaded live":status[k]==="snap"?"unavailable, using the copy saved "+SNAP_DATE:"loading"}</b>${status.err&&status.err[k]?` <span class="small">(${esc(status.err[k])})</span>`:""}</li>`).join("");
+ document.getElementById("dstat").textContent=[part("s","Stimson"),part("m","Myanmar Witness"),part("r","Reports & Articles")].join(" · ");
+ document.getElementById("dsrc").innerHTML=Object.entries({s:"Stimson sheet",m:"Myanmar Witness ArcGIS layer",a:"Reports & Articles, manually collected",r:"Reports & Articles, found by Claude"}).map(([k,l])=>`<li>${l}: <b>${status[k]==="copy"?"saved copy taken "+SNAP_DATE:status[k]==="live"?"loaded live":status[k]==="snap"?"unavailable, using the copy saved "+SNAP_DATE:"loading"}</b>${status.err&&status.err[k]?` <span class="small">(${esc(status.err[k])})</span>`:""}</li>`).join("");
  const lu=document.getElementById("lastUpd");
  if(lastOk&&lastOk===lastTry)lu.innerHTML=`Last update: <b>${localTime(lastOk)}</b>${lastFailed.length?` <span class="small">(${esc(andList(lastFailed))} unavailable)</span>`:""}`;
  else if(lastOk)lu.innerHTML=`Last update: <b>${localTime(lastOk)}</b> <span class="small">(the run at ${localTime(lastTry)} couldn't reach the sources)</span>`;
@@ -1756,7 +1756,7 @@ async function runUpdates(){if(running)return running;
   ALL=[...S,...M];byId=Object.fromEntries(ALL.map(p=>[p.id,p]));
   document.getElementById("ovl").textContent=M.filter(m=>m.nd<300).length;
   const sel=st.sel;st.sel=null;buildMarkers();fillBasins();fillSubs();setYears();syncY();renderAreas();renderCounts();if(sel&&byId[sel]&&det.classList.contains("on"))select(sel,false)}
- /* The saved BVC Archive copy is refreshed weekly on GitHub; reloading it here picks up a newer copy without reopening the page. */
+ /* The saved copy of the manually collected items is refreshed weekly on GitHub; reloading it here picks up a newer copy without reopening the page. */
  if(ra.status==="fulfilled"&&Array.isArray(ra.value)&&ra.value.length){A=ra.value.map(toArc);fillArcFilters();renderArc()}
  if(rn.status==="fulfilled"&&rn.value&&rn.value.short){SNAP_DATE=rn.value.short;SNAP_UPDATED=rn.value.updated||""}
  status.s=rs.status==="fulfilled"?"live":"snap";status.m=rm.status==="fulfilled"?"live":"snap";
