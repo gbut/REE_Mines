@@ -734,7 +734,7 @@ const b=L.latLngBounds(ALL.map(p=>[p.la,p.lo]));map.fitBounds(b.pad(.08));
 /* ---------- load the latest data (on every page open) ---------- */
 /* Times are shown in the viewer's own time zone, e.g. "8 Dec 2026, 1:33 PM PST". */
 const localTime=v=>{const d=new Date(v);return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+", "+d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZoneName:"short"})};
-const status={};let SNAP_DATE="8 Dec 2026",SNAP_UPDATED="2026-12-08T22:00:27Z";
+const status={};let SNAP_DATE="8 Dec 2026",SNAP_UPDATED="2026-12-08T22:10:13Z";
 let lastOk=null,lastTry=null,lastFailed=[];
 /* Reports & Articles change once a day (Claude's search, then the GitHub refresh); SNAP_UPDATED is the time of the last refresh. */
 const repLast=()=>SNAP_UPDATED?localTime(SNAP_UPDATED):SNAP_DATE;
