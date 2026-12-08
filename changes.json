@@ -1,4 +1,1002 @@
 {
  "baseline": "2026-11-26",
- "changes": []
+ "changes": [
+  {
+   "date": "2026-12-08",
+   "id": "S2447",
+   "kind": "edited",
+   "fields": {
+    "sub-basin": [
+     "Nam Hsim",
+     "Lwe"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2705",
+   "kind": "edited",
+   "fields": {
+    "basin": [
+     "Salween",
+     "Mekong"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2713",
+   "kind": "removed",
+   "fields": {
+    "year": [
+     2026,
+     null
+    ],
+    "state": [
+     "Shan",
+     null
+    ],
+    "basin": [
+     "Salween",
+     null
+    ],
+    "sub-basin": [
+     "Len",
+     null
+    ],
+    "latitude": [
+     20.77518,
+     null
+    ],
+    "longitude": [
+     100.23992,
+     null
+    ],
+    "source": [
+     "Stimson Center/Planet Labs",
+     null
+    ],
+    "last updated": [
+     "2026-08-21",
+     null
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2841",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Kachin"
+    ],
+    "basin": [
+     null,
+     "Irrawaddy"
+    ],
+    "sub-basin": [
+     null,
+     "Shweli"
+    ],
+    "latitude": [
+     null,
+     23.89943
+    ],
+    "longitude": [
+     null,
+     97.57397
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-11-30"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2842",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Shan"
+    ],
+    "basin": [
+     null,
+     "Irrawaddy"
+    ],
+    "sub-basin": [
+     null,
+     "Shweli"
+    ],
+    "latitude": [
+     null,
+     23.38903
+    ],
+    "longitude": [
+     null,
+     97.12224
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-11-30"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2843",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Kachin"
+    ],
+    "basin": [
+     null,
+     "Irrawaddy"
+    ],
+    "sub-basin": [
+     null,
+     "Chi Pwi Hka"
+    ],
+    "latitude": [
+     null,
+     25.69245
+    ],
+    "longitude": [
+     null,
+     98.45091
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-11-30"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2844",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Kachin"
+    ],
+    "basin": [
+     null,
+     "Irrawaddy"
+    ],
+    "sub-basin": [
+     null,
+     "Chi Pwi Hka"
+    ],
+    "latitude": [
+     null,
+     25.75616
+    ],
+    "longitude": [
+     null,
+     98.29985
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-11-30"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2847",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Shan"
+    ],
+    "basin": [
+     null,
+     "Salween"
+    ],
+    "sub-basin": [
+     null,
+     "Nanka Jiang"
+    ],
+    "latitude": [
+     null,
+     21.65578
+    ],
+    "longitude": [
+     null,
+     99.23689
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-11-30"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2848",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Shan"
+    ],
+    "basin": [
+     null,
+     "Mekong"
+    ],
+    "sub-basin": [
+     null,
+     "Lwe"
+    ],
+    "latitude": [
+     null,
+     21.7178
+    ],
+    "longitude": [
+     null,
+     99.23092
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-11-30"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2849",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Shan"
+    ],
+    "basin": [
+     null,
+     "Mekong"
+    ],
+    "sub-basin": [
+     null,
+     "Lwe"
+    ],
+    "latitude": [
+     null,
+     21.84647
+    ],
+    "longitude": [
+     null,
+     99.33615
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-11-30"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2850",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Shan"
+    ],
+    "basin": [
+     null,
+     "Mekong"
+    ],
+    "sub-basin": [
+     null,
+     "Lwe"
+    ],
+    "latitude": [
+     null,
+     21.96306
+    ],
+    "longitude": [
+     null,
+     99.32151
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-11-30"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2851",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Shan"
+    ],
+    "basin": [
+     null,
+     "Mekong"
+    ],
+    "sub-basin": [
+     null,
+     "Lwe"
+    ],
+    "latitude": [
+     null,
+     21.98919
+    ],
+    "longitude": [
+     null,
+     99.32795
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-11-30"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2852",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Shan"
+    ],
+    "basin": [
+     null,
+     "Mekong"
+    ],
+    "sub-basin": [
+     null,
+     "Lwe"
+    ],
+    "latitude": [
+     null,
+     21.95722
+    ],
+    "longitude": [
+     null,
+     99.36466
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-11-30"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2871",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Shan"
+    ],
+    "basin": [
+     null,
+     "Irrawaddy"
+    ],
+    "sub-basin": [
+     null,
+     "Shweli"
+    ],
+    "latitude": [
+     null,
+     23.14822
+    ],
+    "longitude": [
+     null,
+     97.11893
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-11-30"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2876",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Kachin"
+    ],
+    "basin": [
+     null,
+     "Irrawaddy"
+    ],
+    "sub-basin": [
+     null,
+     "Chi Pwi Hka"
+    ],
+    "latitude": [
+     null,
+     25.90221
+    ],
+    "longitude": [
+     null,
+     98.1786
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-12-07"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2877",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Kachin"
+    ],
+    "basin": [
+     null,
+     "Irrawaddy"
+    ],
+    "sub-basin": [
+     null,
+     "Chi Pwi Hka"
+    ],
+    "latitude": [
+     null,
+     25.74089
+    ],
+    "longitude": [
+     null,
+     98.25152
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-12-07"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2878",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Kachin"
+    ],
+    "basin": [
+     null,
+     "Irrawaddy"
+    ],
+    "sub-basin": [
+     null,
+     "Chi Pwi Hka"
+    ],
+    "latitude": [
+     null,
+     25.71634
+    ],
+    "longitude": [
+     null,
+     98.43107
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-12-07"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2879",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2025
+    ],
+    "state": [
+     null,
+     "Kachin"
+    ],
+    "basin": [
+     null,
+     "Irrawaddy"
+    ],
+    "sub-basin": [
+     null,
+     "Chi Pwi Hka"
+    ],
+    "latitude": [
+     null,
+     25.73475
+    ],
+    "longitude": [
+     null,
+     98.39628
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-12-07"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2880",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Kachin"
+    ],
+    "basin": [
+     null,
+     "Irrawaddy"
+    ],
+    "sub-basin": [
+     null,
+     "Chi Pwi Hka"
+    ],
+    "latitude": [
+     null,
+     25.76097
+    ],
+    "longitude": [
+     null,
+     98.35139
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-12-07"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2882",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Kachin"
+    ],
+    "basin": [
+     null,
+     "Irrawaddy"
+    ],
+    "sub-basin": [
+     null,
+     "Ta Hkaw Hka"
+    ],
+    "latitude": [
+     null,
+     24.33576
+    ],
+    "longitude": [
+     null,
+     97.57112
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-12-07"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2883",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Shan"
+    ],
+    "basin": [
+     null,
+     "Irrawaddy"
+    ],
+    "sub-basin": [
+     null,
+     "Shweli"
+    ],
+    "latitude": [
+     null,
+     23.36609
+    ],
+    "longitude": [
+     null,
+     97.12054
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-12-07"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2884",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Shan"
+    ],
+    "basin": [
+     null,
+     "Irrawaddy"
+    ],
+    "sub-basin": [
+     null,
+     "Shweli"
+    ],
+    "latitude": [
+     null,
+     23.19755
+    ],
+    "longitude": [
+     null,
+     97.16391
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-12-07"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2885",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Shan"
+    ],
+    "basin": [
+     null,
+     "Irrawaddy"
+    ],
+    "sub-basin": [
+     null,
+     "Shweli"
+    ],
+    "latitude": [
+     null,
+     23.71045
+    ],
+    "longitude": [
+     null,
+     97.65588
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-12-07"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2887",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Shan"
+    ],
+    "basin": [
+     null,
+     "Salween"
+    ],
+    "sub-basin": [
+     null,
+     "Nanka Jiang"
+    ],
+    "latitude": [
+     null,
+     21.8791
+    ],
+    "longitude": [
+     null,
+     99.23921
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-12-07"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2888",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Shan"
+    ],
+    "basin": [
+     null,
+     "Mekong"
+    ],
+    "sub-basin": [
+     null,
+     "Lwe"
+    ],
+    "latitude": [
+     null,
+     21.45988
+    ],
+    "longitude": [
+     null,
+     100.4181
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-12-07"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2903",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Shan"
+    ],
+    "basin": [
+     null,
+     "Mekong"
+    ],
+    "sub-basin": [
+     null,
+     "Lwe"
+    ],
+    "latitude": [
+     null,
+     21.83226
+    ],
+    "longitude": [
+     null,
+     99.33288
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-12-07"
+    ]
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "id": "S2905",
+   "kind": "added",
+   "fields": {
+    "year": [
+     null,
+     2026
+    ],
+    "state": [
+     null,
+     "Shan"
+    ],
+    "basin": [
+     null,
+     "Mekong"
+    ],
+    "sub-basin": [
+     null,
+     "Lwe"
+    ],
+    "latitude": [
+     null,
+     21.91613
+    ],
+    "longitude": [
+     null,
+     99.28609
+    ],
+    "source": [
+     null,
+     "Stimson Center/Planet Labs"
+    ],
+    "last updated": [
+     null,
+     "2026-12-07"
+    ]
+   }
+  }
+ ]
 }
