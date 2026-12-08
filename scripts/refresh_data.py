@@ -352,8 +352,11 @@ def main():
     write_json(DATA / "sites_snapshot.json", snap)
     write_json(DATA / "archive_snapshot.json", A)
     d = datetime.date.fromisoformat(date)
-    write_json(DATA / "snapshot.json", {"date": date, "short": f"{d.day} {d.strftime('%b %Y')}", "long": f"{d.day} {d.strftime('%B %Y')}",
-                                        "note": "Date the saved copies in sites_snapshot.json and archive_snapshot.json were taken."}, indent=1)
+    # "updated" is the exact UTC time of this run; the page shows it in each viewer's local time zone.
+    updated = (datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+               if "--date" not in args else f"{date}T00:00:00Z")
+    write_json(DATA / "snapshot.json", {"date": date, "updated": updated, "short": f"{d.day} {d.strftime('%b %Y')}", "long": f"{d.day} {d.strftime('%B %Y')}",
+                                        "note": "Date the saved copies in sites_snapshot.json and archive_snapshot.json were taken; 'updated' is the UTC time of that run."}, indent=1)
     write_json(changes_path, log, indent=1)
     print(f"Saved {len(S)} Stimson sites (of {total} sheet rows, via {how}), {len(M)} Myanmar Witness sites, {len(A)} BVC Archive items.")
 

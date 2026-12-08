@@ -14,7 +14,7 @@ This repository holds a single-page satellite-map dashboard of in-situ leach rar
 | `src/data/sites_snapshot.json` | Saved copy of the Stimson and Myanmar Witness sites, plus the Myanmar outline (compact coded format; see below). |
 | `src/data/archive_snapshot.json` | The only published copy of the BVC Archive: its "Articles and Reports" rows, `[date, title, source, author, notes, link]`. Social Media rows must never be written here, or anywhere else in this public repository. |
 | `src/data/admin1.json` | Kachin and Shan states, plus the bordering Chinese provinces Yunnan and Tibet/Xizang (Natural Earth 10m admin-1, rounded to 3 dp). |
-| `src/data/snapshot.json` | The date the saved copies were taken. Shown on the page. |
+| `src/data/snapshot.json` | The date the saved copies were taken, plus `updated` (UTC time of the refresh run). Shown on the page in the viewer's time zone. |
 | `reports.json` | The Reports tab. The page fetches it live; a copy is also embedded at build time. |
 | `changes.json` | Stimson change log, written by `scripts/refresh_data.py`. The page fetches it live; a copy is also embedded at build time. |
 | `scripts/refresh_data.py` | Fetches all three sources (the BVC sheet only with a service account key, or from `--bvc FILE`), rewrites the saved copies in `src/data/`, and appends Stimson differences to `changes.json`. `--from DIR` reads `stimson.csv`, `mw.json`, `bvc.csv` from a folder for testing. |
@@ -30,7 +30,7 @@ This repository holds a single-page satellite-map dashboard of in-situ leach rar
 
 ## Data sources
 
-The page loads each source live on every visit, and falls back to its embedded copy if the request fails.
+The page loads each source live on every visit, and falls back to its embedded copy if the request fails. The header's **Run all updates** button repeats that load (plus `changes.json`, `src/data/archive_snapshot.json` and `src/data/snapshot.json`) without a page reload, and shows the last update time in the viewer's local time zone. It can't start the GitHub workflow or the Reports task: a public page can't hold a token.
 
 | Data | Live request (made from the browser; all allow CORS) | Rules |
 |---|---|---|
