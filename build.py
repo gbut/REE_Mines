@@ -8,7 +8,7 @@ Inputs (all relative to the repository root):
   src/template.html               page markup, styles and script, with placeholders
   src/data/sites_snapshot.json    saved copy of the Stimson + Myanmar Witness sites and the Myanmar outline
   src/data/admin1.json            Kachin, Shan, Yunnan and Tibet boundaries (Natural Earth 10m admin-1)
-  src/data/archive_snapshot.json  saved copy of the BVC Archive (Articles and Reports section)
+  src/data/archive_snapshot.json  saved copy of the manually collected archive (Articles and Reports section)
   src/data/snapshot.json          the date the saved copies were taken
   reports.json                    the Reports list (also fetched live by the page)
   changes.json                    the Stimson change log written by scripts/refresh_data.py (also fetched live)

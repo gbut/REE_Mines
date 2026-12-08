@@ -2,8 +2,8 @@
 """Refresh the saved data copies and record what changed in the Stimson sheet.
 
 Run by .github/workflows/refresh-data.yml every day (and on demand). It:
-  1. fetches the Stimson sheet, the Myanmar Witness ArcGIS layer and the BVC Archive sheet;
-     the BVC sheet is private, so it is read with a Google service account (see below) or skipped;
+  1. fetches the Stimson sheet, the Myanmar Witness ArcGIS layer and the manually collected archive sheet;
+     the archive sheet is private, so it is read with a Google service account (see below) or skipped;
   2. rewrites src/data/sites_snapshot.json, src/data/archive_snapshot.json and src/data/snapshot.json;
   3. compares the new Stimson rows with the previous saved copy and appends any differences to changes.json;
   4. leaves build.py to the workflow, which rebuilds index.html.
@@ -11,15 +11,15 @@ Run by .github/workflows/refresh-data.yml every day (and on demand). It:
 Stimson site IDs are the sheet row number: S0634 is row 634 of the sheet (the header is row 1).
 They stay put when a row is edited or re-tagged, and only move if Stimson deletes or inserts rows above.
 
-The BVC Archive sheet is shared only with named accounts. To read it, share it (Viewer) with a Google service
+The manually collected archive sheet is shared only with named accounts. To read it, share it (Viewer) with a Google service
 account and put that account's JSON key in the GOOGLE_SERVICE_ACCOUNT_JSON environment variable (a GitHub
-Actions secret of the same name). Without the key, the BVC step is skipped and the saved copy is kept as it is.
+Actions secret of the same name). Without the key, the archive step is skipped and the saved copy is kept as it is.
 Only rows under the "Articles and Reports" header are ever written; "Social Media" rows are never saved.
 
 Usage:
   python3 scripts/refresh_data.py                  # live fetch
-  python3 scripts/refresh_data.py --bvc FILE       # read the BVC sheet's CSV (columns A-F) from FILE instead
-  python3 scripts/refresh_data.py --from DIR       # read stimson.csv, mw.json, bvc.csv from DIR (testing)
+  python3 scripts/refresh_data.py --archive FILE       # read the archive sheet's CSV (columns A-F) from FILE instead
+  python3 scripts/refresh_data.py --from DIR       # read stimson.csv, mw.json, archive.csv from DIR (testing)
   python3 scripts/refresh_data.py --date 2026-12-01
 """
 import csv, datetime, io, json, math, pathlib, re, sys, urllib.parse, urllib.request
@@ -28,13 +28,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "data"
 
 STIMSON_SHEET, STIMSON_GID = "1bfGeMKv3piuMtmnJJq_XW3cBwVwtYISSjX1o4jqRLZE", "1355866538"
-BVC_SHEET, BVC_GID = "1QNfqAaXdOlTA9PiWYg-fo8wqJ8dhZYWQytxXUMHMNPg", "0"
+ARCHIVE_SHEET, ARCHIVE_GID = "1QNfqAaXdOlTA9PiWYg-fo8wqJ8dhZYWQytxXUMHMNPg", "0"
 MW_URL = ("https://services-eu1.arcgis.com/06WOSMGHsCnaFyMp/arcgis/rest/services/rare_earth_arcgis_data_view/"
           "FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=5000&f=json")
 STIMSON_EXPORT = f"https://docs.google.com/spreadsheets/d/{STIMSON_SHEET}/export?format=csv&gid={STIMSON_GID}"
 STIMSON_GVIZ = (f"https://docs.google.com/spreadsheets/d/{STIMSON_SHEET}/gviz/tq?tqx=out:csv&headers=1&gid={STIMSON_GID}&tq="
                 + urllib.parse.quote("select *"))
-BVC_EXPORT = f"https://docs.google.com/spreadsheets/d/{BVC_SHEET}/export?format=csv&gid={BVC_GID}&range=A1:F5000"
+ARCHIVE_EXPORT = f"https://docs.google.com/spreadsheets/d/{ARCHIVE_SHEET}/export?format=csv&gid={ARCHIVE_GID}&range=A1:F5000"
 
 SOURCES = ["Shan Human Rights Foundation/Stimson Center/Planet Labs", "Myanmar Witness/Stimson Center/Planet Labs",
            "Stimson Center/Planet Labs", "USGS/Stimson Center/Planet Labs", "(not given)"]
@@ -63,7 +63,7 @@ def get_private_sheet(url):
                                                "User-Agent": "REE_Mines data refresh (github.com/gbut/REE_Mines)"})
     with urllib.request.urlopen(req, timeout=60) as r:
         if "text/csv" not in r.headers.get("Content-Type", ""):
-            raise SystemExit("BVC Archive: the export did not return CSV; is the sheet shared with the service account?")
+            raise SystemExit("Manually collected archive: the export did not return CSV; is the sheet shared with the service account?")
         return r.read().decode("utf-8-sig")
 
 
@@ -186,13 +186,13 @@ def parse_mw(text):
     return out
 
 
-def parse_bvc(text, prev):
+def parse_archive(text, prev):
     rows = list(csv.reader(io.StringIO(text)))
     # The column header row (Date, Title, Source, Author, Notes, Link) may sit below a note row, so look for it.
     is_head = lambda r: len(r) >= 6 and r[1].strip().lower() == "title" and r[5].strip().lower() == "link"
     h = next((i for i, r in enumerate(rows[:20]) if is_head(r)), None)
     if h is None:
-        raise SystemExit(f"BVC Archive: no Date/Title/.../Link header row in the first 20 rows; first row was {rows[0] if rows else []}")
+        raise SystemExit(f"Manually collected archive: no Date/Title/.../Link header row in the first 20 rows; first row was {rows[0] if rows else []}")
     snap_date = {r[5]: r[0] for r in prev if r[0]}
     sec, kept = None, []
     for r in rows[h + 1:]:
@@ -205,7 +205,7 @@ def parse_bvc(text, prev):
             link = c(r[5])
             kept.append([norm_date(r[0]) or snap_date.get(link, ""), c(r[1]), c(r[2]), c(r[3]), c(r[4]), link])
     if sec is None or len(kept) < 10:
-        raise SystemExit(f"BVC Archive: found {len(kept)} rows (section headers seen: {sec is not None})")
+        raise SystemExit(f"Manually collected archive: found {len(kept)} rows (section headers seen: {sec is not None})")
     return sorted(kept, key=lambda r: r[0] or "0", reverse=True)
 
 
@@ -287,13 +287,13 @@ def main():
     args = sys.argv[1:]
     date = args[args.index("--date") + 1] if "--date" in args else datetime.date.today().isoformat()
     src_dir = pathlib.Path(args[args.index("--from") + 1]) if "--from" in args else None
-    bvc_file = pathlib.Path(args[args.index("--bvc") + 1]) if "--bvc" in args else None
+    archive_file = pathlib.Path(args[args.index("--archive") + 1]) if "--archive" in args else None
 
     prev = json.loads((DATA / "sites_snapshot.json").read_text(encoding="utf-8"))
     prev_arc = json.loads((DATA / "archive_snapshot.json").read_text(encoding="utf-8"))
 
     if src_dir:
-        st_text, mw_text, bvc_text, how = (src_dir / "stimson.csv").read_text(), (src_dir / "mw.json").read_text(), (src_dir / "bvc.csv").read_text(), "file"
+        st_text, mw_text, archive_text, how = (src_dir / "stimson.csv").read_text(), (src_dir / "mw.json").read_text(), (src_dir / "archive.csv").read_text(), "file"
     else:
         try:
             st_text, how = get(STIMSON_EXPORT), "export"
@@ -301,15 +301,15 @@ def main():
             print(f"Stimson CSV export failed ({e}); using gviz select *", file=sys.stderr)
             st_text, how = get(STIMSON_GVIZ), "gviz"
         mw_text = get(MW_URL)
-        bvc_text = bvc_file.read_text(encoding="utf-8-sig") if bvc_file else get_private_sheet(BVC_EXPORT)
+        archive_text = archive_file.read_text(encoding="utf-8-sig") if archive_file else get_private_sheet(ARCHIVE_EXPORT)
 
     S, total = parse_stimson(st_text)
     M = parse_mw(mw_text)
-    if bvc_text is None:
-        print("BVC Archive: no GOOGLE_SERVICE_ACCOUNT_JSON key, so the private sheet was not read; keeping the saved copy.")
+    if archive_text is None:
+        print("Manually collected archive: no GOOGLE_SERVICE_ACCOUNT_JSON key, so the private sheet was not read; keeping the saved copy.")
         A = prev_arc
     else:
-        A = parse_bvc(bvc_text, prev_arc)
+        A = parse_archive(archive_text, prev_arc)
     if len(M) < 50:
         raise SystemExit(f"Myanmar Witness layer: only {len(M)} sites")
 
@@ -358,7 +358,7 @@ def main():
     write_json(DATA / "snapshot.json", {"date": date, "updated": updated, "short": f"{d.day} {d.strftime('%b %Y')}", "long": f"{d.day} {d.strftime('%B %Y')}",
                                         "note": "Date the saved copies in sites_snapshot.json and archive_snapshot.json were taken; 'updated' is the UTC time of that run."}, indent=1)
     write_json(changes_path, log, indent=1)
-    print(f"Saved {len(S)} Stimson sites (of {total} sheet rows, via {how}), {len(M)} Myanmar Witness sites, {len(A)} BVC Archive items.")
+    print(f"Saved {len(S)} Stimson sites (of {total} sheet rows, via {how}), {len(M)} Myanmar Witness sites, {len(A)} manually collected archive items.")
 
 
 def idx_pair(T, pair):
