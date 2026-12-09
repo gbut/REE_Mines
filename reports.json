@@ -169,5 +169,32 @@
   "url": "https://www.nst.com.my/amp/world/region/2026/12/1590956/i-dont-know-how-much-ive-taken-toxic-pollution-threatens-kok-river",
   "note": "Puts a human face on the downstream cost of Shan State mining, with Chiang Rai farmers and fishers describing poisoned water as Thai health officials confirm dozens of residents with elevated arsenic.",
   "added": "2026-12-07"
+ },
+ {
+  "type": "News",
+  "org": "Mongabay",
+  "date": "2026-12-07",
+  "title": "Myanmar mining pollution sparks protests and policy shifts in Thailand",
+  "url": "https://news.mongabay.com/2026/12/myanmar-mining-pollution-sparks-protests-and-policy-shifts-in-thailand/",
+  "note": "Looks at protests in Chiang Rai and Thailand's new curbs on chemicals used for in-situ leaching at Shan State rare earth mines, and questions whether the ban will do more than signal intent.",
+  "added": "2026-12-09"
+ },
+ {
+  "type": "News",
+  "org": "The Nation (Thailand)",
+  "date": "2026-12-01",
+  "title": "Thailand curbs 4 mining chemicals, plans Myanmar ore checks",
+  "url": "https://www.nationthailand.com/news/general/40074123",
+  "note": "Reports the Royal Gazette controls on four leaching chemicals in 15 border districts, with an early estimate that most chemicals used at Shan State rare earth sites pass through Thailand.",
+  "added": "2026-12-09"
+ },
+ {
+  "type": "News",
+  "org": "The Nation (Thailand)",
+  "date": "2026-11-26",
+  "title": "Thailand seeks six-month halt at Myanmar mines over arsenic in border rivers",
+  "url": "https://www.nationthailand.com/news/asean/40073968",
+  "note": "Gives Thai researchers' thorium-marker estimates attributing roughly a third to a half of the excess arsenic in the Kok and Sai rivers to rare earth mining upstream.",
+  "added": "2026-12-09"
  }
 ]
