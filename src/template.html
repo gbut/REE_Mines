@@ -470,7 +470,7 @@ function links(p){const ll=`${fmt(p.la)},${fmt(p.lo)}`;
  return `<div class="links">
  <a href="https://www.google.com/maps/@${p.la},${p.lo},800m/data=!3m1!1e3" target="_blank" rel="noopener">Google satellite</a>
  <a href="https://livingatlas.arcgis.com/wayback/#mapCenter=${p.lo}%2C${p.la}%2C16" target="_blank" rel="noopener">Esri Wayback (imagery history)</a>
- <a href="https://earth.google.com/web/@${p.la},${p.lo},0a,1500d,35y,0h,0t,0r" target="_blank" rel="noopener">Google Earth</a>
+ <a href="https://earth.google.com/web/@${p.la},${p.lo},0a,5000d,35y,0h,0t,0r" target="_blank" rel="noopener">Google Earth</a>
  <a href="https://browser.dataspace.copernicus.eu/?zoom=15&lat=${p.la}&lng=${p.lo}" target="_blank" rel="noopener">Copernicus Browser (Sentinel-2)</a>
  <button data-copy="${ll}">Copy coordinates</button></div>`}
 function select(id,fly){
