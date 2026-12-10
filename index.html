@@ -456,6 +456,33 @@ const REPS_SNAP=[
   "url": "https://www.nationthailand.com/news/asean/40073968",
   "note": "Gives Thai researchers' thorium-marker estimates attributing roughly a third to a half of the excess arsenic in the Kok and Sai rivers to rare earth mining upstream.",
   "added": "2026-12-09"
+ },
+ {
+  "type": "News",
+  "org": "The Nation (Thailand)",
+  "date": "2026-12-09",
+  "title": "Thailand traces Myanmar mine owners after 2019–26 river study flags 17 sites",
+  "url": "https://www.nationthailand.com/news/general/40074431",
+  "note": "Thai officials are identifying who owns, finances and buys from Shan State riverbank mines before pollution talks, after a multi-year satellite and field study tied 17 of them to contaminated water crossing the border.",
+  "added": "2026-12-10"
+ },
+ {
+  "type": "News",
+  "org": "The Nation (Thailand)",
+  "date": "2026-12-05",
+  "title": "Thailand presses for December talks on joint river tests at six sites in Myanmar",
+  "url": "https://www.nationthailand.com/news/politics/40074306",
+  "note": "Bangkok is pushing for a second working-group round to agree joint water sampling at four Kok and two Sai river sites inside Myanmar, amid reports that Naypyidaw rejected a six-month mining pause.",
+  "added": "2026-12-10"
+ },
+ {
+  "type": "News",
+  "org": "Al Jazeera",
+  "date": "2026-11-18",
+  "title": "Myanmar-linked arsenic pollution prompts clean water scramble in Thailand",
+  "url": "https://www.aljazeera.com/news/2026/11/18/arsenic-pollution-linked-to-myanmar-mining-prompts-water-alert-in-thailand",
+  "note": "Describes emergency clean-water supplies for over 20,000 Chiang Rai households and the blame placed on rebel-held rare earth and gold mining upstream in Myanmar.",
+  "added": "2026-12-10"
  }
 ];
 const CHG_SNAP={
@@ -672,7 +699,8 @@ function links(p){const ll=`${fmt(p.la)},${fmt(p.lo)}`;
  return `<div class="links">
  <a href="https://www.google.com/maps/@${p.la},${p.lo},800m/data=!3m1!1e3" target="_blank" rel="noopener">Google satellite</a>
  <a href="https://livingatlas.arcgis.com/wayback/#mapCenter=${p.lo}%2C${p.la}%2C16" target="_blank" rel="noopener">Esri Wayback (imagery history)</a>
- <a href="https://apps.sentinel-hub.com/eo-browser/?zoom=15&lat=${p.la}&lng=${p.lo}" target="_blank" rel="noopener">Sentinel EO Browser</a>
+ <a href="https://earth.google.com/web/@${p.la},${p.lo},0a,1500d,35y,0h,0t,0r" target="_blank" rel="noopener">Google Earth</a>
+ <a href="https://browser.dataspace.copernicus.eu/?zoom=15&lat=${p.la}&lng=${p.lo}" target="_blank" rel="noopener">Copernicus Browser (Sentinel-2)</a>
  <button data-copy="${ll}">Copy coordinates</button></div>`}
 function select(id,fly){
  const p=byId[id];if(!p)return;
