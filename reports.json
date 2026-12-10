@@ -196,5 +196,32 @@
   "url": "https://www.nationthailand.com/news/asean/40073968",
   "note": "Gives Thai researchers' thorium-marker estimates attributing roughly a third to a half of the excess arsenic in the Kok and Sai rivers to rare earth mining upstream.",
   "added": "2026-12-09"
+ },
+ {
+  "type": "News",
+  "org": "The Nation (Thailand)",
+  "date": "2026-12-09",
+  "title": "Thailand traces Myanmar mine owners after 2019–26 river study flags 17 sites",
+  "url": "https://www.nationthailand.com/news/general/40074431",
+  "note": "Thai officials are identifying who owns, finances and buys from Shan State riverbank mines before pollution talks, after a multi-year satellite and field study tied 17 of them to contaminated water crossing the border.",
+  "added": "2026-12-10"
+ },
+ {
+  "type": "News",
+  "org": "The Nation (Thailand)",
+  "date": "2026-12-05",
+  "title": "Thailand presses for December talks on joint river tests at six sites in Myanmar",
+  "url": "https://www.nationthailand.com/news/politics/40074306",
+  "note": "Bangkok is pushing for a second working-group round to agree joint water sampling at four Kok and two Sai river sites inside Myanmar, amid reports that Naypyidaw rejected a six-month mining pause.",
+  "added": "2026-12-10"
+ },
+ {
+  "type": "News",
+  "org": "Al Jazeera",
+  "date": "2026-11-18",
+  "title": "Myanmar-linked arsenic pollution prompts clean water scramble in Thailand",
+  "url": "https://www.aljazeera.com/news/2026/11/18/arsenic-pollution-linked-to-myanmar-mining-prompts-water-alert-in-thailand",
+  "note": "Describes emergency clean-water supplies for over 20,000 Chiang Rai households and the blame placed on rebel-held rare earth and gold mining upstream in Myanmar.",
+  "added": "2026-12-10"
  }
 ]
