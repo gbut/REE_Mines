@@ -1,0 +1,61 @@
+# Publishes the `experimental` branch as a preview at https://gbut.github.io/REE_Mines/experimental/
+# The live site (repository root on `main`) is untouched: this only writes the experimental/ folder on `main`,
+# which GitHub Pages then serves alongside the live page.
+name: Deploy experimental preview
+
+on:
+  push:
+    branches: [experimental]
+  workflow_dispatch:
+  workflow_run:                       # after each daily data refresh, so the preview shows current data
+    workflows: ["Refresh saved data"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-experimental
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the experimental branch
+        uses: actions/checkout@v4
+        with:
+          ref: experimental
+          path: exp
+
+      - name: Check out main (current data, and where the preview is published)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the preview with main's current data
+        run: python3 exp/scripts/build_experimental.py "$RUNNER_TEMP/preview" --data-from main
+
+      - name: Publish to experimental/ on main
+        working-directory: main
+        run: |
+          rm -rf experimental
+          cp -r "$RUNNER_TEMP/preview" experimental
+          git add -A experimental
+          if git diff --cached --quiet; then
+            echo "Preview unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898499+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Deploy experimental preview (experimental@$(git -C ../exp rev-parse --short HEAD))"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1

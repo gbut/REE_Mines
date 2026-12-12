@@ -3,6 +3,7 @@
 This repository holds a single-page satellite-map dashboard of in-situ leach rare earth mines in Kachin and Shan states, Burma (Myanmar).
 
 - **Live site:** https://gbut.github.io/REE_Mines/ (GitHub Pages, served from `main` at `/`). Every push to `main` redeploys it within about a minute.
+- **Experimental preview:** https://gbut.github.io/REE_Mines/experimental/, built from the `experimental` branch (see "Experimental branch" below).
 - **Owner:** gbut. The owner prefers "Burma" in prose, though data sources say "Myanmar".
 
 ## Layout
@@ -19,6 +20,8 @@ This repository holds a single-page satellite-map dashboard of in-situ leach rar
 | `changes.json` | Stimson change log, written by `scripts/refresh_data.py`. The page fetches it live; a copy is also embedded at build time. |
 | `scripts/refresh_data.py` | Fetches all three sources (the archive sheet only with a service account key, or from `--archive FILE`), rewrites the saved copies in `src/data/`, and appends Stimson differences to `changes.json`. `--from DIR` reads `stimson.csv`, `mw.json`, `archive.csv` from a folder for testing. |
 | `.github/workflows/refresh-data.yml` | Runs the refresh script (with the `GOOGLE_SERVICE_ACCOUNT_JSON` secret for the private archive sheet), then `build.py`, every day at 15:17 UTC (after the daily Reports task), on manual dispatch, and on any push that changes the script or workflow. Commits to `main` if anything changed. |
+| `experimental/` | **Generated preview of the `experimental` branch. Do not edit on `main`**; `.github/workflows/deploy-experimental.yml` overwrites it. |
+| `scripts/build_experimental.py` + `.github/workflows/deploy-experimental.yml` | Build and publish the experimental preview (see "Experimental branch"). |
 | `build.py` | Builds `index.html`. Run `python3 build.py --check` to confirm the built file is current. |
 
 ## Workflow for any change
@@ -27,6 +30,17 @@ This repository holds a single-page satellite-map dashboard of in-situ leach rar
 2. Run `python3 build.py`, then `python3 build.py --check`.
 3. Test locally if the change touches the script. Chrome is at `/usr/bin/google-chrome`; use playwright-core with `--allow-file-access-from-files`. Load the page and check for page errors and the counts in the header. The sandbox can't reach Google or ArcGIS, so the page falls back to the saved copies. To test the live code paths, intercept the requests with `page.route` and return mock CSV/JSON.
 4. Commit and push to `main`. After about a minute, open the live site and confirm the header status reads "live" for each source.
+
+## Experimental branch
+
+Try out dashboard changes on the `experimental` branch before they go live.
+
+- **Make changes there:** `git checkout experimental`, edit `src/template.html` as usual, run `python3 build.py`, commit and push to `experimental`. Never push experiments to `main`.
+- **Deploy:** every push to `experimental` runs **Deploy experimental preview**, which builds the branch with `scripts/build_experimental.py` and commits the result to the `experimental/` folder on `main`. GitHub Pages then serves it at https://gbut.github.io/REE_Mines/experimental/ within about a minute. The live page at the root is not changed.
+- **Data:** the preview is built with `main`'s current data files (`src/data/`, `reports.json`, `changes.json`) and is rebuilt after each daily refresh, so it shows the same data as the live site. Stimson and Myanmar Witness load live as usual. To preview a change to a data file's format, run `python3 scripts/build_experimental.py OUT_DIR` without `--data-from` locally.
+- **Marked as a preview:** the published page has an "EXPERIMENTAL" banner with the branch commit and a link to the live site, a `[Experimental]` title prefix and a `noindex` tag. These are added at deploy time, not in `src/template.html`, so merging doesn't carry them to the live site.
+- **Promote to live:** merge `experimental` into `main` (or cherry-pick the commits), then run `python3 build.py` on `main` and push. Before merging, bring `experimental` up to date with `main` (`git merge main`) so it doesn't overwrite newer daily data. Don't merge the `experimental/` folder; it exists only on `main`.
+- **Keep it current:** the daily jobs (Reports task, refresh workflow) commit only to `main`. Merge `main` into `experimental` from time to time so template changes don't drift.
 
 ## Data sources
 

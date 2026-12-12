@@ -14,6 +14,8 @@ A satellite-map dashboard of in-situ leach rare earth mines in Kachin and Shan s
 | `changes.json` | Changes found in Stimson's Burma rare earth rows by the daily comparison. Shown in the **Data** tab and on each site's card. |
 | `scripts/refresh_data.py` | Fetches the sources, refreshes the saved copies and updates `changes.json`. |
 | `.github/workflows/refresh-data.yml` | Runs the refresh daily (15:17 UTC) and commits the result. |
+| `experimental/` | Generated preview of the `experimental` branch, served at https://gbut.github.io/REE_Mines/experimental/. Don't edit it here. |
+| `scripts/build_experimental.py`, `.github/workflows/deploy-experimental.yml` | Build and publish that preview on every push to `experimental` and after each daily refresh. |
 | `CLAUDE.md` | Working notes for Claude sessions that maintain this repository. |
 
 ## Where the data comes from
