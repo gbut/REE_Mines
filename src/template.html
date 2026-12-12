@@ -97,12 +97,6 @@ button,select,input{font-family:inherit}
 .arc .meta{font-size:12px;color:var(--mute)}
 .tag.claude{color:#c9b8ff;border-color:#8f7ad9}
 .tag.new{color:var(--acc);border-color:var(--acc)}
-.candw{background:none;border:0}
-.cand{display:block;width:10px;height:10px;margin:1px;transform:rotate(45deg);border:2px solid #ff5fd2;background:#ff5fd2;box-shadow:0 0 0 1px #1a0d05;box-sizing:border-box;cursor:pointer}
-.cand.excavation{background:rgba(255,95,210,.15)}
-.cand.uncertain{background:none;border-style:dashed}
-.cand.sel{border-color:#fff;box-shadow:0 0 0 2px #ff5fd2;transform:rotate(45deg) scale(1.5)}
-.sw.dia{border-radius:0;transform:rotate(45deg) scale(.85);border:2px solid #ff5fd2}
 .cnt{margin:4px 0 10px;font-size:14px}.cnt b{color:var(--acc)}
 .arc p{margin:3px 0 0;font-size:13px;color:#cfe0dc}
 .leaflet-control-attribution{background:rgba(15,28,27,.8)!important;color:var(--mute)!important}
@@ -148,9 +142,6 @@ code{font-size:12px;overflow-wrap:anywhere}
   <div id="lyrS"></div>
   <div class="grp">Myanmar Witness (CIR) &amp; Mizzima — Rare Earth Mining Map (ArcGIS)</div>
   <div id="lyrM"></div>
-  <div class="grp"><span class="tag claude">✦ Found by Claude</span> Possible mines not in either dataset. <b>Unreviewed, experimental.</b></div>
-  <div id="lyrC"></div>
-  <p class="small" style="margin:4px 0 0">Found in Sentinel-2 imagery by a classifier trained on the sites above, then screened by an image model. No one has confirmed them yet. Click a ◆ for details; the Data tab explains the method.</p>
   <div class="grp">Reference</div>
   <label class="lyr"><input type="checkbox" id="oBorder" checked><span class="sw" style="background:none;border:2px dashed #fff"></span><span>Myanmar outline (Natural Earth 1:10m)</span><small></small></label>
   <label class="lyr"><input type="checkbox" id="oAdmin" checked><span class="sw" style="background:none;border:2px solid #8dffa8"></span><span>Kachin &amp; Shan states; bordering Chinese provinces</span><small>4</small></label>
@@ -220,9 +211,6 @@ code{font-size:12px;overflow-wrap:anywhere}
   <h2>Changes to Stimson's rows</h2>
   <p class="small" id="chgNote"></p>
   <div id="chgList"></div>
-  <h2>Possible new mines found by Claude (experimental)</h2>
-  <div id="candAbout" class="small"></div>
-  <div class="row" style="margin-top:8px"><button class="btn" id="candCsv">Download candidates (CSV) for review</button></div>
   <h2>Caveats</h2>
   <ul class="small">
    <li>Points mark mine sites, not their footprints. One site can have dozens of leach pools.</li>
@@ -272,7 +260,6 @@ const AREAS=[
 
 const REPS_SNAP=/*REPORTS*/null;
 const CHG_SNAP=/*CHANGES*/null;
-const CAND=/*CANDIDATES*/null;
 
 /* ---------- data ---------- */
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -516,47 +503,6 @@ det.onclick=e=>{
 };
 document.getElementById("q").onkeydown=e=>{if(e.key!=="Enter")return;let v=e.target.value.trim().toUpperCase();if(/^S\d+$/.test(v))v="S"+String(+v.slice(1)).padStart(4,"0");if(/^RE\d+$/.test(v))v="RE"+v.slice(2).padStart(4,"0");
  if(byId[v])select(v,true);else e.target.value="",e.target.placeholder="No site "+v+". Try "+(Object.keys(byId).find(k=>k[0]==="S")||"S0073")+" or "+(Object.keys(byId).find(k=>k.startsWith("RE"))||"RE0045")};
-
-/* ---------- candidate mines found by Claude (candidates.json; experimental, unreviewed) ---------- */
-const CT={hillside:["Hillside clearings and ponds (leach-style)","sw dia","background:#ff5fd2"],excavation:["Large or riverside excavation (type unclear)","sw dia","background:rgba(255,95,210,.15)"],uncertain:["Image check uncertain","sw dia","border-style:dashed"]};
-const cfd=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||"");return m?`${+m[3]} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1]} ${m[1]}`:(d||"")};
-const candOn={hillside:1,excavation:1,uncertain:1};const candMk=new Map();let candSel=null;
-const candLayer=L.layerGroup().addTo(map);
-const CL=(CAND&&CAND.candidates)||[];
-CL.forEach(c=>{const m=L.marker([c.lat,c.lon],{icon:L.divIcon({className:"candw",html:`<i class="cand ${c.tier}"></i>`,iconSize:[12,12]}),keyboard:false,riseOnHover:true});
- m.bindTooltip(`${c.id} · possible mine (unreviewed)`,{direction:"top",offset:[0,-6]});m.on("click",()=>selCand(c.id,false));candMk.set(c.id,m)});
-function drawCand(){candLayer.clearLayers();CL.forEach(c=>{if(candOn[c.tier]&&c.review!=="rejected")candLayer.addLayer(candMk.get(c.id))})}
-document.getElementById("lyrC").innerHTML=Object.entries(CT).map(([k,v])=>`<label class="lyr"><input type="checkbox" data-ct="${k}" checked><span class="${v[1]}" style="${v[2]}"></span><span>${v[0]}</span><small>${CL.filter(c=>c.tier===k).length}</small></label>`).join("");
-document.getElementById("lyrC").onchange=e=>{candOn[e.target.dataset.ct]=e.target.checked?1:0;drawCand()};
-document.getElementById("reset").addEventListener("click",()=>{Object.keys(candOn).forEach(k=>candOn[k]=1);drawCand()});
-drawCand();
-function selCand(id,fly){const c=CL.find(x=>x.id===id);if(!c)return;
- if(st.sel&&markers.get(st.sel)){markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null}
- if(candSel)candMk.get(candSel).getElement()?.firstChild.classList.remove("sel");candSel=id;candMk.get(id).getElement()?.firstChild.classList.add("sel");
- if(fly)map.flyTo([c.lat,c.lon],Math.max(map.getZoom(),14),{duration:.8});
- const same=CL.filter(x=>x.site===c.site);
- const flag=c.km_outside_border>0?`<div class="flag">The tile centre lies ${c.km_outside_border} km beyond the coarse Natural Earth border line. Check which side of the border it is on.</div>`:"";
- det.innerHTML=`<button class="x" aria-label="Close details">×</button><div class="small" style="color:#ff5fd2">◆ Possible mine found by Claude</div><h3>${c.id}</h3>
- <div class="flag" style="color:#ffd2f1;background:#3a1430;border-color:#7a2a63"><b>Unreviewed.</b> Not in the Stimson or Myanmar Witness data. Found automatically in 10 m imagery; no person has checked it. Use the imagery links below to confirm or reject it.</div>${flag}
- <table><tr><td>Image check</td><td>${esc(CAND.tiers[c.tier]||c.tier)}</td></tr>
- <tr><td>Area</td><td>${esc(c.region)}</td></tr>
- <tr><td>Centre of tile</td><td>${c.lat.toFixed(4)}, ${c.lon.toFixed(4)} (tile ≈1.3 km square)</td></tr>
- <tr><td>Image date</td><td>Sentinel-2, ${cfd(c.image_date)}</td></tr>
- <tr><td>Nearest known site</td><td><a href="#" data-go="${c.nearest_known}">${c.nearest_known}</a>, ${c.nearest_known_km} km away</td></tr>
- <tr><td>Group</td><td>${same.length>1?`${c.site}: ${same.length} neighbouring tiles (${same.map(x=>x.id===c.id?x.id:`<a href="#" data-cand="${x.id}">${x.id}</a>`).join(", ")})`:`${c.site} (single tile)`}</td></tr>
- <tr><td>Classifier margin</td><td>${c.classifier_margin!=null?c.classifier_margin.toFixed(2)+" (higher = clearer match to known mines)":"Flagged by the first classifier only"}</td></tr>
- <tr><td>Review status</td><td>${esc(c.review)}</td></tr></table>${links({la:c.lat,lo:c.lon})}`;det.classList.add("on")}
-det.addEventListener("click",e=>{const a=e.target.closest("[data-cand]");if(a){e.preventDefault();selCand(a.dataset.cand,true);return}
- if(e.target.closest(".x")&&candSel){candMk.get(candSel).getElement()?.firstChild.classList.remove("sel");candSel=null}});
-if(CAND){const f=CAND.feasibility,m=CAND.method,n=k=>CL.filter(c=>c.tier===k).length;
- document.getElementById("candAbout").innerHTML=`<p>${esc(CAND.about)}</p>
- <p><b>${CL.length}</b> candidate tiles in <b>${new Set(CL.map(c=>c.site)).size}</b> groups: ${n("hillside")} hillside leach-style, ${n("excavation")} large or riverside excavations, ${n("uncertain")} uncertain. Generated ${cfd(CAND.generated)}.</p>
- <p><b>How they were found.</b> ${esc(m.imagery)}. ${esc(m.classifier)}. Scan areas: ${m.scan_areas.map(esc).join("; ")}. Kept: ${esc(m.new_rule)}. ${esc(m.image_check)}.</p>
- <p><b>How reliable is it?</b> In a hold-out test, a classifier trained only on Chipwi-Pangwa put ${esc(f.holdout_recall.Momauk)} known Momauk points and ${esc(f.holdout_recall["Mong La"])} known Mong La points in tiles it labelled as mines (cloud hid the main Mong La cluster). ${esc(f.image_check_of_new_tiles)}. Of ${f.tiles_flagged} tiles flagged, ${f.within_1km_of_known} were within 1 km of a known site and ${f.over_1km_into_China} lay more than 1 km into China; both were left out.</p>
- <p><b>Limits.</b> ${esc(m.limits)}</p>`}
-document.getElementById("candCsv").onclick=()=>{const h=["id","site","lat","lon","region","tier","image_date","nearest_known","nearest_known_km","km_outside_border","classifier_margin","review","google_satellite"];
- const rows=CL.map(c=>h.map(k=>k==="google_satellite"?`https://www.google.com/maps/@${c.lat},${c.lon},1500m/data=!3m1!1e3`:c[k]??"").map(v=>/[",]/.test(String(v))?`"${String(v).replace(/"/g,'""')}"`:v).join(","));
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([[h.join(","),...rows].join("\n")],{type:"text/csv"}));a.download="burma_ree_candidates_unreviewed.csv";a.click()};
 
 /* ---------- areas & reports ---------- */
 function flyArea(i){const a=AREAS[i];map.flyTo(a.c,a.z,{duration:1})}

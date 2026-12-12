@@ -42,15 +42,6 @@ Try out dashboard changes on the `experimental` branch before they go live.
 - **Promote to live:** merge `experimental` into `main` (or cherry-pick the commits), then run `python3 build.py` on `main` and push. Before merging, bring `experimental` up to date with `main` (`git merge main`) so it doesn't overwrite newer daily data. Don't merge the `experimental/` folder; it exists only on `main`.
 - **Keep it current:** the daily jobs (Reports task, refresh workflow) commit only to `main`. Merge `main` into `experimental` from time to time so template changes don't drift.
 
-## Candidate mines found by Claude (experimental branch only)
-
-`candidates.json` holds possible mines that are in neither dataset. `build.py` embeds it as `/*CANDIDATES*/` (or `null` if the file is missing). The page shows the candidates as pink ◆ in a "Found by Claude" layer group, kept separate from the site counts and filters, with a details card and a CSV export in the Data tab.
-
-- **How the list was made (11 Dec 2026, one-off feasibility test):** Legend Geo `s2` index, classifier `ree-isl-mines` v2, with labels ree_mine / jade_open_pit / farmland / town / forest / cloud, trained on known sites. It was applied over four scan boxes (see `method` in the file). Tiles within 1 km of a known point, or more than 1 km into China, were dropped. The rest were checked with `imagery_check` against five alternative claims, and tiles judged farmland, plantation, village, town or forest were dropped.
-- **Tiers:** `hillside` (leach-style pattern), `excavation` (large or riverside pit; type unclear, possibly gold), `uncertain`.
-- **Review:** the owner reviews the candidates by hand. Record each verdict in `review` (`unreviewed` → `confirmed` or `rejected`). The page hides `rejected` items. Don't add candidates to the Stimson or Myanmar Witness layers.
-- **Clouds** read as bright bare ground at 10 m, so keep the `cloud` label when rebuilding the classifier.
-
 ## Data sources
 
 The page loads each source on every visit (plus `changes.json`, `src/data/archive_snapshot.json` and `src/data/snapshot.json`), and falls back to its embedded copy if a request fails. Only Stimson and Myanmar Witness are truly live. Reports & Articles change once a day, so the header status reads "Reports & Articles: updated daily (last <snapshot.json `updated`, in the viewer's time zone>)". The header's "Last update" line shows when this page load fetched the data. (A "Run all updates" button was removed on 8 Dec 2026: it only repeated the page-load fetch.)
