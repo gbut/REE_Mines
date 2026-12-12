@@ -12,6 +12,7 @@ Inputs (all relative to the repository root):
   src/data/snapshot.json          the date the saved copies were taken
   reports.json                    the Reports list (also fetched live by the page)
   changes.json                    the Stimson change log written by scripts/refresh_data.py (also fetched live)
+  candidates.json                 possible new mines found by Claude in satellite imagery (experimental branch; optional)
 
 The saved copies are only fallbacks: the page loads every source live when it opens.
 """
@@ -36,6 +37,7 @@ def build():
         "/*ARCHIVE*/null": embed(read("src/data/archive_snapshot.json")),
         "/*REPORTS*/null": embed(read("reports.json")),
         "/*CHANGES*/null": embed(read("changes.json")),
+        "/*CANDIDATES*/null": embed(read("candidates.json")) if (ROOT / "candidates.json").exists() else "null",
         "{{SNAPSHOT_DATE}}": snap["short"],
         "{{SNAPSHOT_DATE_LONG}}": snap["long"],
         "{{SNAPSHOT_UPDATED}}": snap.get("updated", ""),
