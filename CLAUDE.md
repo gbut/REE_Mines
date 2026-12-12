@@ -42,6 +42,15 @@ Try out dashboard changes on the `experimental` branch before they go live.
 - **Promote to live:** merge `experimental` into `main` (or cherry-pick the commits), then run `python3 build.py` on `main` and push. Before merging, bring `experimental` up to date with `main` (`git merge main`) so it doesn't overwrite newer daily data. Don't merge the `experimental/` folder; it exists only on `main`.
 - **Keep it current:** the daily jobs (Reports task, refresh workflow) commit only to `main`. Merge `main` into `experimental` from time to time so template changes don't drift.
 
+## USGS leach tank points (experimental branch, added 11 Dec 2026)
+
+`src/data/usgs_tanks.json` holds the Burma points (6,655 of 9,744) from the USGS data release by Padilla and Lederer, 2025: *Point locations for rare earth element leachate collection and precipitation tanks from ion-adsorption clay deposits in Burma (Myanmar) and China…* (https://doi.org/10.5066/P1BSFNQ2, CC0 public domain).
+- **What a point is:** the centre of one tank, marked on Esri or Google imagery dated 2019–2025.
+- **File format:** rows are `[lat, lon, confidence index into C, imagery source index into S, imagery date, state index into A]`.
+- **Static data:** USGS plans no updates, so the daily refresh doesn't touch this file. To rebuild it, read `REELeachTanks_20250912.shp` and keep `ADM0 = Burma`.
+- **On the page:** the file is fetched in the background, not embedded. `scripts/build_experimental.py` copies it into the preview. The page shows a "USGS leach tanks" layer, off by default and also off after "Reset filters", with a details card for each tank. Each Stimson and Myanmar Witness card gets a "USGS tanks within 300 m" row. The Data tab section computes its comparison numbers in the browser.
+- **What it adds:** 88% of the tanks are within 300 m of a Stimson or Myanmar Witness point, and all but 4 are within 1 km. The tanks add detail and corroboration inside known areas, not new mining areas. They are also good labelled training data if detection is attempted again with high-resolution imagery.
+
 ## Tried and abandoned: detecting new mines in Sentinel-2 imagery (11 Dec 2026)
 
 A one-off test tried to find mines missing from both datasets. It used a Legend Geo classifier on 10 m Sentinel-2 imagery (`ree-isl-mines` v2), trained on known sites, with image-model checks of each hit. It produced 72 candidates, which were shown on the experimental preview (commit 5138a06, reverted). **None held up.** The owner checked many of the candidates in Esri Wayback and found no leach ponds at any of them. Why it failed:

@@ -18,7 +18,7 @@ import pathlib, shutil, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA_FILES = ["src/data/sites_snapshot.json", "src/data/admin1.json", "src/data/archive_snapshot.json",
               "src/data/snapshot.json", "reports.json", "changes.json"]
-FETCHED = ["reports.json", "changes.json", "src/data/archive_snapshot.json", "src/data/snapshot.json"]
+FETCHED = ["reports.json", "changes.json", "src/data/archive_snapshot.json", "src/data/snapshot.json", "src/data/usgs_tanks.json"]
 LIVE_URL = "https://gbut.github.io/REE_Mines/"
 
 BANNER = f"""<div id="exp-banner" style="position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:100000;
@@ -57,7 +57,8 @@ def main():
     (out / "src/data").mkdir(parents=True)
     (out / "index.html").write_text(html, encoding="utf-8")
     for f in FETCHED:
-        shutil.copy2(ROOT / f, out / f)
+        if (ROOT / f).exists():
+            shutil.copy2(ROOT / f, out / f)
     print(f"wrote experimental preview to {out} (commit {commit})")
 
 if __name__ == "__main__":
