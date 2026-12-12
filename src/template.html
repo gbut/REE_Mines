@@ -157,7 +157,7 @@ code{font-size:12px;overflow-wrap:anywhere}
   <label class="lyr"><input type="checkbox" id="oAreas" checked><span class="sw" style="background:var(--acc)"></span><span>Mining-area labels</span><small>8</small></label>
   <label class="lyr"><input type="checkbox" id="oLabels" checked><span class="sw" style="background:#fff"></span><span>Place names &amp; borders (Esri)</span><small></small></label>
   <h2>Find a site</h2>
-  <input type="search" id="q" placeholder="Site ID, e.g. S0634 or RE0045" aria-label="Find site by ID">
+  <input type="search" id="q" placeholder="Site ID, e.g. S0073 or RE0045" aria-label="Find site by ID">
   <h2>Mines by first year in the record</h2>
   <div class="hist" id="hist"></div>
   <div class="hlab" id="hlab"></div>
@@ -216,7 +216,7 @@ code{font-size:12px;overflow-wrap:anywhere}
   <p class="small">The two layers overlap heavily: Stimson credits Myanmar Witness for many Kachin points, and <b id="ovl"></b> of the <span id="nM2">–</span> Myanmar Witness sites sit within 300 m of a Stimson point. Each detail card names the nearest point in the other layer, so you can compare them.</p>
   <h2>Live data status</h2>
   <ul class="small" id="dsrc"></ul>
-  <p class="small">Each time the page opens, it fetches the latest Stimson sheet rows and the Myanmar Witness layer directly from their sources, so those are always current. Reports &amp; Articles are updated once a day: Claude searches for new reporting each morning, and the saved copy of the manually collected items is refreshed shortly after. If a source can't be reached, the page uses the copy saved inside it. Times are shown in your own time zone. The daily refresh runs on GitHub, and the repository owner can also <a href="https://github.com/gbut/REE_Mines/actions/workflows/refresh-data.yml" target="_blank" rel="noopener">start it there</a>. A Stimson site's ID is its row number in Stimson's sheet (S0634 is row 634), so it stays the same when Stimson edits that row or others. IDs move only if Stimson inserts or deletes rows above it; the change list below records when that happens.</p>
+  <p class="small">Each time the page opens, it fetches the latest Stimson sheet rows and the Myanmar Witness layer directly from their sources, so those are always current. Reports &amp; Articles are updated once a day: Claude searches for new reporting each morning, and the saved copy of the manually collected items is refreshed shortly after. If a source can't be reached, the page uses the copy saved inside it. Times are shown in your own time zone. The daily refresh runs on GitHub, and the repository owner can also <a href="https://github.com/gbut/REE_Mines/actions/workflows/refresh-data.yml" target="_blank" rel="noopener">start it there</a>. A Stimson site's ID is its row number in Stimson's sheet (S0073 is row 73), so it stays the same when Stimson edits that row or others. IDs move only if Stimson inserts or deletes rows above it; the change list below records when that happens.</p>
   <h2>Changes to Stimson's rows</h2>
   <p class="small" id="chgNote"></p>
   <div id="chgList"></div>
@@ -515,7 +515,7 @@ det.onclick=e=>{
  const c=e.target.closest("[data-copy]");if(c){navigator.clipboard?.writeText(c.dataset.copy).then(()=>c.textContent="Copied",()=>c.textContent=c.dataset.copy)}
 };
 document.getElementById("q").onkeydown=e=>{if(e.key!=="Enter")return;let v=e.target.value.trim().toUpperCase();if(/^S\d+$/.test(v))v="S"+String(+v.slice(1)).padStart(4,"0");if(/^RE\d+$/.test(v))v="RE"+v.slice(2).padStart(4,"0");
- if(byId[v])select(v,true);else e.target.value="",e.target.placeholder="No site "+v+". Try S0634 or RE0045"};
+ if(byId[v])select(v,true);else e.target.value="",e.target.placeholder="No site "+v+". Try "+(Object.keys(byId).find(k=>k[0]==="S")||"S0073")+" or "+(Object.keys(byId).find(k=>k.startsWith("RE"))||"RE0045")};
 
 /* ---------- candidate mines found by Claude (candidates.json; experimental, unreviewed) ---------- */
 const CT={hillside:["Hillside clearings and ponds (leach-style)","sw dia","background:#ff5fd2"],excavation:["Large or riverside excavation (type unclear)","sw dia","background:rgba(255,95,210,.15)"],uncertain:["Image check uncertain","sw dia","border-style:dashed"]};
