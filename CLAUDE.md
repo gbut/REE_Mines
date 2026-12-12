@@ -42,6 +42,15 @@ Try out dashboard changes on the `experimental` branch before they go live.
 - **Promote to live:** merge `experimental` into `main` (or cherry-pick the commits), then run `python3 build.py` on `main` and push. Before merging, bring `experimental` up to date with `main` (`git merge main`) so it doesn't overwrite newer daily data. Don't merge the `experimental/` folder; it exists only on `main`.
 - **Keep it current:** the daily jobs (Reports task, refresh workflow) commit only to `main`. Merge `main` into `experimental` from time to time so template changes don't drift.
 
+## Tried and abandoned: detecting new mines in Sentinel-2 imagery (11 Dec 2026)
+
+A one-off test tried to find mines missing from both datasets. It used a Legend Geo classifier on 10 m Sentinel-2 imagery (`ree-isl-mines` v2), trained on known sites, with image-model checks of each hit. It produced 72 candidates, which were shown on the experimental preview (commit 5138a06, reverted). **None held up.** The owner checked many of the candidates in Esri Wayback and found no leach ponds at any of them. Why it failed:
+- At 10 m, leach pads look like landslide scars, bare ridges, clearings and cloud. Cloud read as "bright bare ground" until a cloud label was added.
+- The image model's checks were not reliable: in a stricter re-check, it called half of the known-mine control tiles "forest, no ponds".
+- Each hit was a 1.3 km tile, not a point.
+
+Don't repeat this with Sentinel-2 alone. A new attempt needs imagery of about 3 m or better (PlanetScope via Planet's Tropical Forest Observatory or its Education & Research programme, or bought sub-metre archive imagery). It also needs a validation step, run before anything is published, that is tested on known sites and on look-alikes.
+
 ## Data sources
 
 The page loads each source on every visit (plus `changes.json`, `src/data/archive_snapshot.json` and `src/data/snapshot.json`), and falls back to its embedded copy if a request fails. Only Stimson and Myanmar Witness are truly live. Reports & Articles change once a day, so the header status reads "Reports & Articles: updated daily (last <snapshot.json `updated`, in the viewer's time zone>)". The header's "Last update" line shows when this page load fetched the data. (A "Run all updates" button was removed on 8 Dec 2026: it only repeated the page-load fetch.)
