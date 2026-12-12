@@ -116,7 +116,7 @@ code{font-size:12px;overflow-wrap:anywhere}
 <body>
 <div id="exp-banner" style="position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:100000;
 background:#b45309;color:#fff;font:600 12px/1.3 system-ui,sans-serif;padding:6px 12px;border-radius:6px;
-box-shadow:0 2px 8px rgba(0,0,0,.35)">EXPERIMENTAL version (fc0625d) · not the live dashboard ·
+box-shadow:0 2px 8px rgba(0,0,0,.35)">EXPERIMENTAL version (28bb52c) · not the live dashboard ·
 <a href="https://gbut.github.io/REE_Mines/" style="color:#fff;text-decoration:underline">open live site</a>
 <button onclick="this.parentNode.remove()" aria-label="Hide" style="margin-left:8px;background:none;border:0;color:#fff;cursor:pointer;font:inherit">✕</button></div>
 
@@ -149,6 +149,8 @@ box-shadow:0 2px 8px rgba(0,0,0,.35)">EXPERIMENTAL version (fc0625d) · not the 
   <div id="lyrS"></div>
   <div class="grp">Myanmar Witness (CIR) &amp; Mizzima — Rare Earth Mining Map (ArcGIS)</div>
   <div id="lyrM"></div>
+  <div class="grp">U.S. Geological Survey: individual leach tanks marked on 2019–2025 imagery (data release, Sept 2025)</div>
+  <div id="lyrU"></div>
   <div class="grp">Reference</div>
   <label class="lyr"><input type="checkbox" id="oBorder" checked><span class="sw" style="background:none;border:2px dashed #fff"></span><span>Myanmar outline (Natural Earth 1:10m)</span><small></small></label>
   <label class="lyr"><input type="checkbox" id="oAdmin" checked><span class="sw" style="background:none;border:2px solid #8dffa8"></span><span>Kachin &amp; Shan states; bordering Chinese provinces</span><small>4</small></label>
@@ -218,6 +220,8 @@ box-shadow:0 2px 8px rgba(0,0,0,.35)">EXPERIMENTAL version (fc0625d) · not the 
   <h2>Changes to Stimson's rows</h2>
   <p class="small" id="chgNote"></p>
   <div id="chgList"></div>
+  <h2>USGS leach tank points</h2>
+  <div id="usgsAbout" class="small">Loading…</div>
   <h2>Caveats</h2>
   <ul class="small">
    <li>Points mark mine sites, not their footprints. One site can have dozens of leach pools.</li>
@@ -750,11 +754,11 @@ function select(id,fly){
   <tr><td>River basin</td><td>${p.ba}</td></tr><tr><td>Sub-basin</td><td>${p.sb}</td></tr>
   <tr><td>Coordinates</td><td>${fmt(p.la)}, ${fmt(p.lo)}</td></tr><tr><td>Credited source</td><td>${esc(p.srcName||D.S[p.src])}</td></tr>
   <tr><td>Stimson “Last Updated”</td><td>${p.lu?fdate(p.lu):"Not given"}</td></tr>
-  ${p.row?`<tr><td>Sheet row</td><td><a href="https://docs.google.com/spreadsheets/d/${STIMSON_SHEET}/edit#gid=${STIMSON_GID}&range=A${p.row}" target="_blank" rel="noopener">Row ${p.row} in Stimson's sheet</a></td></tr>`:""}${near}</table>
+  ${usgsRow(p)}${p.row?`<tr><td>Sheet row</td><td><a href="https://docs.google.com/spreadsheets/d/${STIMSON_SHEET}/edit#gid=${STIMSON_GID}&range=A${p.row}" target="_blank" rel="noopener">Row ${p.row} in Stimson's sheet</a></td></tr>`:""}${near}</table>
   ${(CHG.byId[p.id]||[]).length?`<div class="small"><b>Changes seen by the daily check</b></div><ul class="small" style="margin:4px 0 0;padding-left:18px">${CHG.byId[p.id].map(chgLine).join("")}</ul>`:""}`}
  else{body=`<div class="small" style="color:${MWC}">◯ Myanmar Witness / Mizzima</div><h3>Site ${p.id}</h3>${flag}
   <table><tr><td>Location</td><td>${p.tw} Township, ${p.st} State</td></tr><tr><td>Built by</td><td>${p.y} (first visible in Google Earth imagery)</td></tr>
-  <tr><td>Pits counted</td><td>${p.pits}</td></tr><tr><td>Coordinates</td><td>${fmt(p.la)}, ${fmt(p.lo)}</td></tr>${near}</table>
+  <tr><td>Pits counted</td><td>${p.pits}</td></tr><tr><td>Coordinates</td><td>${fmt(p.la)}, ${fmt(p.lo)}</td></tr>${usgsRow(p)}${near}</table>
   <a href="https://info-res.maps.arcgis.com/sharing/rest/content/items/${p.img}/data" target="_blank" rel="noopener"><img alt="Myanmar Witness satellite image of site ${p.id}" src="https://info-res.maps.arcgis.com/sharing/rest/content/items/${p.img}/data" loading="lazy" onerror="this.remove()"></a>
   <div class="small">Image: Myanmar Witness (CIR). Click to enlarge.</div>`}
  det.innerHTML=`<button class="x" aria-label="Close details">×</button>${body}${links(p)}`;det.classList.add("on");
@@ -766,6 +770,45 @@ det.onclick=e=>{
 };
 document.getElementById("q").onkeydown=e=>{if(e.key!=="Enter")return;let v=e.target.value.trim().toUpperCase();if(/^S\d+$/.test(v))v="S"+String(+v.slice(1)).padStart(4,"0");if(/^RE\d+$/.test(v))v="RE"+v.slice(2).padStart(4,"0");
  if(byId[v])select(v,true);else e.target.value="",e.target.placeholder="No site "+v+". Try "+(Object.keys(byId).find(k=>k[0]==="S")||"S0073")+" or "+(Object.keys(byId).find(k=>k.startsWith("RE"))||"RE0045")};
+
+/* ---------- USGS leach tank points (src/data/usgs_tanks.json, Burma only; loaded in the background) ---------- */
+const UC="#3ee6ff",UOP=[.95,.7,.45];let TK=null,usgsSel=null;const usgsLayer=L.layerGroup(),usgsMk=[];
+const kmc=(la,lo,la2,lo2)=>{const dy=(la2-la)*111.0,dx=(lo2-lo)*111.0*Math.cos(la*Math.PI/180);return Math.sqrt(dx*dx+dy*dy)};
+function usgsRow(p){if(!TK)return"";let n=0,last="";for(const t of TK.t)if(Math.abs(t[0]-p.la)<.004&&kmc(p.la,p.lo,t[0],t[1])<=.3){n++;if(t[4]>last)last=t[4]}
+ return `<tr><td>USGS tanks within 300 m</td><td>${n?`${n} (latest imagery ${fdate(last)})`:"None mapped by USGS"}</td></tr>`}
+function knownSites(){return Object.values(byId).filter(p=>p&&typeof p.la==="number")}
+function nearestSite(la,lo){let b=null,bd=1e9;for(const p of knownSites()){if(Math.abs(p.la-la)>.2)continue;const d=kmc(la,lo,p.la,p.lo);if(d<bd){bd=d;b=p}}return b?{id:b.id,d:bd}:null}
+document.getElementById("lyrU").innerHTML=`<label class="lyr"><input type="checkbox" id="usgsOn"><span class="sw" style="background:${UC}"></span><span>USGS leach tanks (off by default)</span><small id="cU">loading</small></label>`;
+const usgsOn=document.getElementById("usgsOn");
+usgsOn.onchange=()=>{usgsOn.checked?usgsLayer.addTo(map):map.removeLayer(usgsLayer)};
+document.getElementById("reset").addEventListener("click",()=>{usgsOn.checked=false;map.removeLayer(usgsLayer)});
+function unselTank(){if(usgsSel!=null){const t=TK.t[usgsSel];usgsMk[usgsSel].setStyle({radius:3,color:"#062a30",weight:.6,fillOpacity:UOP[t[2]]});usgsSel=null}}
+function selTank(i){const t=TK.t[i];
+ if(st.sel&&markers.get(st.sel)){markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null}
+ unselTank();usgsSel=i;usgsMk[i].setStyle({radius:7,color:"#fff",weight:2.5,fillOpacity:1}).bringToFront();
+ const n=nearestSite(t[0],t[1]);
+ det.innerHTML=`<button class="x" aria-label="Close details">×</button><div class="small" style="color:${UC}">● U.S. Geological Survey</div><h3>Leach tank</h3>
+ <table><tr><td>What it is</td><td>One leachate collection or precipitation tank (typically 10–20 m across), marked by USGS analysts on satellite imagery</td></tr>
+ <tr><td>Confidence</td><td>${esc(TK.confidence[TK.C[t[2]]])}</td></tr>
+ <tr><td>Imagery</td><td>${esc(TK.S[t[3]])}, ${fdate(t[4])}</td></tr>
+ <tr><td>State</td><td>${esc(TK.A[t[5]])}</td></tr>
+ <tr><td>Coordinates</td><td>${fmt(t[0])}, ${fmt(t[1])}</td></tr>
+ ${n?`<tr><td>Nearest Stimson / Myanmar Witness point</td><td><a href="#" data-go="${n.id}">${n.id}</a>, ${n.d<1?Math.round(n.d*1000)+" m":n.d.toFixed(1)+" km"} away</td></tr>`:""}
+ <tr><td>Source</td><td>${esc(TK.authors)} (2025), USGS data release, <a href="${TK.doi}" target="_blank" rel="noopener">doi:10.5066/P1BSFNQ2</a>. Public domain (CC0).</td></tr></table>${links({la:t[0],lo:t[1]})}`;det.classList.add("on")}
+det.addEventListener("click",e=>{if(e.target.closest(".x")||e.target.closest("[data-go]"))unselTank()});
+function usgsAbout(){const el=document.getElementById("usgsAbout");if(!TK){el.textContent="The USGS tank points could not be loaded.";return}
+ const S=knownSites().filter(p=>p.k==="s"),M=knownSites().filter(p=>p.k!=="s");if(!S.length&&!M.length)return;
+ let w300=0,w1=0;const nearT=new Set();
+ for(const t of TK.t){let bd=1e9;for(const p of [...S,...M]){if(Math.abs(p.la-t[0])>.02)continue;const d=kmc(t[0],t[1],p.la,p.lo);if(d<bd)bd=d;if(d<=1)nearT.add(p.id)}if(bd<=.3)w300++;if(bd<=1)w1++}
+ const n=TK.t.length,pc=x=>Math.round(100*x/n)+"%",cnt=(k,i)=>TK.t.filter(t=>t[k]===i).length,yrs=TK.t.map(t=>t[4].slice(0,4)).sort();
+ const sN=S.filter(p=>nearT.has(p.id)).length,mN=M.filter(p=>nearT.has(p.id)).length;
+ el.innerHTML=`<p>The U.S. Geological Survey published <b>${n.toLocaleString()}</b> points in Burma (${cnt(5,0).toLocaleString()} in Kachin, ${cnt(5,1).toLocaleString()} in Shan), one per leachate collection or precipitation tank, marked by analysts on Esri and Google imagery from ${yrs[0]} to ${yrs[n-1]}. Confidence: ${cnt(2,0).toLocaleString()} high, ${cnt(2,1).toLocaleString()} medium, ${cnt(2,2).toLocaleString()} low. The release also covers Jiangxi and Guangdong in China; those points are not shown.</p>
+ <p><b>How it compares.</b> ${pc(w300)} of the tanks lie within 300 m of a Stimson or Myanmar Witness point, and ${n-w1?`all but ${n-w1}`:"all"} within 1 km, so the tanks mostly add detail inside known mining areas rather than new areas. ${sN} of ${S.length} Stimson points and ${mN} of ${M.length} Myanmar Witness points have a USGS tank within 1 km; the rest may be newer than the USGS imagery, abandoned, or not mapped by USGS.</p>
+ <p>USGS notes the points are not comprehensive and were collected as labelled training data for detecting tanks in 0.5–1 m imagery. Source: ${esc(TK.authors)}, 2025, <i>${esc(TK.title)}</i>, <a href="${TK.doi}" target="_blank" rel="noopener">doi:10.5066/P1BSFNQ2</a> (public domain).</p>`}
+document.querySelector('[data-t="about"]').addEventListener("click",()=>setTimeout(usgsAbout,0));
+fetch("src/data/usgs_tanks.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{TK=d;
+ d.t.forEach((t,i)=>{usgsMk[i]=L.circleMarker([t[0],t[1]],{renderer:canvas,radius:3,color:"#062a30",weight:.6,fillColor:UC,fillOpacity:UOP[t[2]]}).on("click",()=>selTank(i)).addTo(usgsLayer)});
+ document.getElementById("cU").textContent=d.t.length.toLocaleString();usgsAbout()}).catch(()=>{document.getElementById("cU").textContent="unavailable";usgsAbout()});
 
 /* ---------- areas & reports ---------- */
 function flyArea(i){const a=AREAS[i];map.flyTo(a.c,a.z,{duration:1})}
