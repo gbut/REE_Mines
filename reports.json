@@ -268,5 +268,23 @@
   "url": "https://www.nationthailand.com/news/asean/40074061",
   "note": "Explains why any fix for arsenic in the Kok and Sai rivers depends on the UWSA, which guards Chinese-run rare earth sites in Shan State, and on China as their buyer.",
   "added": "2026-12-12"
+ },
+ {
+  "type": "News",
+  "org": "The Irrawaddy",
+  "date": "2026-11-30",
+  "title": "Myanmar Regime Boss Dismisses River Contamination in Talks With Thai PM",
+  "url": "https://www.irrawaddy.com/news/burma/myanmar-regime-boss-dismisses-river-contamination-in-talks-with-thai-pm.html",
+  "note": "Min Aung Hlaing told Thailand's prime minister the Kok and Sai rivers were within safe limits, despite Thai tests finding arsenic above standard in most riverbed sediment downstream of Wa-held gold and rare earth mines.",
+  "added": "2026-12-13"
+ },
+ {
+  "type": "News",
+  "org": "The Nation (Thailand)",
+  "date": "2026-12-04",
+  "title": "Thailand seeks UK expertise to trace source of Kok River arsenic",
+  "url": "https://www.nationthailand.com/news/general/40074280",
+  "note": "Thailand is turning to the British Geological Survey to fingerprint arsenic back to specific upstream Myanmar mines and to UK remediation specialists for low-cost clean-up options.",
+  "added": "2026-12-13"
  }
 ]
