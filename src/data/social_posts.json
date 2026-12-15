@@ -83,26 +83,26 @@
   {
    "id": "P004",
    "platform": "Xueqiu (雪球)",
-   "account": "Xueqiu user 6843441724",
+   "account": "青山隐士 (Xueqiu column)",
    "kind": "Investor forum",
-   "date": "2024-11",
+   "date": "2024-11-04",
    "lang": "zh",
    "themes": [
     "supply"
    ],
    "area": "pangwa",
-   "summary": "An investor post on the November 2024 shutdown: mining in the Kachin area stopped entirely and the border closed, cutting off China's imports of Burmese rare earth oxides and compounds.",
+   "summary": "An investor column written as the November 2024 shutdown began: rare earth mining in Burma had come to a complete stop and the border had closed, cutting off China's imports of Burmese rare earth oxides and compounds. It notes Burma is the world's third-largest producer of rare earth ore, mainly medium and heavy ionic clays.",
    "excerpt": "当地稀土矿开采活动的全面停滞以及边境的封闭",
    "excerpt_en": "a complete halt to local rare earth mining, and the closing of the border",
    "url": "https://xueqiu.com/6843441724/311079595",
    "added": "2026-12-15",
-   "caveat": "Date estimated from the page; investor commentary."
+   "caveat": "Investor commentary. Checked against the original on Xueqiu, 15 Dec 2026."
   },
   {
    "id": "P005",
    "platform": "Xueqiu (雪球)",
-   "account": "Xueqiu user 7437424816 (relaying Cailian Press)",
-   "kind": "Investor forum",
+   "account": "财联社 (Cailian Press, official Xueqiu account)",
+   "kind": "News outlet",
    "date": "2024-11-13",
    "lang": "zh",
    "themes": [
@@ -111,11 +111,12 @@
     "supply"
    ],
    "area": "pangwa",
-   "summary": "Repost of a Cailian Press report quoting an unnamed industry insider. Most Chinese mine operators went home in early November after the KIA refused mediation, but the KIA was now willing to negotiate and mines might restart. Chinese magnet makers said the stoppage hadn't affected their production.",
+   "summary": "Cailian Press quotes an unnamed industry insider. Most Chinese mine operators went home in early November after the KIA refused mediation, but less than a month after the border closed there was a ceasefire and talks, and mines might restart within the week. The insider said China's stocks of ionic clay ore were ample and medium-heavy rare earth prices stable.",
    "excerpt": "11月初绝大部分中国矿商已经撤回国内",
    "excerpt_en": "By early November most Chinese miners had already withdrawn back to China.",
    "url": "https://xueqiu.com/7437424816/312579750",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "caveat": "Anonymous source. Checked against the original on Xueqiu, 15 Dec 2026."
   },
   {
    "id": "P006",
@@ -179,40 +180,40 @@
   {
    "id": "P009",
    "platform": "Xueqiu (雪球)",
-   "account": "Xueqiu user 1272470471",
+   "account": "欧阳复盘 (Xueqiu column)",
    "kind": "Investor forum",
-   "date": "2025-02",
+   "date": "2025-02-25",
    "lang": "zh",
    "themes": [
     "money",
     "supply"
    ],
    "area": "pangwa",
-   "summary": "China's monthly imports of Burmese rare earth ore fell from about 4,200 t in September 2024 to about 300 t in December. The border reopened in December, but the local authority demanded an extra 20% resource tax, and miners and the KIA had not agreed terms.",
+   "summary": "China's monthly imports of Burmese rare earth ore fell from about 4,200 t in September 2024 to about 300 t in December. The border reopened in December, but the local side demanded an extra 20% resource tax, and the miners and the local authorities had not agreed terms, so imports didn't recover.",
    "excerpt": "当地要求加征 20%的资源税，使得矿商成本大幅增加",
    "excerpt_en": "The local side demanded an extra 20% resource tax, sharply raising miners' costs.",
    "url": "https://xueqiu.com/1272470471/324874776",
    "added": "2026-12-15",
-   "caveat": "Investor commentary; figures unsourced."
+   "caveat": "Investor commentary; figures unsourced. Checked against the original on Xueqiu, 15 Dec 2026."
   },
   {
    "id": "P010",
    "platform": "Xueqiu (雪球)",
-   "account": "Xueqiu user 3018261768",
+   "account": "暴躁研究猿 (Xueqiu)",
    "kind": "Investor forum",
-   "date": "2025-02",
+   "date": "2025-02-22",
    "lang": "zh",
    "themes": [
     "money",
     "supply"
    ],
    "area": "pangwa",
-   "summary": "Notes from an industry briefing. China imported about 33,800 t of Burmese ore in 2024 (down 27%), and stocks were under 10,000 t, split between Ganzhou and Burma. Imports were stuck because the two sides hadn't agreed the resource tax: China won't accept the tax paid in ore, and a higher cash tax would hurt mine owners' margins.",
+   "summary": "Notes from an industry briefing. China imported about 33,800 t of Burmese ore in 2024 (down 27%, mostly from October). Stocks were under 10,000 t (about 7,000–8,000 t), split between Ganzhou and Burma, enough for two months at most. Imports were stuck because the resource tax hadn't been agreed: China won't accept the tax paid in ore, and a higher cash tax would put mine owners off.",
    "excerpt": "我国不接受以实物矿作为资源税的交互方式",
    "excerpt_en": "China does not accept paying the resource tax in ore.",
    "url": "https://xueqiu.com/3018261768/324563694",
    "added": "2026-12-15",
-   "caveat": "Second-hand call notes; speakers not named."
+   "caveat": "Second-hand briefing notes; speakers not named. Checked against the original on Xueqiu, 15 Dec 2026."
   },
   {
    "id": "P011",
@@ -235,21 +236,21 @@
   {
    "id": "P012",
    "platform": "Xueqiu (雪球)",
-   "account": "Xueqiu user 4794747175",
+   "account": "国老-甘草 (Xueqiu column)",
    "kind": "Investor forum",
-   "date": "2025-07",
+   "date": "2025-07-22",
    "lang": "zh",
    "themes": [
     "gov",
     "money"
    ],
    "area": "",
-   "summary": "This post says a Kachin rare earth management body issued a notice on 18 July 2025 ordering all mining to stop by 31 December 2025. It expects the KIA might instead raise permit fees, a \"disguised tax\", and so delay any real stoppage.",
+   "summary": "The post says a \"Myanmar Rare Earth Management Committee\" issued a notice on 18 July 2025 ordering all rare earth mining to stop by 31 December 2025, and calls the report true. It expects the KIA might instead raise mining permit fees, a \"disguised tax\", and so delay any real stoppage.",
    "excerpt": "要求所有稀土开采活动于2025年12月31日前全面停止",
    "excerpt_en": "Requires all rare earth mining to stop completely by 31 December 2025.",
    "url": "https://xueqiu.com/4794747175/343662624",
    "added": "2026-12-15",
-   "caveat": "The notice itself is not linked; not verified."
+   "caveat": "The notice itself is not linked, and the body that issued it is unclear; not verified. Checked against the original on Xueqiu, 15 Dec 2026."
   },
   {
    "id": "P013",
@@ -360,21 +361,21 @@
   {
    "id": "P019",
    "platform": "Xueqiu (雪球)",
-   "account": "Xueqiu user 3971897615",
+   "account": "白鸽漫谈 (Xueqiu)",
    "kind": "Investor forum",
-   "date": "2026",
+   "date": "2026-04-29",
    "lang": "zh",
    "themes": [
     "supply",
     "money"
    ],
    "area": "",
-   "summary": "A 2026 investor note says Kachin has stopped mining altogether, removing about 40% of global medium-heavy rare earth supply. It links this, and Vietnam's ban on raw ore exports, to doubled first-quarter profits at China's big rare earth groups.",
+   "summary": "A 2026 investor note says Kachin has stopped mining altogether, removing about 40% of global medium-heavy rare earth supply. Together with Vietnam's 2026 ban on raw ore exports, it links this to first-quarter 2026 profits up 91–189% at China's big rare earth groups.",
    "excerpt": "缅甸克钦邦全面停采，全球约四成的中重稀土供给因此中断",
    "excerpt_en": "Kachin has fully stopped mining, cutting off about 40% of global medium-heavy rare earth supply.",
    "url": "https://xueqiu.com/3971897615/386652894",
    "added": "2026-12-15",
-   "caveat": "Claim of a full stoppage not verified; contradicts other reports of continued mining."
+   "caveat": "Claim of a full stoppage not verified; contradicts other reports of continued mining. Checked against the original on Xueqiu, 15 Dec 2026."
   },
   {
    "id": "P020",
@@ -489,9 +490,9 @@
   {
    "id": "P026",
    "platform": "Xueqiu (雪球)",
-   "account": "Xueqiu user 7427142446",
+   "account": "北美咨询网 (Xueqiu)",
    "kind": "Investor forum",
-   "date": "2023-12",
+   "date": "2023-12-29",
    "lang": "zh",
    "themes": [
     "supply",
@@ -503,7 +504,7 @@
    "excerpt_en": "Burma — 38% of China's rare earth material imports in the first seven months of 2023 — paused production.",
    "url": "https://xueqiu.com/7427142446/272829024",
    "added": "2026-12-15",
-   "caveat": "Translated market commentary; date estimated."
+   "caveat": "Market commentary, apparently translated from an English source. Checked against the original on Xueqiu, 15 Dec 2026."
   }
  ]
 }
