@@ -550,6 +550,121 @@
    "url": "https://t.me/PeopleSpring/110116",
    "added": "2026-12-15",
    "checked": "2026-12-15"
+  },
+  {
+   "platform": "Telegram",
+   "account": "People's Spring",
+   "kind": "News outlet (resistance-aligned)",
+   "lang": "my",
+   "added": "2026-12-15",
+   "checked": "2026-12-15",
+   "id": "P029",
+   "date": "2026-12-10",
+   "themes": [
+    "firsthand",
+    "ops",
+    "env"
+   ],
+   "area": "pangwa",
+   "summary": "Local people shot two clouded leopards at a rare earth mining site on the Kachin–China border, according to a Facebook post with video on 9 December. A Pangwa resident told People's Spring it happened at a site with many Chinese workers and that nobody can stop it; a Myitkyina conservationist said everything gets killed because Chinese buyers pay high prices. The account behind the post regularly shares kills of rare wildlife, including gibbons and pangolins.",
+   "excerpt": "တရုတ်တွေအများကြီး ရှိတဲ့ မြေရှားဆိုဒ်မှာ ဖြစ်တာ",
+   "excerpt_en": "It happened at a rare earth site where there are lots of Chinese people.",
+   "url": "https://t.me/PeopleSpring/118875",
+   "caveat": "Based on a Facebook post by a private individual, whom People's Spring names; the name is left out here."
+  },
+  {
+   "platform": "Telegram",
+   "account": "People's Spring",
+   "kind": "News outlet (resistance-aligned)",
+   "lang": "my",
+   "added": "2026-12-15",
+   "checked": "2026-12-15",
+   "id": "P030",
+   "date": "2026-10-03",
+   "themes": [
+    "ops",
+    "gov"
+   ],
+   "area": "pangwa",
+   "summary": "An explosives store owned by a Chinese company blew up beside the school in Lagwe village, in the KIA-held Pangwa area, on 2 October, killing 7 people and injuring 11, according to Kachin sources. A Kachin military source called it an accidental blast of civilian-use ammonium nitrate belonging to Chinese businessmen. A follow-up the next day said the KIO was investigating and that the injured had been taken to China for treatment.",
+   "excerpt": "တရုတ်လုပ်ငန်းရှင်တွေရဲ့ အရပ်ဖက်သုံး အမိုးနီးယားနိုက်ထရိတ်",
+   "excerpt_en": "civilian-use ammonium nitrate belonging to Chinese businessmen",
+   "url": "https://t.me/PeopleSpring/114204",
+   "caveat": "The posts don't say what the explosives were used for."
+  },
+  {
+   "platform": "Telegram",
+   "account": "People's Spring",
+   "kind": "News outlet (resistance-aligned)",
+   "lang": "my",
+   "added": "2026-12-15",
+   "checked": "2026-12-15",
+   "id": "P031",
+   "date": "2026-09-12",
+   "themes": [
+    "supply",
+    "gov"
+   ],
+   "area": "",
+   "summary": "A \"Rare Earth Watch\" column by Mekong on India's \"two-track\" strategy for Burma's heavy rare earths: keeping diplomatic ties with Min Aung Hlaing's junta while also looking to Kachin, where the ore actually is, under KIA control.",
+   "excerpt": "အိန္ဒိယ၏ မြန်မာ့မြေရှားသတ္တု ရရှိရေး ကြိုးပမ်းမှု",
+   "excerpt_en": "India's efforts to obtain Burma's rare earths",
+   "url": "https://t.me/PeopleSpring/112777"
+  },
+  {
+   "platform": "Telegram",
+   "account": "People's Spring",
+   "kind": "News outlet (resistance-aligned)",
+   "lang": "my",
+   "added": "2026-12-15",
+   "checked": "2026-12-15",
+   "id": "P032",
+   "date": "2026-10-18",
+   "themes": [
+    "supply",
+    "gov"
+   ],
+   "area": "",
+   "summary": "A \"Rare Earth Watch\" column by Mekong on the geopolitics of Burma's rare earths and the Stilwell Road. Most heavy rare earth output is in KIA/KIO-controlled Kachin, along the Second World War route from Ledo in Assam through northern Burma to Kunming, and China, the US and India are all competing for it while the state is a battlefield.",
+   "excerpt": "မြန်မာ့မြေရှားသတ္တုများနှင့်စတီးဝဲလ်လမ်းမကြီး၏ ပထဝီနိုင်ငံရေး",
+   "excerpt_en": "The geopolitics of Burma's rare earths and the Stilwell Road",
+   "url": "https://t.me/PeopleSpring/115185"
+  },
+  {
+   "platform": "Telegram",
+   "account": "People's Spring",
+   "kind": "News outlet (resistance-aligned)",
+   "lang": "my",
+   "added": "2026-12-15",
+   "checked": "2026-12-15",
+   "id": "P033",
+   "date": "2026-11-18",
+   "themes": [
+    "gov"
+   ],
+   "area": "",
+   "summary": "A \"Rare Earth Watch\" column by Mekong arguing that Trump's rare earth strategy puts democracy and justice second: the US is re-engaging the junta just as the International Court of Justice nears a ruling on the Rohingya genocide case.",
+   "excerpt": "ဒီမိုကရေစီနှင့် တရားမျှတမှုကို နောက်တန်းပို့လိုက်သည့် ထရမ့်၏ မြေရှားမဟာဗျူဟာ",
+   "excerpt_en": "Trump's rare earth strategy, which puts democracy and justice in second place",
+   "url": "https://t.me/PeopleSpring/117345"
+  },
+  {
+   "platform": "Telegram",
+   "account": "People's Spring",
+   "kind": "News outlet (resistance-aligned)",
+   "lang": "my",
+   "added": "2026-12-15",
+   "checked": "2026-12-15",
+   "id": "P034",
+   "date": "2026-08-18",
+   "themes": [
+    "gov"
+   ],
+   "area": "",
+   "summary": "An opinion piece by Ko Pawel, \"Burma, cursed by rare earths\", on how the minerals that big companies, electric-car makers and green-energy countries pin their hopes on have become a curse for Burma.",
+   "excerpt": "မြေရှား ကျိန်ဇာသင့်နေသော မြန်မာ",
+   "excerpt_en": "Burma, cursed by rare earths",
+   "url": "https://t.me/PeopleSpring/111270"
   }
  ]
 }
