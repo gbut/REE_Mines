@@ -18,7 +18,7 @@ import pathlib, shutil, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA_FILES = ["src/data/sites_snapshot.json", "src/data/admin1.json", "src/data/archive_snapshot.json",
               "src/data/snapshot.json", "reports.json", "changes.json"]
-FETCHED = ["reports.json", "changes.json", "src/data/archive_snapshot.json", "src/data/snapshot.json", "src/data/usgs_tanks.json"]
+FETCHED = ["reports.json", "changes.json", "src/data/archive_snapshot.json", "src/data/snapshot.json", "src/data/usgs_tanks.json", "src/data/social_posts.json"]
 LIVE_URL = "https://gbut.github.io/REE_Mines/"
 
 BANNER = f"""<div id="exp-banner" style="position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:100000;
