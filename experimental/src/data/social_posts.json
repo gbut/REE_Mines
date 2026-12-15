@@ -513,6 +513,43 @@
    "added": "2026-12-15",
    "caveat": "Market commentary, apparently translated from an English source.",
    "checked": "2026-12-15"
+  },
+  {
+   "id": "P027",
+   "platform": "Telegram",
+   "account": "People's Spring",
+   "kind": "News outlet (resistance-aligned)",
+   "date": "2026-08-14",
+   "lang": "my",
+   "themes": [
+    "supply"
+   ],
+   "area": "",
+   "summary": "An explainer in People's Spring's \"Rare Earth Watch\" column, by a writer using the pen name Mekong. It explains that rare earths aren't scarce in the ground: what is scarce are deposits concentrated enough to mine, and the hard part is separating the elements, often with chemicals. It lists the main deposits, including Burma's, and the high-tech products, such as magnets, that depend on them.",
+   "excerpt": "မြေရှား | Rare Earth Watch \"တကယ်ရှားသလား မြေရှား\"",
+   "excerpt_en": "Rare Earth Watch: \"Are rare earths really rare?\"",
+   "url": "https://t.me/PeopleSpring/110972",
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P028",
+   "platform": "Telegram",
+   "account": "People's Spring",
+   "kind": "News outlet (resistance-aligned)",
+   "date": "2026-08-03",
+   "lang": "my",
+   "themes": [
+    "env",
+    "gov"
+   ],
+   "area": "kok",
+   "summary": "Three days before Min Aung Hlaing's visit to Thailand, a network campaigning to protect the Kok, Sai, Ruak and Mekong rivers protested at Burma's consulate in Chiang Mai over pollution from rare earth and other mining on the Burmese side, and handed in an open letter to him. The letter says tens of thousands of acres of rice in the Kok basin are irrigated with contaminated water, and that fishing families in about 60 villages are struggling because people won't eat the fish. Protesters cited arsenic, lead, cadmium and mercury in the rivers.",
+   "excerpt": "မြေရှားအပါအဝင် သတ္တုတူးဖော်မှုတွေကြောင့်",
+   "excerpt_en": "because of mining, including rare earths",
+   "url": "https://t.me/PeopleSpring/110116",
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
   }
  ]
 }
