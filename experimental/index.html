@@ -98,6 +98,11 @@ button,select,input{font-family:inherit}
 .arc .meta{font-size:12px;color:var(--mute)}
 .tag.claude{color:#c9b8ff;border-color:#8f7ad9}
 .tag.new{color:var(--acc);border-color:var(--acc)}
+.tag.pl{color:#ffd28a;border-color:#8a6a2e}
+.so .orig{margin:6px 0 0;padding:6px 9px;border-left:2px solid var(--line);font-size:13px;color:#cfe0dc}
+.so .orig i{display:block;color:var(--mute);font-style:normal;font-size:12.5px;margin-top:2px}
+.so .cav{font-size:12px;color:var(--warn);margin-top:4px}
+.so .links{margin-top:6px}
 .cnt{margin:4px 0 10px;font-size:14px}.cnt b{color:var(--acc)}
 .arc p{margin:3px 0 0;font-size:13px;color:#cfe0dc}
 .leaflet-control-attribution{background:rgba(15,28,27,.8)!important;color:var(--mute)!important}
@@ -116,7 +121,7 @@ code{font-size:12px;overflow-wrap:anywhere}
 <body>
 <div id="exp-banner" style="position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:100000;
 background:#b45309;color:#fff;font:600 12px/1.3 system-ui,sans-serif;padding:6px 12px;border-radius:6px;
-box-shadow:0 2px 8px rgba(0,0,0,.35)">EXPERIMENTAL version (28bb52c) · not the live dashboard ·
+box-shadow:0 2px 8px rgba(0,0,0,.35)">EXPERIMENTAL version (1b4355a) · not the live dashboard ·
 <a href="https://gbut.github.io/REE_Mines/" style="color:#fff;text-decoration:underline">open live site</a>
 <button onclick="this.parentNode.remove()" aria-label="Hide" style="margin-left:8px;background:none;border:0;color:#fff;cursor:pointer;font:inherit">✕</button></div>
 
@@ -140,6 +145,7 @@ box-shadow:0 2px 8px rgba(0,0,0,.35)">EXPERIMENTAL version (28bb52c) · not the 
   <button role="tab" aria-selected="false" data-t="filters">Filters</button>
   <button role="tab" aria-selected="false" data-t="areas">Areas</button>
   <button role="tab" aria-selected="false" data-t="archive">Reports &amp; Articles</button>
+  <button role="tab" aria-selected="false" data-t="social">Social posts</button>
   <button role="tab" aria-selected="false" data-t="about">Data</button>
  </nav>
 
@@ -207,6 +213,16 @@ box-shadow:0 2px 8px rgba(0,0,0,.35)">EXPERIMENTAL version (28bb52c) · not the 
   <select id="arOrig" aria-label="Filter by where the item came from" style="margin-top:8px"><option value="">All items</option><option value="manual">Manually collected only</option><option value="claude">Found by Claude only</option></select>
   <div class="range" style="margin-top:8px"><select id="arSrc" aria-label="Filter by source"><option value="">All sources</option></select><select id="arYr" aria-label="Filter by year"><option value="">All years</option></select></div>
   <div id="arList"></div>
+ </section>
+
+ <section class="tab" id="t-social">
+  <h2>Social posts</h2>
+  <p class="small">Public posts on X, Telegram and Chinese platforms (Xueqiu, Zhihu) about rare earth supply chains, mine operations, ownership and governance, and money flows, found by Claude. Posts in Chinese and Burmese have an English summary, and a short excerpt in the original language with Claude's translation. <b>Posts are leads, not verified facts</b>: claims flagged ⚠ are unsourced or disputed. Each post is linked to a mining area where it names one.</p>
+  <input type="search" id="soQ" placeholder="Search account, summary or excerpt" aria-label="Search social posts">
+  <div class="range" style="margin-top:8px"><select id="soPl" aria-label="Filter by platform"><option value="">All platforms</option></select><select id="soTh" aria-label="Filter by theme"><option value="">All themes</option></select></div>
+  <div class="range" style="margin-top:8px"><select id="soLg" aria-label="Filter by language"><option value="">All languages</option></select><select id="soAr" aria-label="Filter by area"><option value="">All areas</option></select></div>
+  <p class="cnt" id="soCnt"></p>
+  <div id="soList"><p class="small">Loading…</p></div>
  </section>
 
  <section class="tab" id="t-about">
@@ -575,6 +591,15 @@ const REPS_SNAP=[
   "url": "https://www.scmp.com/week-asia/health-environment/article/3375587/people-are-going-die-thailands-toxic-rivers-zombie-fish-sow-dread",
   "note": "Reports from Mae Sai on how arsenic from unregulated mines across the border is affecting Sai River communities, and points out that Thai businesses also profit from the rare earth trade behind it.",
   "added": "2026-12-14"
+ },
+ {
+  "type": "News",
+  "org": "IANS via The Morung Express",
+  "date": "2026-12-11",
+  "title": "India can emerge as key partner in Myanmar's rare earth diversification efforts: Report",
+  "url": "https://www.morungexpress.com/india-can-emerge-as-key-partner-in-myanmars-rare-earth-diversification-efforts-report",
+  "note": "Summarises a Mekong News analysis casting India as an alternative buyer for Burma's rare earths, naming Indian firms that have scouted the sector and the obstacles posed by junta rule and armed-group control of Kachin mines.",
+  "added": "2026-12-15"
  }
 ];
 const CHG_SNAP={
@@ -863,6 +888,31 @@ document.querySelector('[data-t="about"]').addEventListener("click",()=>setTimeo
 fetch("src/data/usgs_tanks.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{TK=d;
  d.t.forEach((t,i)=>{usgsMk[i]=L.circleMarker([t[0],t[1]],{renderer:canvas,radius:3,color:"#062a30",weight:.6,fillColor:UC,fillOpacity:UOP[t[2]]}).on("click",()=>selTank(i)).addTo(usgsLayer)});
  document.getElementById("cU").textContent=d.t.length.toLocaleString();usgsAbout()}).catch(()=>{document.getElementById("cU").textContent="unavailable";usgsAbout()});
+
+/* ---------- social posts (src/data/social_posts.json; found by Claude; loaded in the background) ---------- */
+let SO=null;const soEls=["soQ","soPl","soTh","soLg","soAr"].map(i=>document.getElementById(i));
+function soOpts(el,first,vals){const v=el.value;el.innerHTML=`<option value="">${first}</option>`+vals.map(([k,l])=>`<option value="${esc(k)}">${esc(l)}</option>`).join("");el.value=v}
+function soFill(){const P=SO.posts,uniq=a=>[...new Set(a)];
+ soOpts(soEls[1],"All platforms",uniq(P.map(p=>p.platform)).sort().map(x=>[x,x]));
+ soOpts(soEls[2],"All themes",Object.entries(SO.themes));
+ soOpts(soEls[3],"All languages",uniq(P.map(p=>p.lang)).map(k=>[k,SO.langs[k]||k]));
+ soOpts(soEls[4],"All areas",[...uniq(P.map(p=>p.area).filter(a=>a in SO.areas)).map(k=>[k,AREAS[SO.areas[k]].n]),["none","Not tied to one area"]])}
+function soRender(){const [q,pl,th,lg,ar]=soEls.map(e=>e.value.trim()),ql=q.toLowerCase();
+ const L=SO.posts.filter(p=>(!pl||p.platform===pl)&&(!th||p.themes.includes(th))&&(!lg||p.lang===lg)&&(!ar||(ar==="none"?!(p.area in SO.areas):p.area===ar))
+  &&(!ql||[p.account,p.summary,p.excerpt,p.excerpt_en,p.platform].join(" ").toLowerCase().includes(ql))).sort((a,b)=>(b.date||"0").localeCompare(a.date||"0"));
+ document.getElementById("soCnt").innerHTML=`<b>${L.length}</b> of ${SO.posts.length} posts · first sweep ${fdate(SO.updated)}`;
+ document.getElementById("soList").innerHTML=L.length?L.map(p=>{const ai=SO.areas[p.area];
+  return `<div class="arc so"><span class="tag claude">✦ Found by Claude</span><span class="tag pl">${esc(p.platform)}</span>${p.lang!=="en"?`<span class="tag">${esc(SO.langs[p.lang]||p.lang)} → English</span>`:""}
+  <span class="meta">${fdate(p.date)} · ${esc(p.account)} · ${esc(p.kind)}</span><br>
+  <p>${esc(p.summary)}</p>
+  ${p.excerpt?`<div class="orig" ${p.lang!=="en"?`lang="${esc(p.lang)}"`:""}>“${esc(p.excerpt)}”${p.excerpt_en?`<i>“${esc(p.excerpt_en)}” (translated by Claude)</i>`:""}</div>`:""}
+  ${p.caveat?`<div class="cav">⚠ ${esc(p.caveat)}</div>`:""}
+  <div class="meta" style="margin-top:4px">${p.themes.map(t=>`<span class="tag">${esc(SO.themes[t]||t)}</span>`).join("")}</div>
+  <div class="links"><a href="${esc(p.url)}" target="_blank" rel="noopener">Open post ↗</a>${ai!=null?`<button data-soarea="${ai}">Zoom to ${esc(AREAS[ai].n.split(" – ")[0])}</button>`:""}</div></div>`}).join(""):'<p class="small">No posts match.</p>'}
+soEls.forEach(e=>e.oninput=e.onchange=()=>SO&&soRender());
+document.getElementById("soList").onclick=e=>{const b=e.target.closest("[data-soarea]");if(b){flyArea(+b.dataset.soarea);if(innerWidth<820)scrollTo({top:0,behavior:"smooth"})}};
+fetch("src/data/social_posts.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{SO=d;soFill();soRender()})
+ .catch(()=>{document.getElementById("soList").innerHTML='<p class="small">The social posts could not be loaded.</p>'});
 
 /* ---------- areas & reports ---------- */
 function flyArea(i){const a=AREAS[i];map.flyTo(a.c,a.z,{duration:1})}
