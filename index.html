@@ -836,6 +836,7 @@ function soRender(){const [q,pl,th,lg,ar]=soEls.map(e=>e.value.trim()),ql=q.toLo
   <span class="meta">${fdate(p.date)} · ${esc(p.account)} · ${esc(p.kind)}</span><br>
   <p>${esc(p.summary)}</p>
   ${p.excerpt?`<div class="orig" ${p.lang!=="en"?`lang="${esc(p.lang)}"`:""}>“${esc(p.excerpt)}”${p.excerpt_en?`<i>“${esc(p.excerpt_en)}” (translated by Claude)</i>`:""}</div>`:""}
+  ${p.checked?`<div class="small" style="margin-top:4px">✓ Checked against the original post on ${fdate(p.checked)}</div>`:""}
   ${p.caveat?`<div class="cav">⚠ ${esc(p.caveat)}</div>`:""}
   <div class="meta" style="margin-top:4px">${p.themes.map(t=>`<span class="tag">${esc(SO.themes[t]||t)}</span>`).join("")}</div>
   <div class="links"><a href="${esc(p.url)}" target="_blank" rel="noopener">Open post ↗</a>${ai!=null?`<button data-soarea="${ai}">Zoom to ${esc(AREAS[ai].n.split(" – ")[0])}</button>`:""}</div></div>`}).join(""):'<p class="small">No posts match.</p>'}
