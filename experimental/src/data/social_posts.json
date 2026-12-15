@@ -27,24 +27,6 @@
  },
  "posts": [
   {
-   "id": "P001",
-   "platform": "Telegram",
-   "account": "联合早报 即时报道 (Lianhe Zaobao)",
-   "kind": "News outlet",
-   "date": "2024-06-04",
-   "lang": "zh",
-   "themes": [
-    "ops",
-    "supply"
-   ],
-   "area": "pangwa",
-   "summary": "Relaying AFP, the Singapore paper's channel reports a landslide at a Pangwa rare earth mine that killed at least five people, two of them Chinese nationals, two of them guards, with at least seven missing. It places Pangwa next to the Houqiao crossing into Tengchong, Yunnan.",
-   "excerpt": "板瓦镇位处中缅边界，靠近中国腾冲的猴桥口岸",
-   "excerpt_en": "Pangwa sits on the China–Myanmar border, close to China's Houqiao port at Tengchong.",
-   "url": "https://t.me/zaobao_news/112415",
-   "added": "2026-12-15"
-  },
-  {
    "id": "P002",
    "platform": "Telegram",
    "account": "The Irrawaddy - Burmese",
