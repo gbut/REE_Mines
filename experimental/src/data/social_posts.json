@@ -60,7 +60,8 @@
    "excerpt": "တရုတ်ဘက်ကလည်း နှစ်နိုင်ငံ နယ်စပ်ဂိတ်ကို ရက်အကန့်အသတ်မရှိ ပိတ်ထားပါတယ်",
    "excerpt_en": "The Chinese side has also closed the border gate between the two countries indefinitely.",
    "url": "https://t.me/theirrawaddy/37951",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
   },
   {
    "id": "P003",
@@ -78,7 +79,8 @@
    "excerpt": "Kachin resistance takes control of rare earth mining hub",
    "excerpt_en": "",
    "url": "https://t.me/dvbtvnews/18473",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
   },
   {
    "id": "P004",
@@ -96,7 +98,8 @@
    "excerpt_en": "a complete halt to local rare earth mining, and the closing of the border",
    "url": "https://xueqiu.com/6843441724/311079595",
    "added": "2026-12-15",
-   "caveat": "Investor commentary. Checked against the original on Xueqiu, 15 Dec 2026."
+   "caveat": "Investor commentary.",
+   "checked": "2026-12-15"
   },
   {
    "id": "P005",
@@ -116,7 +119,8 @@
    "excerpt_en": "By early November most Chinese miners had already withdrawn back to China.",
    "url": "https://xueqiu.com/7437424816/312579750",
    "added": "2026-12-15",
-   "caveat": "Anonymous source. Checked against the original on Xueqiu, 15 Dec 2026."
+   "caveat": "Anonymous source.",
+   "checked": "2026-12-15"
   },
   {
    "id": "P006",
@@ -135,7 +139,8 @@
    "excerpt_en": "This rare-earth border closure was most likely China's own doing.",
    "url": "https://zhuanlan.zhihu.com/p/6125745755",
    "added": "2026-12-15",
-   "caveat": "Opinion. Checked against the original on Zhihu, 15 Dec 2026."
+   "caveat": "Opinion.",
+   "checked": "2026-12-15"
   },
   {
    "id": "P007",
@@ -155,7 +160,8 @@
    "excerpt_en": "Each mine is usually run by a Chinese manager.",
    "url": "https://www.zhihu.com/question/266236097/answer/22353221998",
    "added": "2026-12-15",
-   "caveat": "Unsourced figures; treat as a lead. Checked against the original on Zhihu, 15 Dec 2026."
+   "caveat": "Unsourced figures; treat as a lead.",
+   "checked": "2026-12-15"
   },
   {
    "id": "P008",
@@ -175,7 +181,8 @@
    "excerpt_en": "I know three Ganzhou bosses myself — the KIA invited them to Kachin to mine rare earths.",
    "url": "https://www.zhihu.com/question/27648333/answer/10124884797",
    "added": "2026-12-15",
-   "caveat": "Claimed personal knowledge; the answer says it is excerpted from the author's own \"Northern Burma war diary\". Checked against the original on Zhihu, 15 Dec 2026."
+   "caveat": "Claimed personal knowledge; the answer says it is excerpted from the author's own \"Northern Burma war diary\".",
+   "checked": "2026-12-15"
   },
   {
    "id": "P009",
@@ -194,7 +201,8 @@
    "excerpt_en": "The local side demanded an extra 20% resource tax, sharply raising miners' costs.",
    "url": "https://xueqiu.com/1272470471/324874776",
    "added": "2026-12-15",
-   "caveat": "Investor commentary; figures unsourced. Checked against the original on Xueqiu, 15 Dec 2026."
+   "caveat": "Investor commentary; figures unsourced.",
+   "checked": "2026-12-15"
   },
   {
    "id": "P010",
@@ -213,7 +221,8 @@
    "excerpt_en": "China does not accept paying the resource tax in ore.",
    "url": "https://xueqiu.com/3018261768/324563694",
    "added": "2026-12-15",
-   "caveat": "Second-hand briefing notes; speakers not named. Checked against the original on Xueqiu, 15 Dec 2026."
+   "caveat": "Second-hand briefing notes; speakers not named.",
+   "checked": "2026-12-15"
   },
   {
    "id": "P011",
@@ -231,7 +240,8 @@
    "excerpt": "The global supply of heavy rare earths hinges in part on the outcome",
    "excerpt_en": "",
    "url": "https://x.com/Reuters/status/1942581875777888610",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
   },
   {
    "id": "P012",
@@ -250,7 +260,8 @@
    "excerpt_en": "Requires all rare earth mining to stop completely by 31 December 2025.",
    "url": "https://xueqiu.com/4794747175/343662624",
    "added": "2026-12-15",
-   "caveat": "The notice itself is not linked, and the body that issued it is unclear; not verified. Checked against the original on Xueqiu, 15 Dec 2026."
+   "caveat": "The notice itself is not linked, and the body that issued it is unclear; not verified.",
+   "checked": "2026-12-15"
   },
   {
    "id": "P013",
@@ -268,7 +279,8 @@
    "excerpt": "aim of diverting its vast supplies of rare earth minerals away from China",
    "excerpt_en": "",
    "url": "https://x.com/Reuters/status/1950190263252505025",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
   },
   {
    "id": "P014",
@@ -286,7 +298,8 @@
    "excerpt": "that hasn't prevented them from continuing to do business",
    "excerpt_en": "",
    "url": "https://x.com/FrontierMM/status/1956174042467287363",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
   },
   {
    "id": "P015",
@@ -299,11 +312,12 @@
     "supply"
    ],
    "area": "",
-   "summary": "A commentator asks how India could move ore out of KIA areas with no workable land route. They quote Reuters: India's Ministry of Mines asked firms to explore collecting and transporting samples from KIA-held mines.",
+   "summary": "A commentator asks how India could move ore out of KIA-held areas with no workable land border, noting the KIA's headquarters is at Laiza on the Chinese border. They quote a Reuters report that India's Ministry of Mines asked firms to explore collecting and transporting samples from KIA-held mines.",
    "excerpt": "how India plans on eventually transporting these rare-earth minerals",
    "excerpt_en": "",
    "url": "https://x.com/Kyangs_Thang/status/1966783153554833862",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
   },
   {
    "id": "P016",
@@ -320,7 +334,8 @@
    "excerpt": "mining/trade data are opaque",
    "excerpt_en": "",
    "url": "https://x.com/wang_seaver/status/1979243038850298045",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
   },
   {
    "id": "P017",
@@ -338,7 +353,8 @@
    "excerpt": "allegedly operated by the Ginlum company",
    "excerpt_en": "",
    "url": "https://x.com/pulitzercenter/status/1981375384940605802",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
   },
   {
    "id": "P018",
@@ -352,11 +368,12 @@
     "money"
    ],
    "area": "",
-   "summary": "Foreign Policy argues that China-centred supply chains keep heavy rare earths flowing out of Burma's conflict zones because China is the only buyer. Kachin's clays supply dysprosium and terbium, and about two-thirds of China's rare earth imports have come from Burma since 2017.",
+   "summary": "Foreign Policy argues that China-centred supply chains keep heavy rare earths flowing out of Burma's conflict zones, and that extracting strategic minerals no longer depends on a stable government or a single state authority.",
    "excerpt": "Extraction of strategic resources no longer necessarily depends on stable governments",
    "excerpt_en": "",
    "url": "https://x.com/ForeignPolicy/status/2094561009109172726",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
   },
   {
    "id": "P019",
@@ -375,7 +392,8 @@
    "excerpt_en": "Kachin has fully stopped mining, cutting off about 40% of global medium-heavy rare earth supply.",
    "url": "https://xueqiu.com/3971897615/386652894",
    "added": "2026-12-15",
-   "caveat": "Claim of a full stoppage not verified; contradicts other reports of continued mining. Checked against the original on Xueqiu, 15 Dec 2026."
+   "caveat": "Claim of a full stoppage not verified; contradicts other reports of continued mining.",
+   "checked": "2026-12-15"
   },
   {
    "id": "P020",
@@ -394,7 +412,8 @@
    "excerpt": "suggesting a local deal between the UWSA and Chinese firms",
    "excerpt_en": "",
    "url": "https://x.com/ThaiEnquirer/status/1936384748471066904",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
   },
   {
    "id": "P021",
@@ -412,7 +431,8 @@
    "excerpt": "Nineteen new Chinese-operated rare earth mines",
    "excerpt_en": "",
    "url": "https://x.com/IrrawaddyNews/status/1962465514527354966",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
   },
   {
    "id": "P022",
@@ -426,11 +446,12 @@
     "gov"
    ],
    "area": "kok",
-   "summary": "Thailand's People's Party urged the government to act on Kok and Sai river contamination, which it blames on Chinese-backed gold and rare earth mines in eastern Shan. October 2025 imagery shows the mines expanding about 30 km upstream of the border. The post names China Investment Mining Company, a joint venture, as the operator.",
-   "excerpt": "operated by China Investment Mining Company",
+   "summary": "Thailand's People's Party urged the government to act on Kok and Sai river contamination, which it blames on Chinese-backed gold and rare earth mines in eastern Shan. Tests in Chiang Rai found lead above safety limits in 18 villages and arsenic in four. October 2025 imagery shows the mines expanding about 30 km upstream of the border. The operator is named as China Investment Mining Company, a joint venture backed by Xiamen Tungsten and Chifeng Gold.",
+   "excerpt": "a joint venture backed by China’s Xiamen Tungsten Corporation and Chifeng Gold",
    "excerpt_en": "",
    "url": "https://x.com/ThaiEnquirer/status/1990282576813027515",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
   },
   {
    "id": "P023",
@@ -441,14 +462,16 @@
    "lang": "en",
    "themes": [
     "ops",
+    "firsthand",
     "gov"
    ],
    "area": "kok",
-   "summary": "A new SHRF report says people trafficked into Chinese-run scam compounds in Tachileik have ended up at rare earth mines near the Thai border. It also warns that mine runoff on the Kok could reach Thai communities.",
+   "summary": "A new SHRF report alleges that people trapped in Chinese-run scam compounds in Tachileik were later sold into forced labour at rare earth mines a few kilometres from Chiang Rai province. It also warns that mine runoff on the Kok could reach Thai communities downstream.",
    "excerpt": "From online scam compounds to rare earth mines near the Thai border",
    "excerpt_en": "",
    "url": "https://x.com/Thenationth/status/2057397019199857120",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
   },
   {
    "id": "P024",
@@ -462,12 +485,13 @@
     "env"
    ],
    "area": "kok",
-   "summary": "A commentator reports that Thailand's defence minister signed controls on four mining chemicals in 15 border districts, in force until 31 January 2027. The aim is to cut off reagents for Shan rare earth mines that Thai officials link to arsenic in the Kok, Sai and Ruak rivers.",
+   "summary": "An X Article, \"We Gave Away the Middle. America Can Build It Back.\", on US rare earth supply chains. It opens with news that Thailand's defence minister signed controls on four mining chemicals in 15 border districts, in force until 31 January 2027, aimed at Shan rare earth mines that Thai officials link to arsenic in the Kok, Sai and Ruak rivers. It argues that a pollution order in Bangkok becomes a supply question for US magnet users.",
    "excerpt": "signed controls on four mining chemicals in 15 districts on the Myanmar border",
    "excerpt_en": "",
    "url": "https://x.com/KevinHobbie/status/2127433076112552030",
    "added": "2026-12-15",
-   "caveat": "Individual commentator; check against the Thai government notice."
+   "caveat": "Individual commentator; check against the Thai government notice.",
+   "checked": "2026-12-15"
   },
   {
    "id": "P025",
@@ -485,7 +509,8 @@
    "excerpt": "Myanmar must take responsibility for all mines in Shan State",
    "excerpt_en": "",
    "url": "https://x.com/KhaosodEnglish/status/2127621310251696589",
-   "added": "2026-12-15"
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
   },
   {
    "id": "P026",
@@ -504,7 +529,8 @@
    "excerpt_en": "Burma — 38% of China's rare earth material imports in the first seven months of 2023 — paused production.",
    "url": "https://xueqiu.com/7427142446/272829024",
    "added": "2026-12-15",
-   "caveat": "Market commentary, apparently translated from an English source. Checked against the original on Xueqiu, 15 Dec 2026."
+   "caveat": "Market commentary, apparently translated from an English source.",
+   "checked": "2026-12-15"
   }
  ]
 }
