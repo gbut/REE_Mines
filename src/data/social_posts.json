@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-16T00:11:18Z",
+ "updated": "2026-12-16T22:12:39Z",
  "note": "Public social media posts about rare earth mining in Burma, found by Claude (first sweep, 15 Dec 2026). Summaries and translations are Claude's own; excerpts are kept short. Posts are leads, not verified facts.",
- "leads_updated": "2026-12-16T03:30:00Z",
+ "leads_updated": "2026-12-16T22:12:39Z",
  "leads": [
   {
    "title": "Who runs Pangwa's mines",
@@ -27,14 +27,15 @@
   },
   {
    "title": "Eastern Shan: expansion, pollution, forced labour",
-   "text": "New Chinese-run mines in Wa and NDAA areas, Kok and Sai river contamination, and alleged forced labour of people from scam compounds.",
+   "text": "New Chinese-run mines in Wa and NDAA areas, Kok and Sai river contamination, alleged forced labour of people from scam compounds, and a Wa mining-oversight upgrade as Myanmar rejects Thailand's call for a halt.",
    "posts": [
     "P020",
     "P021",
     "P022",
     "P023",
     "P028",
-    "P025"
+    "P025",
+    "P038"
    ]
   },
   {
@@ -785,6 +786,26 @@
    "excerpt_en": "Rare earth mine in Kachin State, Burma",
    "url": "https://www.bilibili.com/video/BV1Rp421272R/",
    "caveat": "Personal vlog; location not given beyond the title. No captions; summary based on the title, tags and frames."
+  },
+  {
+   "platform": "Telegram",
+   "account": "Shwe Phee Myay News Agency",
+   "kind": "News outlet (northern Shan State)",
+   "lang": "my",
+   "added": "2026-12-16",
+   "checked": "2026-12-16",
+   "id": "P038",
+   "date": "2026-12-13",
+   "themes": [
+    "gov",
+    "env"
+   ],
+   "area": "kok",
+   "summary": "A Shwe Phee Myay round-up on arsenic in the Kok, Sai and Ruak rivers. Thailand says it will work with Global Witness and EarthRights International on satellite tracing of mine sites, trade routes and foreign buyers. At the 24 November three-way talks, the Myanmar side rejected Thailand's call for at least a six-month halt and said all six sites it tested above Tachileik were within arsenic limits. On 4 December the Wa party (UWSP), which controls most of the mines along the Thai border, turned its industry and mining department into a central-level natural resources department, as reported by the Wa-aligned Wa News Land. The outlet notes that field checks need Wa cooperation, and questions whether the upgrade will change anything.",
+   "excerpt": "မြန်မာဖက်ကတော့ သတ္တုတွင်းလုပ်ငန်း ရပ်ဆိုင်းရေးကို လက်မခံခဲ့",
+   "excerpt_en": "The Myanmar side, however, did not accept a suspension of mining.",
+   "url": "https://t.me/spmnewsagency2019/30651",
+   "caveat": "Wa restructuring reported second-hand from Wa News Land. The post does not mention the mine halts in Wa areas that Thai accounts on X reported on 14 December."
   }
  ]
 }
