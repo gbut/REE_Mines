@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-16T22:12:39Z",
+ "updated": "2026-12-16T22:22:14Z",
  "note": "Public social media posts about rare earth mining in Burma, found by Claude (first sweep, 15 Dec 2026). Summaries and translations are Claude's own; excerpts are kept short. Posts are leads, not verified facts.",
- "leads_updated": "2026-12-16T22:12:39Z",
+ "leads_updated": "2026-12-16T22:22:14Z",
  "leads": [
   {
    "title": "Who runs Pangwa's mines",
@@ -40,9 +40,10 @@
   },
   {
    "title": "Conditions in KIA-held Pangwa",
-   "text": "A deadly blast at a Chinese company's explosives store, clouded leopards shot at a mine site, and clips of bagging, a kiln and leach ponds.",
+   "text": "A deadly blast at a Chinese company's explosives store, a December 2025 landslide blamed on over-leaching, clouded leopards shot at a mine site, and clips of bagging, a kiln and leach ponds.",
    "posts": [
     "P030",
+    "P041",
     "P029",
     "P036",
     "P037"
@@ -59,6 +60,15 @@
     "P016"
    ],
    "caveat": "Neither claim is verified."
+  },
+  {
+   "title": "Northern Shan: TNLA and KIA bring in Chinese miners",
+   "text": "Residents say the TNLA and Chinese officials are planning an ore refinery near Muse while another runs in Namkham, and that Chinese bosses have moved to a KIA-held site whose run-off threatens about 700 acres of paddy.",
+   "posts": [
+    "P039",
+    "P040"
+   ],
+   "caveat": "Unnamed local sources."
   }
  ],
  "themes": {
@@ -806,6 +816,70 @@
    "excerpt_en": "The Myanmar side, however, did not accept a suspension of mining.",
    "url": "https://t.me/spmnewsagency2019/30651",
    "caveat": "Wa restructuring reported second-hand from Wa News Land. The post does not mention the mine halts in Wa areas that Thai accounts on X reported on 14 December."
+  },
+  {
+   "platform": "Telegram",
+   "account": "SHAN News (Shan Herald Agency for News)",
+   "kind": "News outlet (Shan State)",
+   "lang": "shn",
+   "added": "2026-12-16",
+   "checked": "2026-12-16",
+   "id": "P039",
+   "date": "2026-10-05",
+   "themes": [
+    "ops",
+    "gov",
+    "firsthand",
+    "env"
+   ],
+   "area": "",
+   "summary": "SHAN reports, citing local residents, that TNLA leaders and visiting Chinese officials inspected a site in Nong Long village tract, Muse township, about a mile off the Muse–Namkham road near the Chinese border, for a new ore refinery. A Namkham resident says it will refine ore rather than just buy it, using electricity from China, and that it is unclear whether the Chinese side is a company or the military. Residents say a refinery at a new camp in Namkham township already runs day and night, and that the TNLA and Chinese nationals mine rare earths, gold and other ores on the hills around Namkham. A woman in her 30s fears that rain will wash leaching acid into fields and rivers.",
+   "excerpt": "ပဵၼ်ႁူင်းၸၢၵ်ႈဢၼ်တေထတ်းထွင်ဢဝ်ႁႄႈ",
+   "excerpt_en": "It is a factory that will refine the ore.",
+   "url": "https://t.me/shannews47/5565",
+   "caveat": "Unnamed local sources; the post does not say which ores the new plant would process."
+  },
+  {
+   "platform": "Telegram",
+   "account": "SHAN News (Shan Herald Agency for News)",
+   "kind": "News outlet (Shan State)",
+   "lang": "shn",
+   "added": "2026-12-16",
+   "checked": "2026-12-16",
+   "id": "P040",
+   "date": "2026-10-14",
+   "themes": [
+    "ops",
+    "gov",
+    "firsthand",
+    "env"
+   ],
+   "area": "",
+   "summary": "SHAN reports that a KIA official brought Chinese bosses to inspect a mining site at Loi Hu Suea, a Tai, Kachin and Lisu area under KIA control. Residents say the bosses had been mining in Namkham township and got KIA permission to move in. One woman says about seven streams from the hills water the village's paddy all year, that the site is about four miles away, and that at least about 700 acres of fields could be lost. Residents are preparing a petition with evidence for KIA leaders.",
+   "excerpt": "ၼႃးဢၼ်တေလူႉၼႆႉ ဢေႇသုတ်းမီးမွၵ်ႈ 7 ႁဵင်ဢေႊၶိူဝ်ႊ",
+   "excerpt_en": "The fields that would be lost come to at least about 700 acres.",
+   "url": "https://t.me/shannews47/5626",
+   "caveat": "Unnamed local sources; the exact location of Loi Hu Suea is not given; the post mentions rare earths and other ores without saying which will be mined."
+  },
+  {
+   "platform": "Telegram",
+   "account": "Kachin Waves",
+   "kind": "News outlet (Kachin State)",
+   "lang": "my",
+   "added": "2026-12-16",
+   "checked": "2026-12-16",
+   "id": "P041",
+   "date": "2025-12-22",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "chipwi",
+   "summary": "Kachin Waves reports a landslide at about 5 am on 18 December 2025 at a rare earth site near Hpare village, Chipwi township, in KIO-held former Special Region 1. Workers and stallholders got away, but a young woman sleeping at a market stall was killed and three stalls were destroyed. A worker at the site denies reports in junta-aligned media that more than 100 people died, including Chinese owners. The outlet says too much water was pumped in during leaching. It notes that local opposition to mining near Hpare has caused disputes with local KIO/KIA authorities.",
+   "excerpt": "သတ္တုထုတ်ယူရာမှာ ထည့်သွင်းတဲ့ ရေပမာဏ လွန်ကဲသွားတာကြောင့် မြေပြိုခဲ့ရတာ",
+   "excerpt_en": "The landslide happened because too much water was put in during extraction.",
+   "url": "https://t.me/Kachinwaves/2317",
+   "caveat": "Eyewitness accounts; the KIO was not asked for comment."
   }
  ]
 }
