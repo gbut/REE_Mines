@@ -1,11 +1,11 @@
 {
  "updated": "2026-12-16T00:11:18Z",
  "note": "Public social media posts about rare earth mining in Burma, found by Claude (first sweep, 15 Dec 2026). Summaries and translations are Claude's own; excerpts are kept short. Posts are leads, not verified facts.",
- "leads_updated": "2026-12-16T02:30:00Z",
+ "leads_updated": "2026-12-16T03:30:00Z",
  "leads": [
   {
-   "title": "Who runs Pangwa's mines, and who still profits",
-   "text": "Two Zhihu writers describe Chinese operators from Ganzhou (Jiangxi) moving to Pangwa after China shut small mines at home, and one claims to know mine owners the KIA invited in. Frontier's reporting, shared on X, says the former Special Region 1 warlord and his allies kept trading after the KIA took their territory. Together these point to an ownership network that survived the change of control.",
+   "title": "Who runs Pangwa's mines",
+   "text": "Ganzhou operators moved in after China shut small mines at home, and the ousted Special Region 1 warlord's network kept trading after the KIA took over.",
    "posts": [
     "P007",
     "P008",
@@ -14,8 +14,8 @@
    ]
   },
   {
-   "title": "KIA taxes and the Chinese border as leverage",
-   "text": "Xueqiu investor posts say the KIA demanded an extra 20% resource tax when the border reopened in December 2024, that miners disputed paying it in ore, and that China's imports of Burmese ore fell from about 4,200 t a month to about 300 t. A Bilibili clip shows loaded trucks stuck at the closed Pianma crossing. The figures are unsourced, but they show how tax and border closures steer the money.",
+   "title": "KIA taxes and the border as leverage",
+   "text": "A 20% resource tax, a dispute over paying it in ore, and ore imports falling from about 4,200 t a month to 300 t.",
    "posts": [
     "P009",
     "P010",
@@ -23,11 +23,11 @@
     "P006",
     "P035"
    ],
-   "caveat": "Tax and tonnage figures come from investor commentary and second-hand briefing notes."
+   "caveat": "Figures from investor commentary."
   },
   {
-   "title": "Expansion in eastern Shan, river pollution and forced labour",
-   "text": "Posts on SHRF's work count new Chinese-run mines in Wa (Mong Pawk) and NDAA (Mong La) territory, link the Kok and Sai river contamination to them, and allege that people from Tachileik scam compounds were sold into forced labour at mines near the Thai border. Thai protests and planned Thai–Burma talks show the issue has become cross-border politics.",
+   "title": "Eastern Shan: expansion, pollution, forced labour",
+   "text": "New Chinese-run mines in Wa and NDAA areas, Kok and Sai river contamination, and alleged forced labour of people from scam compounds.",
    "posts": [
     "P020",
     "P021",
@@ -38,26 +38,26 @@
    ]
   },
   {
-   "title": "Conditions on the ground in KIA-held Pangwa",
-   "text": "People's Spring reports a deadly blast at a Chinese company's explosives store beside a school in Lagwe and clouded leopards shot at a mine site with many Chinese workers. Bilibili clips show bagging, a kiln and leach ponds. These are the closest the sweep came to first-hand views of current operations.",
+   "title": "Conditions in KIA-held Pangwa",
+   "text": "A deadly blast at a Chinese company's explosives store, clouded leopards shot at a mine site, and clips of bagging, a kiln and leach ponds.",
    "posts": [
     "P030",
     "P029",
     "P036",
     "P037"
    ],
-   "caveat": "The Bilibili clips have no captions or stated location; their summaries rest on titles and frames."
+   "caveat": "Clips have no captions or stated location."
   },
   {
-   "title": "Is Kachin mining stopped or running? Accounts conflict",
-   "text": "A Xueqiu post claims Kachin stopped mining altogether in 2026, and another relays a notice ordering all mining to end by 31 December 2025, while other posts describe mining resuming after short pauses. Which is true matters for supply and prices, and the sources behind both claims should be found.",
+   "title": "Stopped or running?",
+   "text": "Claims of a full Kachin stoppage and an end-2025 mining ban conflict with posts describing mining resuming.",
    "posts": [
     "P019",
     "P012",
     "P005",
     "P016"
    ],
-   "caveat": "Neither the stoppage claim nor the notice has been verified."
+   "caveat": "Neither claim is verified."
   }
  ],
  "themes": {
