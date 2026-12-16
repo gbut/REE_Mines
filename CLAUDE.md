@@ -133,6 +133,10 @@ The GitHub Actions workflow does this daily; don't hand-edit `src/data/` snapsho
 - Searches for new reporting, de-duplicates against `reports.json` and `src/data/archive_snapshot.json` (the published Articles and Reports copy), appends to `reports.json`, and pushes to `main`. There's no review step, by the owner's choice.
 - It edits only `reports.json`. It doesn't need to run `build.py`, because the page fetches `reports.json` live. The embedded fallback copy catches up at the next daily build.
 
+**"Weekly Burma rare earth social media sweep"** (`trig_01KUSJ4kj8523h1qq9fBYpJ7`)
+- Runs every Monday at 9:00 am America/Los_Angeles on the owner's computer (it requires that computer: the Claude desktop app open, the computer awake, and Chrome running with the Research profile and the Claude extension connected).
+- Searches Telegram, Bilibili, Weibo, and X, Zhihu and Xueqiu over the last ~10 days, following the Social posts rules above; checks each find against the original, appends to `src/data/social_posts.json`, and pushes to `experimental` only. Read-only on every platform; never joins Telegram groups.
+
 ## Commits
 
 End commit messages with the attribution lines the session provides.
