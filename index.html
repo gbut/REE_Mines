@@ -21,7 +21,7 @@ aside{display:flex;flex-direction:column;border-right:1px solid var(--line);back
 header{padding:18px 20px 12px;border-bottom:1px solid var(--line)}
 h1{font:800 24px/1.1 Archivo,sans-serif;margin:0 0 6px;text-wrap:balance}
 .sub{color:var(--mute);font-size:13px;margin:0}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
 .kpi b{display:block;font:800 clamp(20px,2.4vw,26px)/1 Archivo;color:var(--acc)}
 .kpi span{font-size:12px;color:var(--mute)}
 nav{display:flex;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
@@ -31,7 +31,7 @@ nav button:focus-visible,button:focus-visible,select:focus-visible,input:focus-v
 .tab{display:none;overflow:auto;padding:14px 20px 30px;flex:1}
 .tab.on{display:block}
 h2{font:600 15px/1.2 Archivo Narrow,sans-serif;color:var(--mute);margin:18px 0 8px}
-h2:first-child{margin-top:4px}
+h2:first-child{margin-top:18px}
 .lyr{display:grid;grid-template-columns:22px 14px 1fr auto;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
 .lyr input{width:18px;height:18px;accent-color:var(--acc)}
 .sw{width:12px;height:12px;border-radius:50%}
@@ -131,6 +131,7 @@ code{font-size:12px;overflow-wrap:anywhere}
    <div class="kpi"><b id="kS">–</b><span>Stimson sites</span></div>
    <div class="kpi"><b id="kM">–</b><span>Myanmar Witness sites</span></div>
    <div class="kpi"><b id="kR">–</b><span>reports &amp; articles<br><span id="kRn">–</span> new</span></div>
+   <div class="kpi"><b id="kP">–</b><span>social posts<br><span id="kPn">–</span> new</span></div>
   </div>
  </header>
  <nav role="tablist">
@@ -143,16 +144,16 @@ code{font-size:12px;overflow-wrap:anywhere}
  </nav>
 
  <section class="tab on" id="t-layers">
-  <h2>Layers by source</h2>
+  <h2>Data sources</h2>
   <div class="grp">Stimson Center — mining dataset (Google Sheet), filtered to Myanmar rare earth mines, split by credited source</div>
   <div id="lyrS"></div>
   <div class="grp">Myanmar Witness (CIR) &amp; Mizzima — Rare Earth Mining Map (ArcGIS)</div>
   <div id="lyrM"></div>
   <div class="grp">U.S. Geological Survey: individual leach tanks marked on 2019–2025 imagery (data release, Sept 2025)</div>
   <div id="lyrU"></div>
-  <div class="grp">Reference</div>
-  <label class="lyr"><input type="checkbox" id="oBorder" checked><span class="sw" style="background:none;border:2px dashed #fff"></span><span>Myanmar outline (Natural Earth 1:10m)</span><small></small></label>
-  <label class="lyr"><input type="checkbox" id="oAdmin" checked><span class="sw" style="background:none;border:2px solid #8dffa8"></span><span>Kachin &amp; Shan states; bordering Chinese provinces</span><small>4</small></label>
+  <h2>Reference</h2>
+  <label class="lyr"><input type="checkbox" id="oBorder" checked><span class="sw" style="background:none;border:2px dashed #ff9aa6"></span><span>Burma (Myanmar) outline (Natural Earth 1:10m)</span><small></small></label>
+  <label class="lyr"><input type="checkbox" id="oAdmin" checked><span class="sw" style="background:none;border:2px solid #8dffa8"></span><span>Kachin &amp; Shan states; Yunnan, China</span><small>3</small></label>
   <label class="lyr"><input type="checkbox" id="oAreas" checked><span class="sw" style="background:var(--acc)"></span><span>Mining-area labels</span><small>8</small></label>
   <label class="lyr"><input type="checkbox" id="oLabels" checked><span class="sw" style="background:#fff"></span><span>Place names &amp; borders (Esri)</span><small></small></label>
   <h2>Find a site</h2>
@@ -637,11 +638,14 @@ const BM={
 let curBM=BM.esri.addTo(map);
 const labels=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,pane:"overlayPane",opacity:.85}).addTo(map);
 document.getElementById("bm").onchange=e=>{map.removeLayer(curBM);curBM=BM[e.target.value].addTo(map);curBM.bringToBack()};
-const border=L.geoJSON(D.mm,{style:{color:"#fff",weight:1.6,dashArray:"5 5",fill:false,opacity:.8},interactive:false}).addTo(map);
+const CN_STYLE={color:"#ff9aa6",weight:1.8,opacity:.9,dashArray:"7 5",fill:false};
+const border=L.geoJSON(D.mm,{style:CN_STYLE,interactive:false}).addTo(map);
+/* Tibet/Xizang is left off the map (owner's choice, 15 Dec 2026); admin1.json still holds it for main. */
+ADM.features=ADM.features.filter(f=>!/Tibet|Xizang/.test(f.properties.name));
 const admin=L.geoJSON(ADM,{interactive:false,style:f=>f.properties.c==="MM"
  ?{color:"#8dffa8",weight:2.2,opacity:.95,fillColor:"#8dffa8",fillOpacity:.04}
- :{color:"#ff9aa6",weight:1.8,opacity:.9,dashArray:"7 5",fill:false}}).addTo(map);
-const ADM_LAB={"Kachin State":[26.7,97.35],"Shan State":[21.25,97.75],"Yunnan Province":[24.6,101.3],"Tibet (Xizang) Autonomous Region":[28.95,96.1]};
+ :CN_STYLE}).addTo(map);
+const ADM_LAB={"Kachin State":[26.7,97.35],"Shan State":[21.25,97.75],"Yunnan Province":[24.6,101.3]};
 const adminLab=L.layerGroup(ADM.features.map(f=>{const n=f.properties.name;return L.circleMarker(ADM_LAB[n]||[f.properties.ly,f.properties.lx],{radius:0,opacity:0,interactive:false}).bindTooltip(f.properties.c==="CN"?n+", China":n,{permanent:true,direction:"center",className:"slab"+(f.properties.c==="CN"?" cn":"")})})).addTo(map);
 const canvas=L.canvas({padding:.5,tolerance:6});
 
@@ -830,7 +834,7 @@ function soFill(){const P=SO.posts,uniq=a=>[...new Set(a)];
 function soRender(){const [q,pl,th,lg,ar]=soEls.map(e=>e.value.trim()),ql=q.toLowerCase();
  const L=SO.posts.filter(p=>(!pl||p.platform===pl)&&(!th||p.themes.includes(th))&&(!lg||p.lang===lg)&&(!ar||(ar==="none"?!(p.area in SO.areas):p.area===ar))
   &&(!ql||[p.account,p.summary,p.excerpt,p.excerpt_en,p.platform].join(" ").toLowerCase().includes(ql))).sort((a,b)=>(b.date||"0").localeCompare(a.date||"0"));
- document.getElementById("soCnt").innerHTML=`<b>${L.length}</b> of ${SO.posts.length} posts · first sweep ${fdate(SO.updated)}`;
+ document.getElementById("soCnt").innerHTML=`<b>${L.length}</b> of ${SO.posts.length} posts · last updated ${soWhen()}`;
  document.getElementById("soList").innerHTML=L.length?L.map(p=>{const ai=SO.areas[p.area];
   return `<div class="arc so"><span class="tag claude">✦ Found by Claude</span><span class="tag pl">${esc(p.platform)}</span>${p.lang!=="en"?`<span class="tag">${esc(SO.langs[p.lang]||p.lang)} → English</span>`:""}
   <span class="meta">${fdate(p.date)} · ${esc(p.account)} · ${esc(p.kind)}</span><br>
@@ -842,8 +846,12 @@ function soRender(){const [q,pl,th,lg,ar]=soEls.map(e=>e.value.trim()),ql=q.toLo
   <div class="links"><a href="${esc(p.url)}" target="_blank" rel="noopener">Open post ↗</a>${ai!=null?`<button data-soarea="${ai}">Zoom to ${esc(AREAS[ai].n.split(" – ")[0])}</button>`:""}</div></div>`}).join(""):'<p class="small">No posts match.</p>'}
 soEls.forEach(e=>e.oninput=e.onchange=()=>SO&&soRender());
 document.getElementById("soList").onclick=e=>{const b=e.target.closest("[data-soarea]");if(b){flyArea(+b.dataset.soarea);if(innerWidth<820)scrollTo({top:0,behavior:"smooth"})}};
-fetch("src/data/social_posts.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{SO=d;soFill();soRender()})
- .catch(()=>{document.getElementById("soList").innerHTML='<p class="small">The social posts could not be loaded.</p>'});
+/* `updated` is a UTC timestamp (older files: a date); shown in the viewer's time zone. */
+const soWhen=()=>!SO||!SO.updated?"unknown":/T/.test(SO.updated)?localTime(SO.updated):fdate(SO.updated);
+fetch("src/data/social_posts.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{SO=d;soFill();soRender();
+  const now=Date.now();document.getElementById("kP").textContent=d.posts.length;document.getElementById("kPn").textContent=d.posts.filter(p=>p.added&&now-new Date(p.added)<30*864e5).length;
+  status.p=1;showStatus()})
+ .catch(()=>{document.getElementById("kP").textContent="–";document.getElementById("soList").innerHTML='<p class="small">The social posts could not be loaded.</p>'});
 
 /* ---------- areas & reports ---------- */
 function flyArea(i){const a=AREAS[i];map.flyTo(a.c,a.z,{duration:1})}
@@ -907,7 +915,8 @@ let lastOk=null,lastTry=null,lastFailed=[];
 const repLast=()=>SNAP_UPDATED?localTime(SNAP_UPDATED):SNAP_DATE;
 function showStatus(){const part=(k,lab)=>status[k]==="live"?`${lab}: live`:status[k]==="snap"?`${lab}: saved copy (${SNAP_DATE})`:`${lab}: loading…`;
  const rep=status.r?`Reports & Articles: updated daily (last ${repLast()})`:"Reports & Articles: loading…";
- document.getElementById("dstat").textContent=[part("s","Stimson"),part("m","Myanmar Witness"),rep].join(" · ");
+ const soc=status.p?`Social posts: updated weekly (last ${soWhen()})`:"Social posts: loading…";
+ document.getElementById("dstat").textContent=[part("s","Stimson"),part("m","Myanmar Witness"),rep,soc].join(" · ");
  const d={s:status.s==="live"?"loaded live from the source":"unavailable, using the copy saved "+SNAP_DATE,m:status.m==="live"?"loaded live from the source":"unavailable, using the copy saved "+SNAP_DATE,
   a:"saved copy, refreshed daily (last "+repLast()+")",r:status.r==="live"?"refreshed daily by Claude's search (list last refreshed "+repLast()+")":"unavailable, using the copy saved "+SNAP_DATE};
  document.getElementById("dsrc").innerHTML=Object.entries({s:"Stimson sheet",m:"Myanmar Witness ArcGIS layer",a:"Reports & Articles, manually collected",r:"Reports & Articles, found by Claude"}).map(([k,l])=>`<li>${l}: <b>${status[k]||k==="a"?d[k]:"loading"}</b>${status.err&&status.err[k]?` <span class="small">(${esc(status.err[k])})</span>`:""}</li>`).join("");
