@@ -665,6 +665,66 @@
    "excerpt": "မြေရှား ကျိန်ဇာသင့်နေသော မြန်မာ",
    "excerpt_en": "Burma, cursed by rare earths",
    "url": "https://t.me/PeopleSpring/111270"
+  },
+  {
+   "platform": "Bilibili",
+   "lang": "zh",
+   "added": "2026-12-15",
+   "checked": "2026-12-15",
+   "id": "P035",
+   "account": "海中石森",
+   "kind": "Individual (video)",
+   "date": "2024-11-20",
+   "themes": [
+    "supply",
+    "firsthand"
+   ],
+   "area": "chipwi",
+   "summary": "A 28-second phone video, filmed about a month after the KIA took Pangwa. It shows a long line of loaded tipper trucks parked along a road and a closed border gate behind a barrier. The title says Kachin authorities closed the Burmese side of the Pianma crossing into Yunnan, leaving trucks carrying ore and rare earths stuck by the roadside.",
+   "excerpt": "克钦关闭中缅片马口岸缅甸方面通道，运输矿石稀土的车辆停在路边",
+   "excerpt_en": "Kachin closes the Burmese side of the Pianma crossing; trucks carrying ore and rare earths park by the road",
+   "url": "https://www.bilibili.com/video/BV1YXSMYVEFK/",
+   "caveat": "The loads can't be seen in the video; that they are rare earths comes from the title. No captions; summary based on the title, tags and frames."
+  },
+  {
+   "platform": "Bilibili",
+   "lang": "zh",
+   "added": "2026-12-15",
+   "checked": "2026-12-15",
+   "id": "P036",
+   "account": "东方熊猫侠",
+   "kind": "Individual (video)",
+   "date": "2026-07-05",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "",
+   "summary": "A one-minute clip captioned \"Rare earth mining in Kachin State, Burma\". It shows workers bagging material under a tarpaulin shed, stacks of filled sacks, and a brick kiln with a fire burning, which fits the on-site drying or roasting of rare earth precipitate.",
+   "excerpt": "缅甸克钦邦稀土开采！",
+   "excerpt_en": "Rare earth mining in Kachin State, Burma!",
+   "url": "https://www.bilibili.com/video/BV1MBMM6ZEmV/",
+   "caveat": "Where and when it was filmed is not stated, and the uploader's tags also mention jade and custom videos, so it may be reposted footage. No captions; summary based on frames."
+  },
+  {
+   "platform": "Bilibili",
+   "lang": "zh",
+   "added": "2026-12-15",
+   "checked": "2026-12-15",
+   "id": "P037",
+   "account": "Deleted Bilibili account",
+   "kind": "Individual (video)",
+   "date": "2024-03-21",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "",
+   "summary": "A short personal vlog titled \"Rare earth mine in Kachin State, Burma\", from an account since deleted. Frames show a hillside leach site captioned \"rare earth mine\", with ponds and slopes under tarpaulins and white piles of precipitate. The uploader's tags suggest a personal story of hardship or searching for someone.",
+   "excerpt": "缅甸克钦邦稀土矿",
+   "excerpt_en": "Rare earth mine in Kachin State, Burma",
+   "url": "https://www.bilibili.com/video/BV1Rp421272R/",
+   "caveat": "Personal vlog; location not given beyond the title. No captions; summary based on the title, tags and frames."
   }
  ]
 }
