@@ -226,7 +226,7 @@ code{font-size:12px;overflow-wrap:anywhere}
   <h2>Social posts</h2>
   <details class="pane"><summary>About</summary>
   <p class="small">Public posts on X, Telegram and Chinese platforms (Xueqiu, Zhihu) about rare earth supply chains, mine operations, ownership and governance, and money flows, found by Claude. Posts in Chinese and Burmese have an English summary, and a short excerpt in the original language with Claude's translation. <b>Posts are leads, not verified facts</b>: claims flagged ⚠ are unsourced or disputed. Each post is linked to a mining area where it names one.</p></details>
-  <details class="pane" id="soLeadsBox"><summary>Strongest leads</summary><div id="soLeads"><p class="small">Loading…</p></div></details>
+  <details class="pane" id="soLeadsBox"><summary>Summaries</summary><div id="soLeads"><p class="small">Loading…</p></div></details>
   <input type="search" id="soQ" placeholder="Search account, summary or excerpt" aria-label="Search social posts">
   <div class="range" style="margin-top:8px"><select id="soPl" aria-label="Filter by platform"><option value="">All platforms</option></select><select id="soTh" aria-label="Filter by theme"><option value="">All themes</option></select></div>
   <div class="range" style="margin-top:8px"><select id="soLg" aria-label="Filter by language"><option value="">All languages</option></select><select id="soAr" aria-label="Filter by area"><option value="">All areas</option></select></div>
@@ -594,7 +594,7 @@ function soLeads(){const el=document.getElementById("soLeads"),Ls=SO.leads||[];
  el.innerHTML=Ls.length?Ls.map(l=>`<div class="lead"><p><b>${esc(l.title)}:</b> ${esc(l.text)}</p>${l.caveat?`<div class="cav">⚠ ${esc(l.caveat)}</div>`:""}
   <div>${l.posts.map(i=>`<button class="pid" data-pid="${esc(i)}" title="Show post ${esc(i)}">${esc(i)}</button>`).join("")}</div></div>`).join("")
   +`<p class="small" style="margin-top:8px">Claude's reading of the posts below, last revised ${SO.leads_updated?localTime(SO.leads_updated):"–"}. Click a post ID to show that post.</p>`
-  :'<p class="small">No leads written yet.</p>'}
+  :'<p class="small">No summaries written yet.</p>'}
 document.getElementById("soLeads").onclick=e=>{const b=e.target.closest("[data-pid]");if(!b)return;
  soEls.forEach((x,i)=>x.value=i?"":b.dataset.pid);soRender();document.getElementById("soCnt").scrollIntoView({behavior:"smooth",block:"start"})};
 function soRender(){const [q,pl,th,lg,ar]=soEls.map(e=>e.value.trim()),ql=q.toLowerCase();
