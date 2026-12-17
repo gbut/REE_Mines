@@ -226,7 +226,7 @@ code{font-size:12px;overflow-wrap:anywhere}
  <section class="tab" id="t-social">
   <h2>Social posts</h2>
   <details class="pane"><summary>About</summary>
-  <p class="small">Public posts on <span id="soAbPl">Bilibili, Telegram, X, Xueqiu (雪球) and Zhihu (知乎)</span> about rare earth supply chains, mine operations, ownership and governance, and money flows, found by Claude. Posts are in <span id="soAbLg">Burmese, English, Chinese and Shan</span>. Posts not in English have an English summary, and a short excerpt in the original language with Claude's translation. <b>Posts are leads, not verified facts</b>: claims flagged ⚠ are unsourced or disputed. Each post is linked to a mining area where it names one.</p></details>
+  <p class="small">Public posts about rare earth supply chains, mine operations, ownership and governance, and money flows, found by Claude. Claude searches Bilibili, Telegram, Weibo (微博), X, Xueqiu (雪球) and Zhihu (知乎) every week, in English, Burmese, Chinese, Thai, Shan and Jinghpaw; the filters below list only the platforms and languages that have posts so far. Posts not in English have an English summary, and a short excerpt in the original language with Claude's translation. <b>Posts are leads, not verified facts</b>: claims flagged ⚠ are unsourced or disputed. Each post is linked to a mining area where it names one.</p></details>
   <details class="pane" id="soLeadsBox"><summary>Summaries</summary><div id="soLeads"><p class="small">Loading…</p></div></details>
   <input type="search" id="soQ" placeholder="Search account, summary or excerpt" aria-label="Search social posts">
   <div class="range" style="margin-top:8px"><select id="soPl" aria-label="Filter by platform"><option value="">All platforms</option></select><select id="soTh" aria-label="Filter by theme"><option value="">All themes</option></select></div>
@@ -846,9 +846,6 @@ function soFill(){const P=SO.posts,uniq=a=>[...new Set(a)];
  soOpts(soEls[1],"All platforms",uniq(P.map(p=>p.platform)).sort().map(x=>[x,x]));
  soOpts(soEls[2],"All themes",Object.entries(SO.themes));
  soOpts(soEls[3],"All languages",uniq(P.map(p=>p.lang)).map(k=>[k,SO.langs[k]||k]));
- const andList=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
- document.getElementById("soAbPl").textContent=andList(uniq(P.map(p=>p.platform)).sort());
- document.getElementById("soAbLg").textContent=andList(uniq(P.map(p=>p.lang)).map(k=>SO.langs[k]||k));
  soOpts(soEls[4],"All areas",[...uniq(P.map(p=>p.area).filter(a=>a in SO.areas)).map(k=>[k,AREAS[SO.areas[k]].n]),["none","Not tied to one area"]])}
 function soLeads(){const el=document.getElementById("soLeads"),Ls=SO.leads||[];
  el.innerHTML=Ls.length?Ls.map(l=>`<div class="lead"><p><b>${esc(l.title)}:</b> ${esc(l.text)}</p>${l.caveat?`<div class="cav">⚠ ${esc(l.caveat)}</div>`:""}
