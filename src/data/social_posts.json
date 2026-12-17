@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-16T22:22:14Z",
+ "updated": "2026-12-17T21:48:40Z",
  "note": "Public social media posts about rare earth mining in Burma, found by Claude (first sweep, 15 Dec 2026). Summaries and translations are Claude's own; excerpts are kept short. Posts are leads, not verified facts.",
- "leads_updated": "2026-12-16T22:22:14Z",
+ "leads_updated": "2026-12-17T21:48:40Z",
  "leads": [
   {
    "title": "Who runs Pangwa's mines",
@@ -40,15 +40,19 @@
   },
   {
    "title": "Conditions in KIA-held Pangwa",
-   "text": "A deadly blast at a Chinese company's explosives store, a December 2025 landslide blamed on over-leaching, clouded leopards shot at a mine site, and clips of bagging, a kiln and leach ponds.",
+   "text": "A deadly blast at a Chinese company's explosives store, a December 2025 landslide blamed on over-leaching, clouded leopards shot at a mine site, clips of bagging, a kiln and leach ponds, and a Douyin series filming a new site being cleared and built from late October 2026.",
    "posts": [
     "P030",
     "P041",
     "P029",
     "P036",
-    "P037"
+    "P037",
+    "P042",
+    "P046",
+    "P050",
+    "P052"
    ],
-   "caveat": "Clips have no captions or stated location."
+   "caveat": "Most clips have no stated location beyond \"Pangwa\"; the new site has not been found on imagery."
   },
   {
    "title": "Stopped or running?",
@@ -880,6 +884,231 @@
    "excerpt_en": "The landslide happened because too much water was put in during extraction.",
    "url": "https://t.me/Kachinwaves/2317",
    "caveat": "Eyewitness accounts; the KIO was not asked for comment."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P042",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (photos)",
+   "date": "2026-10-23",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "pangwa",
+   "summary": "Four photos captioned as finished work sheds at a rare earth mine in Burma: long timber sheds roofed with black tarpaulin on a freshly bulldozed platform, with bedding, supplies and a power pole, and men standing around. The account went on to post about a dozen clips of the same site being built over the next three weeks.",
+   "excerpt": "缅甸稀土矿厂棚已搭建好！",
+   "excerpt_en": "The sheds at the Burma rare earth mine are up!",
+   "url": "https://www.douyin.com/note/7699695975035777521",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P043",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (photos)",
+   "date": "2026-10-24",
+   "themes": [
+    "ops",
+    "firsthand",
+    "env"
+   ],
+   "area": "pangwa",
+   "summary": "Two photos captioned as impurity-removal ponds under construction. They show Sany and XCMG excavators levelling a forested ridgetop that has just been cleared, with felled trunks lying around; no ponds are dug yet.",
+   "excerpt": "缅甸稀土矿除杂池流程建中",
+   "excerpt_en": "Impurity-removal ponds under construction at the Burma rare earth mine",
+   "url": "https://www.douyin.com/note/7700204565995483323",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P044",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (video)",
+   "date": "2026-10-28",
+   "themes": [
+    "ops",
+    "firsthand",
+    "env"
+   ],
+   "area": "pangwa",
+   "summary": "A 19-second clip captioned as process ponds being built in a hurry at a Pangwa rare earth mine. It shows a long basin freshly dug into the cleared ridge, excavators and a loader at work, and cut vegetation being burned.",
+   "excerpt": "缅甸板瓦稀土矿流程池加急建设中",
+   "excerpt_en": "Process ponds being built in a hurry at the Pangwa rare earth mine, Burma",
+   "url": "https://www.douyin.com/video/7701553102701670074",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P045",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (video)",
+   "date": "2026-10-29",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "pangwa",
+   "summary": "A short clip captioned as construction speeding up at a Pangwa rare earth mine: wheel loaders pushing earth and a deep basin cut into the ridge.",
+   "excerpt": "缅甸板瓦稀土矿加速建设中",
+   "excerpt_en": "Construction speeding up at the Pangwa rare earth mine, Burma",
+   "url": "https://www.douyin.com/video/7702102190089005946",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P046",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (video)",
+   "date": "2026-10-31",
+   "themes": [
+    "ops",
+    "firsthand",
+    "env"
+   ],
+   "area": "pangwa",
+   "summary": "A one-minute clip captioned \"Into the Pangwa rare earth mines\", filmed from a vehicle on the way in. It passes an established mining area: bare and slumped hillsides, tarpaulin-covered slopes, sediment-laden streams and stacks of white plastic pipe of the kind used to carry leach solution.",
+   "excerpt": "进缅甸板瓦稀土矿山了",
+   "excerpt_en": "Heading into the Pangwa rare earth mines, Burma",
+   "url": "https://www.douyin.com/video/7702772054223477691",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P047",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (video)",
+   "date": "2026-11-01",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "pangwa",
+   "summary": "A clip captioned as laying out a pipeline route at a Pangwa rare earth mine. It shows a man walking a route through wet forest, with plastic sheeting on the ground; no pipe is visible yet.",
+   "excerpt": "缅甸板瓦稀土矿，去量管路",
+   "excerpt_en": "Pangwa rare earth mine, Burma: going to measure the pipeline route",
+   "url": "https://www.douyin.com/video/7703141343783183481",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P048",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (video)",
+   "date": "2026-11-02",
+   "themes": [
+    "ops",
+    "firsthand",
+    "env"
+   ],
+   "area": "pangwa",
+   "summary": "An 86-second clip captioned as settling ponds under construction at a Pangwa rare earth mine. It shows bulldozed terraces on the cleared ridge and, across the valley, bare scarred slopes and a road.",
+   "excerpt": "缅甸板瓦稀土矿，沉淀池建设中",
+   "excerpt_en": "Pangwa rare earth mine, Burma: settling ponds under construction",
+   "url": "https://www.douyin.com/video/7703523267151663013",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P049",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (video)",
+   "date": "2026-11-03",
+   "themes": [
+    "ops",
+    "firsthand",
+    "env"
+   ],
+   "area": "pangwa",
+   "summary": "A clip captioned as building a road for a power or cable line at a Pangwa rare earth mine. It shows chainsaw crews felling trees and clearing bamboo along the route.",
+   "excerpt": "缅甸板瓦稀土矿，修挂线的路",
+   "excerpt_en": "Pangwa rare earth mine, Burma: building the road for the overhead line",
+   "url": "https://www.douyin.com/video/7703913579029117553",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P050",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (video)",
+   "date": "2026-11-04",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "pangwa",
+   "summary": "A 20-second clip captioned \"daily life at the Pangwa rare earth mine\". It shows a truck carrying 1,000-litre plastic chemical tanks, earthworks on the ridge and a large tree being felled.",
+   "excerpt": "缅甸板瓦稀土矿日常",
+   "excerpt_en": "Daily life at the Pangwa rare earth mine, Burma",
+   "url": "https://www.douyin.com/video/7704168373580158949",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P051",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (video)",
+   "date": "2026-11-12",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "pangwa",
+   "summary": "A clip captioned \"putting up the sky bridge\": workers stringing a cable across a forested gully beside a cleared slope, apparently to carry a pipe across.",
+   "excerpt": "架天桥",
+   "excerpt_en": "Putting up the sky bridge",
+   "url": "https://www.douyin.com/video/7707239455032175225",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P052",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (video)",
+   "date": "2026-11-13",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "pangwa",
+   "summary": "A one-minute clip captioned \"the sky bridge is up\". It shows a white pipe slung on cables across a gully and along a cut slope.",
+   "excerpt": "天桥架好了",
+   "excerpt_en": "The sky bridge is up",
+   "url": "https://www.douyin.com/video/7707515850542577024",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
   }
  ]
 }
