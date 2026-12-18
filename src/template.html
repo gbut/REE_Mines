@@ -614,6 +614,7 @@ function soRender(){const [q,pl,th,lg,ar]=soEls.map(e=>e.value.trim()),ql=q.toLo
 soEls.forEach(e=>e.oninput=e.onchange=()=>SO&&soRender());
 /* Posts with a `loc` (a likely site found on imagery) zoom to that point and mark it. */
 const soLocLayer=L.layerGroup().addTo(map);
+map.on("click",()=>soLocLayer.clearLayers()); /* any click on the map dismisses the likely-site marker and label */
 document.getElementById("soList").onclick=e=>{const b=e.target.closest("[data-soarea]"),c=e.target.closest("[data-soloc]");
   if(b)flyArea(+b.dataset.soarea);
   else if(c){const p=SO.posts.find(x=>x.id===c.dataset.soloc);if(!p||!p.loc)return;const ll=[p.loc.lat,p.loc.lon];soLocLayer.clearLayers();
