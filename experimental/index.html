@@ -135,7 +135,7 @@ code{font-size:12px;overflow-wrap:anywhere}
 <body>
 <div id="exp-banner" style="position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:100000;
 background:#b45309;color:#fff;font:600 12px/1.3 system-ui,sans-serif;padding:6px 12px;border-radius:6px;
-box-shadow:0 2px 8px rgba(0,0,0,.35)">EXPERIMENTAL version (70e8beb) · not the live dashboard ·
+box-shadow:0 2px 8px rgba(0,0,0,.35)">EXPERIMENTAL version (aac6286) · not the live dashboard ·
 <a href="https://gbut.github.io/REE_Mines/" style="color:#fff;text-decoration:underline">open live site</a>
 <button onclick="this.parentNode.remove()" aria-label="Hide" style="margin-left:8px;background:none;border:0;color:#fff;cursor:pointer;font:inherit">✕</button></div>
 
@@ -1021,6 +1021,7 @@ function soRender(){const [q,pl,th,lg,ar]=soEls.map(e=>e.value.trim()),ql=q.toLo
 soEls.forEach(e=>e.oninput=e.onchange=()=>SO&&soRender());
 /* Posts with a `loc` (a likely site found on imagery) zoom to that point and mark it. */
 const soLocLayer=L.layerGroup().addTo(map);
+map.on("click",()=>soLocLayer.clearLayers()); /* any click on the map dismisses the likely-site marker and label */
 document.getElementById("soList").onclick=e=>{const b=e.target.closest("[data-soarea]"),c=e.target.closest("[data-soloc]");
   if(b)flyArea(+b.dataset.soarea);
   else if(c){const p=SO.posts.find(x=>x.id===c.dataset.soloc);if(!p||!p.loc)return;const ll=[p.loc.lat,p.loc.lon];soLocLayer.clearLayers();
