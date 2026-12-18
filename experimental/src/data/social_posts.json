@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-18T16:06:44Z",
  "note": "Public social media posts about rare earth mining in Burma, found by Claude (first sweep, 15 Dec 2026). Summaries and translations are Claude's own; excerpts are kept short. Posts are leads, not verified facts.",
- "leads_updated": "2026-12-17T23:02:42Z",
+ "leads_updated": "2026-12-18T23:45:00Z",
  "leads": [
   {
    "title": "Who runs Pangwa's mines",
@@ -55,7 +55,7 @@
     "P052",
     "P058"
    ],
-   "caveat": "Most clips have no stated location beyond \"Pangwa\"; the new site has not been found on imagery."
+   "caveat": "Most clips have no stated location beyond \"Pangwa\"; the new site is a likely, unconfirmed match for a ridge clearing about 5 km NNE of Pangwa town on Sentinel-2 imagery."
   },
   {
    "title": "Stopped or running?",
@@ -910,7 +910,7 @@
    "excerpt": "缅甸稀土矿厂棚已搭建好！",
    "excerpt_en": "The sheds at the Burma rare earth mine are up!",
    "url": "https://www.douyin.com/note/7699695975035777521",
-   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos."
   },
   {
    "platform": "Douyin",
@@ -931,7 +931,7 @@
    "excerpt": "缅甸稀土矿除杂池流程建中",
    "excerpt_en": "Impurity-removal ponds under construction at the Burma rare earth mine",
    "url": "https://www.douyin.com/note/7700204565995483323",
-   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos."
   },
   {
    "platform": "Douyin",
@@ -952,7 +952,7 @@
    "excerpt": "缅甸板瓦稀土矿流程池加急建设中",
    "excerpt_en": "Process ponds being built in a hurry at the Pangwa rare earth mine, Burma",
    "url": "https://www.douyin.com/video/7701553102701670074",
-   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos."
   },
   {
    "platform": "Douyin",
@@ -972,7 +972,7 @@
    "excerpt": "缅甸板瓦稀土矿加速建设中",
    "excerpt_en": "Construction speeding up at the Pangwa rare earth mine, Burma",
    "url": "https://www.douyin.com/video/7702102190089005946",
-   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos."
   },
   {
    "platform": "Douyin",
@@ -993,7 +993,7 @@
    "excerpt": "进缅甸板瓦稀土矿山了",
    "excerpt_en": "Heading into the Pangwa rare earth mines, Burma",
    "url": "https://www.douyin.com/video/7702772054223477691",
-   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos."
   },
   {
    "platform": "Douyin",
@@ -1013,7 +1013,7 @@
    "excerpt": "缅甸板瓦稀土矿，去量管路",
    "excerpt_en": "Pangwa rare earth mine, Burma: going to measure the pipeline route",
    "url": "https://www.douyin.com/video/7703141343783183481",
-   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos."
   },
   {
    "platform": "Douyin",
@@ -1034,7 +1034,7 @@
    "excerpt": "缅甸板瓦稀土矿，沉淀池建设中",
    "excerpt_en": "Pangwa rare earth mine, Burma: settling ponds under construction",
    "url": "https://www.douyin.com/video/7703523267151663013",
-   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos."
   },
   {
    "platform": "Douyin",
@@ -1055,7 +1055,7 @@
    "excerpt": "缅甸板瓦稀土矿，修挂线的路",
    "excerpt_en": "Pangwa rare earth mine, Burma: building the road for the overhead line",
    "url": "https://www.douyin.com/video/7703913579029117553",
-   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos."
   },
   {
    "platform": "Douyin",
@@ -1075,7 +1075,7 @@
    "excerpt": "缅甸板瓦稀土矿日常",
    "excerpt_en": "Daily life at the Pangwa rare earth mine, Burma",
    "url": "https://www.douyin.com/video/7704168373580158949",
-   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos."
   },
   {
    "platform": "Douyin",
@@ -1095,7 +1095,7 @@
    "excerpt": "架天桥",
    "excerpt_en": "Putting up the sky bridge",
    "url": "https://www.douyin.com/video/7707239455032175225",
-   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos."
   },
   {
    "platform": "Douyin",
@@ -1115,7 +1115,7 @@
    "excerpt": "天桥架好了",
    "excerpt_en": "The sky bridge is up",
    "url": "https://www.douyin.com/video/7707515850542577024",
-   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption; the site has not been found on satellite imagery. No captions beyond the title; summary based on frames and photos."
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos."
   },
   {
    "platform": "Rednote",
