@@ -149,12 +149,9 @@ code{font-size:12px;overflow-wrap:anywhere}
   </div>
  </header>
  <nav role="tablist">
-  <button role="tab" aria-selected="true" data-t="layers">Layers</button>
-  <button role="tab" aria-selected="false" data-t="filters">Filters</button>
-  <button role="tab" aria-selected="false" data-t="areas">Areas</button>
+  <button role="tab" aria-selected="true" data-t="layers">Map Layers</button>
   <button role="tab" aria-selected="false" data-t="archive">Reports &amp; Articles</button>
   <button role="tab" aria-selected="false" data-t="social">Social posts</button>
-  <button role="tab" aria-selected="false" data-t="about">Data</button>
  </nav>
 
  <section class="tab on" id="t-layers">
@@ -179,40 +176,7 @@ code{font-size:12px;overflow-wrap:anywhere}
   <div class="row" style="margin-top:10px"><button class="btn pri" id="play">▶ Play timeline</button><button class="btn" id="reset">Reset filters</button></div>
  </section>
 
- <section class="tab" id="t-filters">
-  <h2>Year range</h2>
-  <div class="range">
-   <div><label for="y0">From <b id="y0v"></b></label><input type="range" id="y0" min="2013" max="2026" value="2013"></div>
-   <div><label for="y1">To <b id="y1v"></b></label><input type="range" id="y1" min="2013" max="2026" value="2026"></div>
-  </div>
-  <label class="chk"><input type="checkbox" id="yUnk" checked> Include sites with no year recorded</label>
-  <h2>State</h2>
-  <div class="row"><label class="chk"><input type="checkbox" class="fSt" value="Kachin" checked> Kachin</label><label class="chk"><input type="checkbox" class="fSt" value="Shan" checked> Shan</label></div>
-  <h2>River basin (Stimson only)</h2>
-  <div class="row" id="fBasin"></div>
-  <h2>Sub-basin (Stimson only)</h2>
-  <select id="fSub"><option value="">All sub-basins</option></select>
-  <h2>Pits per site (Myanmar Witness only)</h2>
-  <label for="pits" class="small">At least <b id="pitsv">1</b> pits</label>
-  <input type="range" id="pits" min="1" max="30" value="1">
-  <h2>Updates (Stimson only)</h2>
-  <select id="fUpd" aria-label="Filter Stimson sites by update">
-   <option value="">All Stimson sites</option>
-   <option value="lu90">Stimson “Last Updated” in the last 90 days</option>
-   <option value="lu365">Stimson “Last Updated” in the last 12 months</option>
-   <option value="lu">Any Stimson “Last Updated” date</option>
-   <option value="chg">Changed since this dashboard began tracking</option>
-  </select>
-  <p class="small">“Last Updated” is the date Stimson enters in its sheet. It doesn't say what changed. “Changed since tracking began” comes from the daily comparison of the sheet with the previous saved copy; the Data tab lists those changes.</p>
-  <h2>Border proximity</h2>
-  <label class="chk"><input type="checkbox" id="nbOnly"> Show only points flagged near the China border</label>
-  <p class="small">Points that fall up to 4 km on the Chinese side of the coarse Natural Earth border line are kept (every source records them in Kachin State) but flagged.</p>
- </section>
 
- <section class="tab" id="t-areas">
-  <h2>Mining areas</h2>
-  <div id="areaList"></div>
- </section>
 
  <section class="tab" id="t-archive">
   <h2>Reports &amp; Articles</h2>
@@ -235,31 +199,6 @@ code{font-size:12px;overflow-wrap:anywhere}
   <div id="soList"><p class="small">Loading…</p></div>
  </section>
 
- <section class="tab" id="t-about">
-  <h2>What's mapped</h2>
-  <p><b>Stimson Center</b> — “Mining in Southeast Asia” sheet behind the Stimson mining dashboard (Planet Labs imagery). The sheet has <b id="nTot">–</b> rows covering Cambodia, Laos and Myanmar and several mining methods. Only rows with <code>Country = Myanmar</code> and <code>Metal = Rare Earth</code> are shown (<b id="nS">–</b> rows, in <span id="nSt">Kachin and Shan</span>). Laos rows, alluvial, heap-leach, gold, jade, manganese, tungsten and unknown rows are left out.</p>
-  <p><b>Myanmar Witness / Centre for Information Resilience, with Mizzima</b> — public ArcGIS layer behind the “Rare Earth Mining Map” (<b id="nM">–</b> sites in <span id="nTw">–</span>; with pit counts and the year each site was visible by).</p>
-  <p class="small">The two layers overlap heavily: Stimson credits Myanmar Witness for many Kachin points, and <b id="ovl"></b> of the <span id="nM2">–</span> Myanmar Witness sites sit within 300 m of a Stimson point. Each detail card names the nearest point in the other layer, so you can compare them.</p>
-  <h2>Live data status</h2>
-  <ul class="small" id="dsrc"></ul>
-  <p class="small">Each time the page opens, it fetches the latest Stimson sheet rows and the Myanmar Witness layer directly from their sources, so those are always current. Reports &amp; Articles are updated once a day: Claude searches for new reporting each morning, and the saved copy of the manually collected items is refreshed shortly after. If a source can't be reached, the page uses the copy saved inside it. Times are shown in your own time zone. The daily refresh runs on GitHub, and the repository owner can also <a href="https://github.com/gbut/REE_Mines/actions/workflows/refresh-data.yml" target="_blank" rel="noopener">start it there</a>. A Stimson site's ID is its row number in Stimson's sheet (S0073 is row 73), so it stays the same when Stimson edits that row or others. IDs move only if Stimson inserts or deletes rows above it; the change list below records when that happens.</p>
-  <h2>Changes to Stimson's rows</h2>
-  <p class="small" id="chgNote"></p>
-  <div id="chgList"></div>
-  <h2>USGS leach tank points</h2>
-  <div id="usgsAbout" class="small">Loading…</div>
-  <h2>Caveats</h2>
-  <ul class="small">
-   <li>Points mark mine sites, not their footprints. One site can have dozens of leach pools.</li>
-   <li>“Year” is the year in the source record: when the site first appears in imagery for Stimson, and the year it was built by for Myanmar Witness. It doesn't show whether a mine is active now.</li>
-   <li>Default satellite imagery (Esri) is often several years old. Switch to Sentinel-2 cloudless, or use the per-site Esri Wayback and Google links, for other dates.</li>
-   <li>Other mapped work, including Global Witness, Crisis Group and SHRF, is published as images or proprietary map styles, not open coordinates. Those findings are linked under Reports &amp; Articles and Areas but aren't plotted as points.</li>
-  </ul>
-  <h2>Export</h2>
-  <div class="row"><button class="btn" id="dl">Download filtered GeoJSON</button><button class="btn" id="cp">Copy filtered GeoJSON</button></div>
-  <p class="small" id="cpmsg"></p>
-  <p class="small">Saved copy retrieved {{SNAPSHOT_DATE_LONG}}. Please credit Stimson Center / Planet Labs and Myanmar Witness (CIR) / Mizzima when you reuse the data.</p>
- </section>
 </aside>
 
 <div class="wrap">
@@ -304,7 +243,6 @@ const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","De
 let S=D.s.map(r=>({k:"s",id:r[0],row:/^S\d{4,}$/.test(r[0])?+r[0].slice(1):null,y:r[1],st:D.P[r[2]],ba:D.F[r[3]],sb:D.B[r[4]],la:r[5],lo:r[6],src:r[7],srcName:r[12]||D.S[r[7]],nb:r[8],nn:r[9],nd:r[10],lu:r[11]||""}));
 let M=D.m.map(r=>({k:"m",id:r[0],la:r[1],lo:r[2],y:r[3],pits:r[4],tw:D.T[r[5]][0],st:D.T[r[5]][1],img:r[6],nb:r[7],nn:r[8],nd:r[9]}));
 let ALL=[...S,...M], byId=Object.fromEntries(ALL.map(p=>[p.id,p]));
-document.getElementById("ovl").textContent=M.filter(m=>m.nd<300).length;
 
 /* ---------- Stimson change log (changes.json, written by the daily refresh workflow) ---------- */
 let CHG={log:{baseline:null,changes:[]},byId:{}};
@@ -321,28 +259,7 @@ const fv=v=>v===null||v===undefined||v===""?"—":esc(v);
 function chgLine(e){const f=Object.entries(e.fields||{});
  if(e.kind==="added")return `<li>${fdate(e.date)}: added to the sheet's Burma rare earth rows</li>`;
  return `<li>${fdate(e.date)}: ${f.map(([k,[a,b]])=>`${esc(k)} ${fv(a)} → ${fv(b)}`).join("; ")||"edited"}${e.prev_id?` (row was ${esc(e.prev_id)} before renumbering)`:""}</li>`}
-function renderChanges(){const {log}=CHG,list=document.getElementById("chgList"),note=document.getElementById("chgNote");
- if(!log.baseline){note.textContent="The daily comparison hasn't run yet. Once it has, edits, additions and removals in Stimson's Burma rare earth rows will be listed here.";list.innerHTML="";return}
- const real=log.changes.filter(e=>e.kind!=="renumbered");
- note.textContent=`Tracking since ${fdate(log.baseline)}. Each day the sheet is compared with the previous saved copy. ${real.length?real.length+" change"+(real.length>1?"s":"")+" recorded":"No changes recorded yet"}.`;
- const dates=[...new Set(log.changes.map(e=>e.date))].sort().reverse();
- const go=(e,id)=>e._cur&&byId[e._cur]?`<a href="#" data-go="${e._cur}">${esc(id)}</a>`:esc(id);
- list.innerHTML=dates.slice(0,12).map(d=>{const day=log.changes.filter(e=>e.date===d);
-  return `<div class="arc"><span class="meta">${fdate(d)}</span><ul class="small" style="margin:4px 0 0;padding-left:18px">${day.map(e=>{const f=Object.entries(e.fields||{});
-   if(e.kind==="renumbered")return `<li>${e.ids.length} row${e.ids.length>1?"s":""} renumbered because rows above ${e.ids.length>1?"them":"it"} were inserted or deleted (for example ${esc(e.ids[0][0])} → ${esc(e.ids[0][1])}).</li>`;
-   if(e.kind==="removed")return `<li><b>${esc(e.id)}</b> removed from the Burma rare earth rows${e.fields&&e.fields.latitude?` (was at ${fv(e.fields.latitude[0])}, ${fv(e.fields.longitude[0])}, ${fv(e.fields.state&&e.fields.state[0])})`:""}.</li>`;
-   if(e.kind==="added")return `<li><b>${go(e,e.id)}</b> added${e.fields&&e.fields.latitude?` at ${fv(e.fields.latitude[1])}, ${fv(e.fields.longitude[1])}`:""}.</li>`;
-   return `<li><b>${go(e,e.id)}</b>${e.prev_id?` (was ${esc(e.prev_id)})`:""}: ${f.map(([k,[a,b]])=>`${esc(k)} ${fv(a)} → ${fv(b)}`).join("; ")}</li>`}).join("")}</ul></div>`}).join("")+(dates.length>12?`<p class="small">Older changes are in <a href="changes.json" target="_blank" rel="noopener">changes.json</a>.</p>`:"")}
-document.getElementById("chgList").onclick=e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();select(g.dataset.go,true)}};
-
-/* ---------- counts in the Data tab, from whatever data is loaded ---------- */
 const andList=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
-function renderCounts(){const t=id=>document.getElementById(id);
- t("nTot").textContent=STIM_TOTAL?STIM_TOTAL.toLocaleString("en-US"):"several thousand";
- t("nS").textContent=S.length.toLocaleString("en-US");t("nSt").textContent=andList([...new Set(S.map(p=>p.st))].sort());
- t("nM").textContent=t("nM2").textContent=M.length;
- const tw={};M.forEach(p=>{(tw[p.st]=tw[p.st]||new Set()).add(p.tw)});
- t("nTw").textContent=Object.entries(tw).map(([s,set])=>`${andList([...set].sort())} township${set.size>1?"s":""}, ${s}`).join("; ")}
 
 /* ---------- live sources ---------- */
 const STIMSON_SHEET="1bfGeMKv3piuMtmnJJq_XW3cBwVwtYISSjX1o4jqRLZE",STIMSON_GID="1355866538";
@@ -476,26 +393,13 @@ function hist(){
 }
 document.getElementById("hist").onclick=e=>{const c=e.target.closest(".col");if(!c)return;const y=+c.dataset.y;st.yearOnly=st.yearOnly===y?null:y;render()};
 
-/* ---------- filters ---------- */
-const y0=document.getElementById("y0"),y1=document.getElementById("y1");
-const syncY=()=>{if(+y0.value>+y1.value){if(document.activeElement===y0)y1.value=y0.value;else y0.value=y1.value}st.y0=+y0.value;st.y1=+y1.value;document.getElementById("y0v").textContent=st.y0;document.getElementById("y1v").textContent=st.y1;render()};
-y0.oninput=y1.oninput=syncY;
-document.getElementById("yUnk").onchange=e=>{st.unk=e.target.checked;render()};
-document.querySelectorAll(".fSt").forEach(c=>c.onchange=()=>{st.states=new Set([...document.querySelectorAll(".fSt:checked")].map(x=>x.value));render()});
-/* Basin boxes are built from the loaded rows, so a basin Stimson adds or renames still shows up. */
-const fBasin=document.getElementById("fBasin");
-function fillBasins(){const order=[...D.F,...[...new Set(S.map(p=>p.ba))].filter(b=>!D.F.includes(b)).sort()].filter(b=>S.some(p=>p.ba===b));
- fBasin.innerHTML=order.map(b=>`<label class="chk"><input type="checkbox" class="fBa" value="${esc(b)}"${st.baOff.has(b)?"":" checked"}> ${esc(b||"(not given)")}</label>`).join("")}
-fBasin.onchange=()=>{st.baOff=new Set([...fBasin.querySelectorAll(".fBa:not(:checked)")].map(x=>x.value));render()};
-document.getElementById("fUpd").onchange=e=>{st.upd=e.target.value;render()};
-function fillSubs(){const f=document.getElementById("fSub"),cur=f.value;f.innerHTML='<option value="">All sub-basins</option>'+[...new Set(S.map(p=>p.sb))].sort().map(s=>`<option>${esc(s)}</option>`).join("");f.value=cur}
-document.getElementById("fSub").onchange=e=>{st.sub=e.target.value;render()};
-document.getElementById("pits").oninput=e=>{st.pits=+e.target.value;document.getElementById("pitsv").textContent=st.pits;render()};
-document.getElementById("nbOnly").onchange=e=>{st.nb=e.target.checked;render()};
-document.getElementById("reset").onclick=()=>{stopPlay();Object.assign(st,{src:[1,1,1,1,1],mw:0,y0:2013,y1:YMAX,unk:true,states:new Set(["Kachin","Shan"]),baOff:new Set(),sub:"",pits:1,nb:false,upd:"",yearOnly:null});document.getElementById("fUpd").value="";
+/* ---------- year range (driven by the timeline player and Reset filters) ---------- */
+const y0={value:2013,max:2026},y1={value:2026,max:2026};
+const syncY=()=>{if(+y0.value>+y1.value)y0.value=y1.value;st.y0=+y0.value;st.y1=+y1.value;render()};
+document.getElementById("reset").onclick=()=>{stopPlay();Object.assign(st,{src:[1,1,1,1,1],mw:0,y0:2013,y1:YMAX,unk:true,states:new Set(["Kachin","Shan"]),baOff:new Set(),sub:"",pits:1,nb:false,upd:"",yearOnly:null});
  document.querySelectorAll("aside input[type=checkbox]").forEach(c=>{c.checked=!(c.id==="nbOnly"||c.id==="mwOn")});
  border.addTo(map);admin.addTo(map);adminLab.addTo(map);areaLayer.addTo(map);labels.addTo(map);
- y0.value=2013;y1.value=YMAX;document.getElementById("fSub").value="";document.getElementById("pits").value=1;document.getElementById("pitsv").textContent=1;syncY()};
+ y0.value=2013;y1.value=YMAX;syncY()};
 
 /* ---------- timeline play ---------- */
 let timer=null;const playBtn=document.getElementById("play");
@@ -569,19 +473,9 @@ function selTank(i){const t=TK.t[i];
  ${n?`<tr><td>Nearest Stimson / Myanmar Witness point</td><td><a href="#" data-go="${n.id}">${n.id}</a>, ${n.d<1?Math.round(n.d*1000)+" m":n.d.toFixed(1)+" km"} away</td></tr>`:""}
  <tr><td>Source</td><td>${esc(TK.authors)} (2025), USGS data release, <a href="${TK.doi}" target="_blank" rel="noopener">doi:10.5066/P1BSFNQ2</a>. Public domain (CC0).</td></tr></table>${links({la:t[0],lo:t[1]})}`;det.classList.add("on")}
 det.addEventListener("click",e=>{if(e.target.closest(".x")||e.target.closest("[data-go]"))unselTank()});
-function usgsAbout(){const el=document.getElementById("usgsAbout");if(!TK){el.textContent="The USGS tank points could not be loaded.";return}
- const S=knownSites().filter(p=>p.k==="s"),M=knownSites().filter(p=>p.k!=="s");if(!S.length&&!M.length)return;
- let w300=0,w1=0;const nearT=new Set();
- for(const t of TK.t){let bd=1e9;for(const p of [...S,...M]){if(Math.abs(p.la-t[0])>.02)continue;const d=kmc(t[0],t[1],p.la,p.lo);if(d<bd)bd=d;if(d<=1)nearT.add(p.id)}if(bd<=.3)w300++;if(bd<=1)w1++}
- const n=TK.t.length,pc=x=>Math.round(100*x/n)+"%",cnt=(k,i)=>TK.t.filter(t=>t[k]===i).length,yrs=TK.t.map(t=>t[4].slice(0,4)).sort();
- const sN=S.filter(p=>nearT.has(p.id)).length,mN=M.filter(p=>nearT.has(p.id)).length;
- el.innerHTML=`<p>The U.S. Geological Survey published <b>${n.toLocaleString()}</b> points in Burma (${cnt(5,0).toLocaleString()} in Kachin, ${cnt(5,1).toLocaleString()} in Shan), one per leachate collection or precipitation tank, marked by analysts on Esri and Google imagery from ${yrs[0]} to ${yrs[n-1]}. Confidence: ${cnt(2,0).toLocaleString()} high, ${cnt(2,1).toLocaleString()} medium, ${cnt(2,2).toLocaleString()} low. The release also covers Jiangxi and Guangdong in China; those points are not shown.</p>
- <p><b>How it compares.</b> ${pc(w300)} of the tanks lie within 300 m of a Stimson or Myanmar Witness point, and ${n-w1?`all but ${n-w1}`:"all"} within 1 km, so the tanks mostly add detail inside known mining areas rather than new areas. ${sN} of ${S.length} Stimson points and ${mN} of ${M.length} Myanmar Witness points have a USGS tank within 1 km; the rest may be newer than the USGS imagery, abandoned, or not mapped by USGS.</p>
- <p>USGS notes the points are not comprehensive and were collected as labelled training data for detecting tanks in 0.5–1 m imagery. Source: ${esc(TK.authors)}, 2025, <i>${esc(TK.title)}</i>, <a href="${TK.doi}" target="_blank" rel="noopener">doi:10.5066/P1BSFNQ2</a> (public domain).</p>`}
-document.querySelector('[data-t="about"]').addEventListener("click",()=>setTimeout(usgsAbout,0));
 fetch("src/data/usgs_tanks.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{TK=d;
  d.t.forEach((t,i)=>{usgsMk[i]=L.circleMarker([t[0],t[1]],{renderer:canvas,radius:3,color:"#062a30",weight:.6,fillColor:UC,fillOpacity:UOP[t[2]]}).on("click",()=>selTank(i)).addTo(usgsLayer)});
- document.getElementById("cU").textContent=d.t.length.toLocaleString();usgsAbout()}).catch(()=>{document.getElementById("cU").textContent="unavailable";usgsAbout()});
+ document.getElementById("cU").textContent=d.t.length.toLocaleString()}).catch(()=>{document.getElementById("cU").textContent="unavailable"});
 
 /* ---------- social posts (src/data/social_posts.json; found by Claude; loaded in the background) ---------- */
 let SO=null;const soEls=["soQ","soPl","soTh","soLg","soAr"].map(i=>document.getElementById(i));
@@ -631,12 +525,6 @@ fetch("src/data/social_posts.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Pro
 
 /* ---------- areas & reports ---------- */
 function flyArea(i){const a=AREAS[i];map.flyTo(a.c,a.z,{duration:1})}
-function renderAreas(){document.getElementById("areaList").innerHTML=AREAS.map((a,i)=>{
- const n=ALL.filter(p=>Math.abs(p.la-a.c[0])<(a.z>=13?.04:a.z>=12?.12:a.z>=11?.2:.3)&&Math.abs(p.lo-a.c[1])<(a.z>=13?.05:a.z>=12?.15:a.z>=11?.25:.35));
- return `<div class="card"><h3>${a.n}</h3><div class="meta">${a.st} State · ${n.filter(p=>p.k==="s").length} Stimson / ${n.filter(p=>p.k==="m").length} Myanmar Witness points in view</div><p>${a.d}</p>
- <div class="links"><button data-area="${i}">Zoom to area</button>${a.l.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}</div></div>`}).join("")}
-renderAreas();
-document.getElementById("areaList").onclick=e=>{const b=e.target.closest("[data-area]");if(b){flyArea(+b.dataset.area);if(innerWidth<820)scrollTo({top:0,behavior:"smooth"})}};
 /* Reports (reports.json) are Claude's own finds; they are merged with the manually collected items into one "Reports & Articles" list. */
 const toRep=r=>({d:r.date||"",t:r.title,s:r.org||"",a:"",n:r.note||"",u:r.url,y:r.date?r.date.slice(0,4):"Undated",type:r.type,added:r.added||"",c:1});
 let R=[];
@@ -672,14 +560,8 @@ document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(
  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t))};
 
-/* ---------- export ---------- */
-function geojson(){return JSON.stringify({type:"FeatureCollection",features:visible.map(p=>({type:"Feature",geometry:{type:"Point",coordinates:[p.lo,p.la]},
- properties:p.k==="s"?{id:p.id,dataset:"Stimson Center",method:"In-situ Leaching",metal:"Rare Earth",year:p.y,state:p.st,basin:p.ba,sub_basin:p.sb,source:p.srcName||D.S[p.src],stimson_last_updated:p.lu||null,sheet_row:p.row||null,near_border_km:p.nb||0}
- :{id:p.id,dataset:"Myanmar Witness/Mizzima",township:p.tw,state:p.st,built_by_year:p.y,pits:p.pits,near_border_km:p.nb||0}}))})}
-document.getElementById("dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([geojson()],{type:"application/geo+json"}));a.download="burma_ree_mines_filtered.geojson";document.body.appendChild(a);a.click();a.remove()};
-document.getElementById("cp").onclick=()=>{const m=document.getElementById("cpmsg");navigator.clipboard?.writeText(geojson()).then(()=>m.textContent=`Copied ${visible.length} features.`,()=>m.textContent="Clipboard blocked in this viewer. Use Download instead.")};
 
-fillBasins();fillSubs();setYears();syncY();renderCounts();renderChanges();
+setYears();syncY();
 const b=L.latLngBounds(ALL.map(p=>[p.la,p.lo]));map.fitBounds(b.pad(.08));
 
 /* ---------- load the latest data (on every page open) ---------- */
@@ -693,9 +575,6 @@ function showStatus(){const part=(k,lab)=>status[k]==="live"?`${lab}: live`:stat
  const rep=status.r?`Reports & Articles: updated daily (last ${repLast()})`:"Reports & Articles: loading…";
  const soc=status.p?`Social posts: updated weekly (last ${soWhen()})`:"Social posts: loading…";
  document.getElementById("dstat").textContent=[part("s","Stimson"),part("m","Myanmar Witness"),rep,soc].join(" · ");
- const d={s:status.s==="live"?"loaded live from the source":"unavailable, using the copy saved "+SNAP_DATE,m:status.m==="live"?"loaded live from the source":"unavailable, using the copy saved "+SNAP_DATE,
-  a:"saved copy, refreshed daily (last "+repLast()+")",r:status.r==="live"?"refreshed daily by Claude's search (list last refreshed "+repLast()+")":"unavailable, using the copy saved "+SNAP_DATE};
- document.getElementById("dsrc").innerHTML=Object.entries({s:"Stimson sheet",m:"Myanmar Witness ArcGIS layer",a:"Reports & Articles, manually collected",r:"Reports & Articles, found by Claude"}).map(([k,l])=>`<li>${l}: <b>${status[k]||k==="a"?d[k]:"loading"}</b>${status.err&&status.err[k]?` <span class="small">(${esc(status.err[k])})</span>`:""}</li>`).join("");
  const lu=document.getElementById("lastUpd");
  if(lastOk)lu.innerHTML=`Last update: <b>${localTime(lastOk)}</b>${lastFailed.length?` <span class="small">(${esc(andList(lastFailed))} unavailable)</span>`:""}`;
  else if(lastTry)lu.innerHTML=`Last update attempt: <b>${localTime(lastTry)}</b> <span class="small">(sources unavailable; showing saved copies)</span>`}
@@ -707,8 +586,7 @@ function showStatus(){const part=(k,lab)=>status[k]==="live"?`${lab}: live`:stat
   if(rs.status==="fulfilled")S=rs.value;if(rm.status==="fulfilled")M=rm.value;
   for(const p of [...S,...M])p.nb=kmOutside(p.la,p.lo);crossRef(S,M);crossRef(M,S);
   ALL=[...S,...M];byId=Object.fromEntries(ALL.map(p=>[p.id,p]));
-  document.getElementById("ovl").textContent=M.filter(m=>m.nd<300).length;
-  const sel=st.sel;st.sel=null;buildMarkers();fillBasins();fillSubs();setYears();syncY();renderAreas();renderCounts();if(sel&&byId[sel]&&det.classList.contains("on"))select(sel,false)}
+  const sel=st.sel;st.sel=null;buildMarkers();setYears();syncY();if(sel&&byId[sel]&&det.classList.contains("on"))select(sel,false)}
  /* Fetching the saved copy picks up the latest daily refresh even if the browser cached an older page. */
  if(ra.status==="fulfilled"&&Array.isArray(ra.value)&&ra.value.length){A=ra.value.map(toArc);fillArcFilters();renderArc()}
  if(rn.status==="fulfilled"&&rn.value&&rn.value.short){SNAP_DATE=rn.value.short;SNAP_UPDATED=rn.value.updated||""}
@@ -718,7 +596,7 @@ function showStatus(){const part=(k,lab)=>status[k]==="live"?`${lab}: live`:stat
  const names={s:"Stimson",m:"Myanmar Witness",r:"Reports & Articles"};
  lastTry=Date.now();lastFailed=Object.keys(names).filter(k=>status[k]!=="live").map(k=>names[k]);
  if(lastFailed.length<3)lastOk=lastTry;
- renderChanges();showStatus()})();
+ showStatus()})();
 showStatus();
 }
 </script>

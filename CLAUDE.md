@@ -6,6 +6,11 @@ This repository holds a single-page satellite-map dashboard of in-situ leach rar
 - **Experimental preview:** https://gbut.github.io/REE_Mines/experimental/, built from the `experimental` branch (see "Experimental branch" below).
 - **Owner:** gbut. The owner prefers "Burma" in prose, though data sources say "Myanmar".
 
+## Tabs and the dashboard manual
+
+- On `experimental` (18 Dec 2026), the page has three tabs: **Map Layers**, **Reports & Articles** and **Social posts**. The Filters, Areas and Data tabs were removed; the year range now changes only through the histogram, the timeline player and Reset filters, and the GeoJSON export buttons went with the Data tab.
+- The Areas and Data tab content now lives in the **Burma REE Dashboard manual** (a Claude doc, https://claude.ai/artifact/JFXvMoeSuNtfG2v22oaxxt). The `AREAS` array in `src/template.html` still drives the map's area labels and the Social posts area filter; when an area's text changes, update the manual too.
+
 ## Layout
 
 | Path | Role |
@@ -48,7 +53,7 @@ Try out dashboard changes on the `experimental` branch before they go live.
 - **What a point is:** the centre of one tank, marked on Esri or Google imagery dated 2019–2025.
 - **File format:** rows are `[lat, lon, confidence index into C, imagery source index into S, imagery date, state index into A]`.
 - **Static data:** USGS plans no updates, so the daily refresh doesn't touch this file. To rebuild it, read `REELeachTanks_20250912.shp` and keep `ADM0 = Burma`.
-- **On the page:** the file is fetched in the background, not embedded. `scripts/build_experimental.py` copies it into the preview. The page shows a "USGS leach tanks" layer, off by default and also off after "Reset filters", with a details card for each tank. Each Stimson and Myanmar Witness card gets a "USGS tanks within 300 m" row. The Data tab section computes its comparison numbers in the browser.
+- **On the page:** the file is fetched in the background, not embedded. `scripts/build_experimental.py` copies it into the preview. The page shows a "USGS leach tanks" layer, off by default and also off after "Reset filters", with a details card for each tank. Each Stimson and Myanmar Witness card gets a "USGS tanks within 300 m" row. Its comparison with the site datasets is written up in the dashboard manual (below), not on the page.
 - **What it adds:** 88% of the tanks are within 300 m of a Stimson or Myanmar Witness point, and all but 4 are within 1 km. The tanks add detail and corroboration inside known areas, not new mining areas. They are also good labelled training data if detection is attempted again with high-resolution imagery.
 
 ## Social posts (experimental branch, added 15 Dec 2026)
@@ -66,7 +71,7 @@ Try out dashboard changes on the `experimental` branch before they go live.
 
 ## Map styling (experimental branch, 15 Dec 2026)
 
-- The Layers tab headings are "Data sources" and "Reference", styled like "Find a site" (`h2`).
+- The Map Layers tab headings are "Data sources" and "Reference", styled like "Find a site" (`h2`).
 - Tibet/Xizang is filtered out of `admin1.json` in the template, so only Yunnan is drawn on the Chinese side. The file itself is unchanged, because the preview uses `main`'s data.
 - The Burma outline uses the same pink dashed style as Yunnan (`CN_STYLE`).
 
@@ -92,7 +97,7 @@ The page loads each source on every visit (plus `changes.json`, `src/data/archiv
 
 Calculated in the browser: the "near China border" flag and the nearest site in the other dataset.
 - **Border flag:** the distance in km beyond the Natural Earth 1:10m Myanmar outline. Points are kept and flagged, not dropped, because every source records them in Kachin.
-- **Overlap:** the share of Myanmar Witness sites within 300 m of a Stimson point (228 of 237 in Nov 2026). The Data tab computes all its counts from the loaded data; don't hard-code counts in page text.
+- **Overlap:** the share of Myanmar Witness sites within 300 m of a Stimson point (228 of 237 in Nov 2026). Don't hard-code counts in page text.
 
 ### `reports.json` schema
 
