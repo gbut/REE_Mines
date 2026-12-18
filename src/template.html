@@ -610,9 +610,17 @@ function soRender(){const [q,pl,th,lg,ar]=soEls.map(e=>e.value.trim()),ql=q.toLo
   ${p.checked?`<div class="small" style="margin-top:4px">✓ Checked against the original post on ${fdate(p.checked)}</div>`:""}
   ${p.caveat?`<div class="cav">⚠ ${esc(p.caveat)}</div>`:""}
   <div class="meta" style="margin-top:4px">${p.themes.map(t=>`<span class="tag">${esc(SO.themes[t]||t)}</span>`).join("")}</div>
-  <div class="links"><a href="${esc(p.url)}" target="_blank" rel="noopener">Open post ↗</a>${ai!=null?`<button data-soarea="${ai}">Zoom to ${esc(AREAS[ai].n.split(" – ")[0])}</button>`:""}</div></div>`}).join(""):'<p class="small">No posts match.</p>'}
+  <div class="links"><a href="${esc(p.url)}" target="_blank" rel="noopener">Open post ↗</a>${p.loc?`<button data-soloc="${esc(p.id)}">Zoom to likely site</button>`:ai!=null?`<button data-soarea="${ai}">Zoom to ${esc(AREAS[ai].n.split(" – ")[0])}</button>`:""}</div></div>`}).join(""):'<p class="small">No posts match.</p>'}
 soEls.forEach(e=>e.oninput=e.onchange=()=>SO&&soRender());
-document.getElementById("soList").onclick=e=>{const b=e.target.closest("[data-soarea]");if(b){flyArea(+b.dataset.soarea);if(innerWidth<820)scrollTo({top:0,behavior:"smooth"})}};
+/* Posts with a `loc` (a likely site found on imagery) zoom to that point and mark it. */
+const soLocLayer=L.layerGroup().addTo(map);
+document.getElementById("soList").onclick=e=>{const b=e.target.closest("[data-soarea]"),c=e.target.closest("[data-soloc]");
+  if(b)flyArea(+b.dataset.soarea);
+  else if(c){const p=SO.posts.find(x=>x.id===c.dataset.soloc);if(!p||!p.loc)return;const ll=[p.loc.lat,p.loc.lon];soLocLayer.clearLayers();
+    L.circleMarker(ll,{radius:9,color:"#ff4fd8",weight:2,fill:false,dashArray:"3 3"}).bindTooltip(p.loc.label||"Likely site",{permanent:true,direction:"right",offset:[10,0]}).addTo(soLocLayer);
+    map.flyTo(ll,p.loc.z||15,{duration:1})}
+  else return;
+  if(innerWidth<820)scrollTo({top:0,behavior:"smooth"})};
 /* `updated` is a UTC timestamp (older files: a date); shown in the viewer's time zone. */
 const soWhen=()=>!SO||!SO.updated?"unknown":/T/.test(SO.updated)?localTime(SO.updated):fdate(SO.updated);
 fetch("src/data/social_posts.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{SO=d;soFill();soLeads();soRender();
