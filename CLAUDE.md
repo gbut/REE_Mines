@@ -8,7 +8,7 @@ This repository holds a single-page satellite-map dashboard of in-situ leach rar
 
 ## Tabs and the dashboard manual
 
-- On `experimental` (18 Dec 2026), the page has three tabs: **Map Layers**, **Reports & Articles** and **Social posts**. The Filters, Areas and Data tabs were removed; the year range now changes only through the histogram, the timeline player and Reset filters, and the GeoJSON export buttons went with the Data tab.
+- On `experimental` (18 Dec 2026), the page has three tabs: **Map Controls** (called Layers until 18 Dec 2026, then briefly Map Layers), **Reports & Articles** and **Social posts**. The Filters, Areas and Data tabs were removed; the year range now changes only through the histogram, the timeline player and Reset filters, and the GeoJSON export buttons went with the Data tab.
 - The Areas and Data tab content now lives in the **Burma REE Dashboard manual** (a Claude doc, https://claude.ai/artifact/JFXvMoeSuNtfG2v22oaxxt). The `AREAS` array in `src/template.html` still drives the map's area labels and the Social posts area filter; when an area's text changes, update the manual too.
 
 ## Layout
@@ -71,7 +71,7 @@ Try out dashboard changes on the `experimental` branch before they go live.
 
 ## Map styling (experimental branch, 15 Dec 2026)
 
-- The Map Layers tab headings are "Data sources" and "Reference", styled like "Find a site" (`h2`).
+- The Map Controls tab headings are "Data sources" and "Reference", styled like "Find a site" (`h2`).
 - Tibet/Xizang is filtered out of `admin1.json` in the template, so only Yunnan is drawn on the Chinese side. The file itself is unchanged, because the preview uses `main`'s data.
 - The Burma outline uses the same pink dashed style as Yunnan (`CN_STYLE`).
 
