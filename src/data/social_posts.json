@@ -1,0 +1,1431 @@
+{
+ "updated": "2026-12-18T16:06:44Z",
+ "note": "Public social media posts about rare earth mining in Burma, found by Claude (first sweep, 15 Dec 2026). Summaries and translations are Claude's own; excerpts are kept short. Posts are leads, not verified facts.",
+ "leads_updated": "2026-12-18T23:45:00Z",
+ "leads": [
+  {
+   "title": "Who runs Pangwa's mines",
+   "text": "Ganzhou operators moved in after China shut small mines at home, and the ousted Special Region 1 warlord's network kept trading after the KIA took over.",
+   "posts": [
+    "P007",
+    "P008",
+    "P014",
+    "P017",
+    "P063"
+   ]
+  },
+  {
+   "title": "KIA taxes and the border as leverage",
+   "text": "A 20% resource tax, a dispute over paying it in ore, and ore imports falling from about 4,200 t a month to 300 t.",
+   "posts": [
+    "P009",
+    "P010",
+    "P005",
+    "P006",
+    "P035",
+    "P059"
+   ],
+   "caveat": "Figures from investor commentary."
+  },
+  {
+   "title": "Eastern Shan: expansion, pollution, forced labour",
+   "text": "New Chinese-run mines in Wa and NDAA areas, Kok and Sai river contamination, alleged forced labour of people from scam compounds, and a Wa mining-oversight upgrade as Myanmar rejects Thailand's call for a halt.",
+   "posts": [
+    "P020",
+    "P021",
+    "P022",
+    "P023",
+    "P028",
+    "P025",
+    "P038"
+   ]
+  },
+  {
+   "title": "Conditions in KIA-held Pangwa",
+   "text": "A deadly blast at a Chinese company's explosives store, a December 2025 landslide blamed on over-leaching, clouded leopards shot at a mine site, clips of bagging, a kiln and leach ponds, and a Douyin series filming a new site being cleared and built from late October 2026.",
+   "posts": [
+    "P030",
+    "P041",
+    "P029",
+    "P036",
+    "P037",
+    "P042",
+    "P046",
+    "P050",
+    "P052",
+    "P058"
+   ],
+   "caveat": "Most clips have no stated location beyond \"Pangwa\"; the new site is a likely, unconfirmed match for a ridge clearing about 5 km NNE of Pangwa town on Sentinel-2 imagery."
+  },
+  {
+   "title": "Stopped or running?",
+   "text": "Claims of a full Kachin stoppage and an end-2025 mining ban conflict with posts describing mining resuming, and with 2026 clips of leach sites processing ore, new tunnels and fresh prospecting.",
+   "posts": [
+    "P019",
+    "P012",
+    "P005",
+    "P016",
+    "P055",
+    "P056",
+    "P061",
+    "P060"
+   ],
+   "caveat": "Neither claim is verified."
+  },
+  {
+   "title": "Northern Shan: TNLA and KIA bring in Chinese miners",
+   "text": "Residents say the TNLA and Chinese officials are planning an ore refinery near Muse while another runs in Namkham, and that Chinese bosses have moved to a KIA-held site whose run-off threatens about 700 acres of paddy.",
+   "posts": [
+    "P039",
+    "P040"
+   ],
+   "caveat": "Unnamed local sources."
+  }
+ ],
+ "themes": {
+  "supply": "Supply chain & trade",
+  "ops": "Mine operations & labour",
+  "firsthand": "First-hand account",
+  "gov": "Ownership & governance",
+  "money": "Money, taxes & prices",
+  "env": "Environment & health"
+ },
+ "langs": {
+  "en": "English",
+  "zh": "Chinese",
+  "my": "Burmese",
+  "th": "Thai",
+  "kac": "Jinghpaw",
+  "shn": "Shan"
+ },
+ "areas": {
+  "pangwa": 0,
+  "chipwi": 1,
+  "momauk": 2,
+  "mantong": 4,
+  "mongpawk": 5,
+  "mongyawng": 6,
+  "kok": 7
+ },
+ "posts": [
+  {
+   "id": "P002",
+   "platform": "Telegram",
+   "account": "The Irrawaddy - Burmese",
+   "kind": "News outlet",
+   "date": "2024-10-19",
+   "lang": "my",
+   "themes": [
+    "gov",
+    "supply"
+   ],
+   "area": "pangwa",
+   "summary": "Video post: the KIA captured Pangwa, headquarters of the junta-aligned Border Guard Force, on the night of 18 October despite Chinese pressure to stop fighting. KIA troops were searching for fleeing BGF and militia members, and China had shut the border gate with no end date.",
+   "excerpt": "တရုတ်ဘက်ကလည်း နှစ်နိုင်ငံ နယ်စပ်ဂိတ်ကို ရက်အကန့်အသတ်မရှိ ပိတ်ထားပါတယ်",
+   "excerpt_en": "The Chinese side has also closed the border gate between the two countries indefinitely.",
+   "url": "https://t.me/theirrawaddy/37951",
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P003",
+   "platform": "Telegram",
+   "account": "DVB TV News",
+   "kind": "News outlet",
+   "date": "2024-10-21",
+   "lang": "en",
+   "themes": [
+    "gov",
+    "money"
+   ],
+   "area": "pangwa",
+   "summary": "The KIA and allied PDF forces took Pangwa, capital of Kachin Special Region 1, after taking the mining towns of Chipwi and Hsawlaw earlier in the month. The post notes the region's rare earth trade was reportedly worth US$1.4 billion the previous year.",
+   "excerpt": "Kachin resistance takes control of rare earth mining hub",
+   "excerpt_en": "",
+   "url": "https://t.me/dvbtvnews/18473",
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P004",
+   "platform": "Xueqiu (雪球)",
+   "account": "青山隐士 (Xueqiu column)",
+   "kind": "Investor forum",
+   "date": "2024-11-04",
+   "lang": "zh",
+   "themes": [
+    "supply"
+   ],
+   "area": "pangwa",
+   "summary": "An investor column written as the November 2024 shutdown began: rare earth mining in Burma had come to a complete stop and the border had closed, cutting off China's imports of Burmese rare earth oxides and compounds. It notes Burma is the world's third-largest producer of rare earth ore, mainly medium and heavy ionic clays.",
+   "excerpt": "当地稀土矿开采活动的全面停滞以及边境的封闭",
+   "excerpt_en": "a complete halt to local rare earth mining, and the closing of the border",
+   "url": "https://xueqiu.com/6843441724/311079595",
+   "added": "2026-12-15",
+   "caveat": "Investor commentary.",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P005",
+   "platform": "Xueqiu (雪球)",
+   "account": "财联社 (Cailian Press, official Xueqiu account)",
+   "kind": "News outlet",
+   "date": "2024-11-13",
+   "lang": "zh",
+   "themes": [
+    "firsthand",
+    "ops",
+    "supply"
+   ],
+   "area": "pangwa",
+   "summary": "Cailian Press quotes an unnamed industry insider. Most Chinese mine operators went home in early November after the KIA refused mediation, but less than a month after the border closed there was a ceasefire and talks, and mines might restart within the week. The insider said China's stocks of ionic clay ore were ample and medium-heavy rare earth prices stable.",
+   "excerpt": "11月初绝大部分中国矿商已经撤回国内",
+   "excerpt_en": "By early November most Chinese miners had already withdrawn back to China.",
+   "url": "https://xueqiu.com/7437424816/312579750",
+   "added": "2026-12-15",
+   "caveat": "Anonymous source.",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P006",
+   "platform": "Zhihu (知乎)",
+   "account": "文昌TALK (Zhihu column)",
+   "kind": "Commentator",
+   "date": "2024-11-10",
+   "lang": "zh",
+   "themes": [
+    "supply",
+    "gov"
+   ],
+   "area": "pangwa",
+   "summary": "A Chinese commentator argues that China closed the border on purpose, as economic pressure on the KIA. The KIA had sent negotiators but rejected Beijing's terms, and has no export route for the ore except through China.",
+   "excerpt": "这次稀土封关，大概率是中国主动关的",
+   "excerpt_en": "This rare-earth border closure was most likely China's own doing.",
+   "url": "https://zhuanlan.zhihu.com/p/6125745755",
+   "added": "2026-12-15",
+   "caveat": "Opinion.",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P007",
+   "platform": "Zhihu (知乎)",
+   "account": "陆离人 (Zhihu answer)",
+   "kind": "Individual",
+   "date": "2024-11-04",
+   "lang": "zh",
+   "themes": [
+    "ops",
+    "gov",
+    "money"
+   ],
+   "area": "pangwa",
+   "summary": "This answer describes how Chinese operators took over Pangwa's heavy rare earth mining. After China began closing small mines in Ganzhou (Jiangxi) in 2016, tens of thousands of people from Ganzhou ended up running 2,700+ mining pits on 300+ hilltops around Pangwa. Each site typically had a Chinese manager, a core of Ganzhou technicians and 30–100 local hires, with Ganzhou people making up at least a quarter of each site's staff, backed by the local armed group of Zahkung Ting Ying. It adds that big investors bought Chinese rare earth stocks on 25 October 2024, days before news of the stoppage broke.",
+   "excerpt": "每个矿场通常由一名中国人担任管理",
+   "excerpt_en": "Each mine is usually run by a Chinese manager.",
+   "url": "https://www.zhihu.com/question/266236097/answer/22353221998",
+   "added": "2026-12-15",
+   "caveat": "Unsourced figures; treat as a lead.",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P008",
+   "platform": "Zhihu (知乎)",
+   "account": "疯狂绅士 (Zhihu answer)",
+   "kind": "Individual",
+   "date": "2024-10-20",
+   "lang": "zh",
+   "themes": [
+    "firsthand",
+    "gov",
+    "money"
+   ],
+   "area": "pangwa",
+   "summary": "In a long answer about the KIA's history, posted the day after the KIA took Pangwa, the writer says they personally know three Ganzhou mine owners whom the KIA invited to Kachin to mine rare earths. The ore was given first-stage processing there, then shipped to China. They also say rare earths greatly boosted the KIA's finances, and that its 7th Brigade, which operates around Pangwa, is nicknamed the \"rare earth brigade\".",
+   "excerpt": "我就认识三个赣州老板，他们就被克钦独立军邀请到克钦去开采稀土",
+   "excerpt_en": "I know three Ganzhou bosses myself — the KIA invited them to Kachin to mine rare earths.",
+   "url": "https://www.zhihu.com/question/27648333/answer/10124884797",
+   "added": "2026-12-15",
+   "caveat": "Claimed personal knowledge; the answer says it is excerpted from the author's own \"Northern Burma war diary\".",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P009",
+   "platform": "Xueqiu (雪球)",
+   "account": "欧阳复盘 (Xueqiu column)",
+   "kind": "Investor forum",
+   "date": "2025-02-25",
+   "lang": "zh",
+   "themes": [
+    "money",
+    "supply"
+   ],
+   "area": "pangwa",
+   "summary": "China's monthly imports of Burmese rare earth ore fell from about 4,200 t in September 2024 to about 300 t in December. The border reopened in December, but the local side demanded an extra 20% resource tax, and the miners and the local authorities had not agreed terms, so imports didn't recover.",
+   "excerpt": "当地要求加征 20%的资源税，使得矿商成本大幅增加",
+   "excerpt_en": "The local side demanded an extra 20% resource tax, sharply raising miners' costs.",
+   "url": "https://xueqiu.com/1272470471/324874776",
+   "added": "2026-12-15",
+   "caveat": "Investor commentary; figures unsourced.",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P010",
+   "platform": "Xueqiu (雪球)",
+   "account": "暴躁研究猿 (Xueqiu)",
+   "kind": "Investor forum",
+   "date": "2025-02-22",
+   "lang": "zh",
+   "themes": [
+    "money",
+    "supply"
+   ],
+   "area": "pangwa",
+   "summary": "Notes from an industry briefing. China imported about 33,800 t of Burmese ore in 2024 (down 27%, mostly from October). Stocks were under 10,000 t (about 7,000–8,000 t), split between Ganzhou and Burma, enough for two months at most. Imports were stuck because the resource tax hadn't been agreed: China won't accept the tax paid in ore, and a higher cash tax would put mine owners off.",
+   "excerpt": "我国不接受以实物矿作为资源税的交互方式",
+   "excerpt_en": "China does not accept paying the resource tax in ore.",
+   "url": "https://xueqiu.com/3018261768/324563694",
+   "added": "2026-12-15",
+   "caveat": "Second-hand briefing notes; speakers not named.",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P011",
+   "platform": "X",
+   "account": "@Reuters",
+   "kind": "News outlet",
+   "date": "2025-07-08",
+   "lang": "en",
+   "themes": [
+    "supply",
+    "gov"
+   ],
+   "area": "",
+   "summary": "Reuters exclusive: China told the KIA to pull back from Bhamo, threatening to stop importing rare earths from KIA-held areas. The post says global heavy rare earth supply partly depends on that battle.",
+   "excerpt": "The global supply of heavy rare earths hinges in part on the outcome",
+   "excerpt_en": "",
+   "url": "https://x.com/Reuters/status/1942581875777888610",
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P012",
+   "platform": "Xueqiu (雪球)",
+   "account": "国老-甘草 (Xueqiu column)",
+   "kind": "Investor forum",
+   "date": "2025-07-22",
+   "lang": "zh",
+   "themes": [
+    "gov",
+    "money"
+   ],
+   "area": "",
+   "summary": "The post says a \"Myanmar Rare Earth Management Committee\" issued a notice on 18 July 2025 ordering all rare earth mining to stop by 31 December 2025, and calls the report true. It expects the KIA might instead raise mining permit fees, a \"disguised tax\", and so delay any real stoppage.",
+   "excerpt": "要求所有稀土开采活动于2025年12月31日前全面停止",
+   "excerpt_en": "Requires all rare earth mining to stop completely by 31 December 2025.",
+   "url": "https://xueqiu.com/4794747175/343662624",
+   "added": "2026-12-15",
+   "caveat": "The notice itself is not linked, and the body that issued it is unclear; not verified.",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P013",
+   "platform": "X",
+   "account": "@Reuters",
+   "kind": "News outlet",
+   "date": "2025-07-29",
+   "lang": "en",
+   "themes": [
+    "supply",
+    "gov"
+   ],
+   "area": "",
+   "summary": "Reuters exclusive: the Trump administration heard competing proposals for Myanmar policy aimed at steering its rare earths away from China. Options included dealing with the junta or directly with the KIA.",
+   "excerpt": "aim of diverting its vast supplies of rare earth minerals away from China",
+   "excerpt_en": "",
+   "url": "https://x.com/Reuters/status/1950190263252505025",
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P014",
+   "platform": "X",
+   "account": "@FrontierMM (Frontier Myanmar)",
+   "kind": "News outlet",
+   "date": "2025-08-15",
+   "lang": "en",
+   "themes": [
+    "gov",
+    "money"
+   ],
+   "area": "pangwa",
+   "summary": "Frontier says the military-aligned warlord who ran Special Region 1, and his associates, kept their rare earth business going after the KIA took their territory.",
+   "excerpt": "that hasn't prevented them from continuing to do business",
+   "excerpt_en": "",
+   "url": "https://x.com/FrontierMM/status/1956174042467287363",
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P015",
+   "platform": "X",
+   "account": "@Kyangs_Thang",
+   "kind": "Individual",
+   "date": "2025-09-13",
+   "lang": "en",
+   "themes": [
+    "supply"
+   ],
+   "area": "",
+   "summary": "A commentator asks how India could move ore out of KIA-held areas with no workable land border, noting the KIA's headquarters is at Laiza on the Chinese border. They quote a Reuters report that India's Ministry of Mines asked firms to explore collecting and transporting samples from KIA-held mines.",
+   "excerpt": "how India plans on eventually transporting these rare-earth minerals",
+   "excerpt_en": "",
+   "url": "https://x.com/Kyangs_Thang/status/1966783153554833862",
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P016",
+   "platform": "X",
+   "account": "@wang_seaver (Seaver Wang)",
+   "kind": "Analyst",
+   "date": "2025-10-17",
+   "lang": "en",
+   "themes": [
+    "supply"
+   ],
+   "area": "",
+   "summary": "An energy analyst notes that mining and trade data are opaque, but researchers and NGOs believe heavy rare earth mining in Burma slowed after the KIA's 2024 takeover. He links this to China's export controls.",
+   "excerpt": "mining/trade data are opaque",
+   "excerpt_en": "",
+   "url": "https://x.com/wang_seaver/status/1979243038850298045",
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P017",
+   "platform": "X",
+   "account": "@pulitzercenter",
+   "kind": "Journalism non-profit",
+   "date": "2025-10-23",
+   "lang": "en",
+   "themes": [
+    "gov",
+    "money"
+   ],
+   "area": "pangwa",
+   "summary": "Promotes Frontier's report by Emily Fishbein and Jauman Naw on how Zahkung Ting Ying and his allies profited, and kept trading, after losing territory. The attached photo shows a Chipwi Township site said to be run by the Ginlum company (May 2023).",
+   "excerpt": "allegedly operated by the Ginlum company",
+   "excerpt_en": "",
+   "url": "https://x.com/pulitzercenter/status/1981375384940605802",
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P018",
+   "platform": "X",
+   "account": "@ForeignPolicy",
+   "kind": "News outlet",
+   "date": "2026-08-31",
+   "lang": "en",
+   "themes": [
+    "supply",
+    "money"
+   ],
+   "area": "",
+   "summary": "Foreign Policy argues that China-centred supply chains keep heavy rare earths flowing out of Burma's conflict zones, and that extracting strategic minerals no longer depends on a stable government or a single state authority.",
+   "excerpt": "Extraction of strategic resources no longer necessarily depends on stable governments",
+   "excerpt_en": "",
+   "url": "https://x.com/ForeignPolicy/status/2094561009109172726",
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P019",
+   "platform": "Xueqiu (雪球)",
+   "account": "白鸽漫谈 (Xueqiu)",
+   "kind": "Investor forum",
+   "date": "2026-04-29",
+   "lang": "zh",
+   "themes": [
+    "supply",
+    "money"
+   ],
+   "area": "",
+   "summary": "A 2026 investor note says Kachin has stopped mining altogether, removing about 40% of global medium-heavy rare earth supply. Together with Vietnam's 2026 ban on raw ore exports, it links this to first-quarter 2026 profits up 91–189% at China's big rare earth groups.",
+   "excerpt": "缅甸克钦邦全面停采，全球约四成的中重稀土供给因此中断",
+   "excerpt_en": "Kachin has fully stopped mining, cutting off about 40% of global medium-heavy rare earth supply.",
+   "url": "https://xueqiu.com/3971897615/386652894",
+   "added": "2026-12-15",
+   "caveat": "Claim of a full stoppage not verified; contradicts other reports of continued mining.",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P020",
+   "platform": "X",
+   "account": "@ThaiEnquirer",
+   "kind": "News outlet",
+   "date": "2025-06-21",
+   "lang": "en",
+   "themes": [
+    "gov",
+    "ops",
+    "env"
+   ],
+   "area": "mongpawk",
+   "summary": "On SHRF's satellite study of Mong Pawk (UWSA): sites rose from 3 in 2015 to 26 by February 2025, with runoff draining to both the Salween and the Mekong. None appear in the junta's 2021 permit list, which suggests direct deals between the UWSA and Chinese firms, unlike UWSA areas near Thailand.",
+   "excerpt": "suggesting a local deal between the UWSA and Chinese firms",
+   "excerpt_en": "",
+   "url": "https://x.com/ThaiEnquirer/status/1936384748471066904",
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P021",
+   "platform": "X",
+   "account": "@IrrawaddyNews",
+   "kind": "News outlet",
+   "date": "2025-09-01",
+   "lang": "en",
+   "themes": [
+    "gov",
+    "env"
+   ],
+   "area": "mongyawng",
+   "summary": "The Irrawaddy reports SHRF's count of 19 new Chinese-operated rare earth mines in NDAA (Mong La) territory in eastern Shan, which the group calls an unacceptable environmental threat.",
+   "excerpt": "Nineteen new Chinese-operated rare earth mines",
+   "excerpt_en": "",
+   "url": "https://x.com/IrrawaddyNews/status/1962465514527354966",
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P022",
+   "platform": "X",
+   "account": "@ThaiEnquirer",
+   "kind": "News outlet",
+   "date": "2025-11-17",
+   "lang": "en",
+   "themes": [
+    "env",
+    "gov"
+   ],
+   "area": "kok",
+   "summary": "Thailand's People's Party urged the government to act on Kok and Sai river contamination, which it blames on Chinese-backed gold and rare earth mines in eastern Shan. Tests in Chiang Rai found lead above safety limits in 18 villages and arsenic in four. October 2025 imagery shows the mines expanding about 30 km upstream of the border. The operator is named as China Investment Mining Company, a joint venture backed by Xiamen Tungsten and Chifeng Gold.",
+   "excerpt": "a joint venture backed by China’s Xiamen Tungsten Corporation and Chifeng Gold",
+   "excerpt_en": "",
+   "url": "https://x.com/ThaiEnquirer/status/1990282576813027515",
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P023",
+   "platform": "X",
+   "account": "@Thenationth (Nation Thailand)",
+   "kind": "News outlet",
+   "date": "2026-05-21",
+   "lang": "en",
+   "themes": [
+    "ops",
+    "firsthand",
+    "gov"
+   ],
+   "area": "kok",
+   "summary": "A new SHRF report alleges that people trapped in Chinese-run scam compounds in Tachileik were later sold into forced labour at rare earth mines a few kilometres from Chiang Rai province. It also warns that mine runoff on the Kok could reach Thai communities downstream.",
+   "excerpt": "From online scam compounds to rare earth mines near the Thai border",
+   "excerpt_en": "",
+   "url": "https://x.com/Thenationth/status/2057397019199857120",
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P024",
+   "platform": "X",
+   "account": "@KevinHobbie",
+   "kind": "Individual",
+   "date": "2026-11-30",
+   "lang": "en",
+   "themes": [
+    "supply",
+    "env"
+   ],
+   "area": "kok",
+   "summary": "An X Article, \"We Gave Away the Middle. America Can Build It Back.\", on US rare earth supply chains. It opens with news that Thailand's defence minister signed controls on four mining chemicals in 15 border districts, in force until 31 January 2027, aimed at Shan rare earth mines that Thai officials link to arsenic in the Kok, Sai and Ruak rivers. It argues that a pollution order in Bangkok becomes a supply question for US magnet users.",
+   "excerpt": "signed controls on four mining chemicals in 15 districts on the Myanmar border",
+   "excerpt_en": "",
+   "url": "https://x.com/KevinHobbie/status/2127433076112552030",
+   "added": "2026-12-15",
+   "caveat": "Individual commentator; check against the Thai government notice.",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P025",
+   "platform": "X",
+   "account": "@KhaosodEnglish",
+   "kind": "News outlet",
+   "date": "2026-12-01",
+   "lang": "en",
+   "themes": [
+    "gov",
+    "env"
+   ],
+   "area": "kok",
+   "summary": "Thailand and Burma will hold talks in Naypyidaw in December on cross-border river pollution. Thailand's foreign minister said Burma must take responsibility for all Shan mines; a six-month mining suspension and joint water testing are being discussed. A reply notes the junta has little control over the Shan mines.",
+   "excerpt": "Myanmar must take responsibility for all mines in Shan State",
+   "excerpt_en": "",
+   "url": "https://x.com/KhaosodEnglish/status/2127621310251696589",
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P026",
+   "platform": "Xueqiu (雪球)",
+   "account": "北美咨询网 (Xueqiu)",
+   "kind": "Investor forum",
+   "date": "2023-12-29",
+   "lang": "zh",
+   "themes": [
+    "supply",
+    "money"
+   ],
+   "area": "",
+   "summary": "A year-end price outlook says Burma supplied 38% of China's rare earth material imports in January–July 2023. A production pause there from late August to mid-September 2023 pushed prices to a 20-month high.",
+   "excerpt": "缅甸——2023年前7个月占中国稀土材料进口的38%——暂停生产稀土",
+   "excerpt_en": "Burma — 38% of China's rare earth material imports in the first seven months of 2023 — paused production.",
+   "url": "https://xueqiu.com/7427142446/272829024",
+   "added": "2026-12-15",
+   "caveat": "Market commentary, apparently translated from an English source.",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P027",
+   "platform": "Telegram",
+   "account": "People's Spring",
+   "kind": "News outlet (resistance-aligned)",
+   "date": "2026-08-14",
+   "lang": "my",
+   "themes": [
+    "supply"
+   ],
+   "area": "",
+   "summary": "An explainer in People's Spring's \"Rare Earth Watch\" column, by a writer using the pen name Mekong. It explains that rare earths aren't scarce in the ground: what is scarce are deposits concentrated enough to mine, and the hard part is separating the elements, often with chemicals. It lists the main deposits, including Burma's, and the high-tech products, such as magnets, that depend on them.",
+   "excerpt": "မြေရှား | Rare Earth Watch \"တကယ်ရှားသလား မြေရှား\"",
+   "excerpt_en": "Rare Earth Watch: \"Are rare earths really rare?\"",
+   "url": "https://t.me/PeopleSpring/110972",
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "P028",
+   "platform": "Telegram",
+   "account": "People's Spring",
+   "kind": "News outlet (resistance-aligned)",
+   "date": "2026-08-03",
+   "lang": "my",
+   "themes": [
+    "env",
+    "gov"
+   ],
+   "area": "kok",
+   "summary": "Three days before Min Aung Hlaing's visit to Thailand, a network campaigning to protect the Kok, Sai, Ruak and Mekong rivers protested at Burma's consulate in Chiang Mai over pollution from rare earth and other mining on the Burmese side, and handed in an open letter to him. The letter says tens of thousands of acres of rice in the Kok basin are irrigated with contaminated water, and that fishing families in about 60 villages are struggling because people won't eat the fish. Protesters cited arsenic, lead, cadmium and mercury in the rivers.",
+   "excerpt": "မြေရှားအပါအဝင် သတ္တုတူးဖော်မှုတွေကြောင့်",
+   "excerpt_en": "because of mining, including rare earths",
+   "url": "https://t.me/PeopleSpring/110116",
+   "added": "2026-12-15",
+   "checked": "2026-12-15"
+  },
+  {
+   "platform": "Telegram",
+   "account": "People's Spring",
+   "kind": "News outlet (resistance-aligned)",
+   "lang": "my",
+   "added": "2026-12-15",
+   "checked": "2026-12-15",
+   "id": "P029",
+   "date": "2026-12-10",
+   "themes": [
+    "firsthand",
+    "ops",
+    "env"
+   ],
+   "area": "pangwa",
+   "summary": "Local people shot two clouded leopards at a rare earth mining site on the Kachin–China border, according to a Facebook post with video on 9 December. A Pangwa resident told People's Spring it happened at a site with many Chinese workers and that nobody can stop it; a Myitkyina conservationist said everything gets killed because Chinese buyers pay high prices. The account behind the post regularly shares kills of rare wildlife, including gibbons and pangolins.",
+   "excerpt": "တရုတ်တွေအများကြီး ရှိတဲ့ မြေရှားဆိုဒ်မှာ ဖြစ်တာ",
+   "excerpt_en": "It happened at a rare earth site where there are lots of Chinese people.",
+   "url": "https://t.me/PeopleSpring/118875",
+   "caveat": "Based on a Facebook post by a private individual, whom People's Spring names; the name is left out here."
+  },
+  {
+   "platform": "Telegram",
+   "account": "People's Spring",
+   "kind": "News outlet (resistance-aligned)",
+   "lang": "my",
+   "added": "2026-12-15",
+   "checked": "2026-12-15",
+   "id": "P030",
+   "date": "2026-10-03",
+   "themes": [
+    "ops",
+    "gov"
+   ],
+   "area": "pangwa",
+   "summary": "An explosives store owned by a Chinese company blew up beside the school in Lagwe village, in the KIA-held Pangwa area, on 2 October, killing 7 people and injuring 11, according to Kachin sources. A Kachin military source called it an accidental blast of civilian-use ammonium nitrate belonging to Chinese businessmen. A follow-up the next day said the KIO was investigating and that the injured had been taken to China for treatment.",
+   "excerpt": "တရုတ်လုပ်ငန်းရှင်တွေရဲ့ အရပ်ဖက်သုံး အမိုးနီးယားနိုက်ထရိတ်",
+   "excerpt_en": "civilian-use ammonium nitrate belonging to Chinese businessmen",
+   "url": "https://t.me/PeopleSpring/114204",
+   "caveat": "The posts don't say what the explosives were used for."
+  },
+  {
+   "platform": "Telegram",
+   "account": "People's Spring",
+   "kind": "News outlet (resistance-aligned)",
+   "lang": "my",
+   "added": "2026-12-15",
+   "checked": "2026-12-15",
+   "id": "P031",
+   "date": "2026-09-12",
+   "themes": [
+    "supply",
+    "gov"
+   ],
+   "area": "",
+   "summary": "A \"Rare Earth Watch\" column by Mekong on India's \"two-track\" strategy for Burma's heavy rare earths: keeping diplomatic ties with Min Aung Hlaing's junta while also looking to Kachin, where the ore actually is, under KIA control.",
+   "excerpt": "အိန္ဒိယ၏ မြန်မာ့မြေရှားသတ္တု ရရှိရေး ကြိုးပမ်းမှု",
+   "excerpt_en": "India's efforts to obtain Burma's rare earths",
+   "url": "https://t.me/PeopleSpring/112777"
+  },
+  {
+   "platform": "Telegram",
+   "account": "People's Spring",
+   "kind": "News outlet (resistance-aligned)",
+   "lang": "my",
+   "added": "2026-12-15",
+   "checked": "2026-12-15",
+   "id": "P032",
+   "date": "2026-10-18",
+   "themes": [
+    "supply",
+    "gov"
+   ],
+   "area": "",
+   "summary": "A \"Rare Earth Watch\" column by Mekong on the geopolitics of Burma's rare earths and the Stilwell Road. Most heavy rare earth output is in KIA/KIO-controlled Kachin, along the Second World War route from Ledo in Assam through northern Burma to Kunming, and China, the US and India are all competing for it while the state is a battlefield.",
+   "excerpt": "မြန်မာ့မြေရှားသတ္တုများနှင့်စတီးဝဲလ်လမ်းမကြီး၏ ပထဝီနိုင်ငံရေး",
+   "excerpt_en": "The geopolitics of Burma's rare earths and the Stilwell Road",
+   "url": "https://t.me/PeopleSpring/115185"
+  },
+  {
+   "platform": "Telegram",
+   "account": "People's Spring",
+   "kind": "News outlet (resistance-aligned)",
+   "lang": "my",
+   "added": "2026-12-15",
+   "checked": "2026-12-15",
+   "id": "P033",
+   "date": "2026-11-18",
+   "themes": [
+    "gov"
+   ],
+   "area": "",
+   "summary": "A \"Rare Earth Watch\" column by Mekong arguing that Trump's rare earth strategy puts democracy and justice second: the US is re-engaging the junta just as the International Court of Justice nears a ruling on the Rohingya genocide case.",
+   "excerpt": "ဒီမိုကရေစီနှင့် တရားမျှတမှုကို နောက်တန်းပို့လိုက်သည့် ထရမ့်၏ မြေရှားမဟာဗျူဟာ",
+   "excerpt_en": "Trump's rare earth strategy, which puts democracy and justice in second place",
+   "url": "https://t.me/PeopleSpring/117345"
+  },
+  {
+   "platform": "Telegram",
+   "account": "People's Spring",
+   "kind": "News outlet (resistance-aligned)",
+   "lang": "my",
+   "added": "2026-12-15",
+   "checked": "2026-12-15",
+   "id": "P034",
+   "date": "2026-08-18",
+   "themes": [
+    "gov"
+   ],
+   "area": "",
+   "summary": "An opinion piece by Ko Pawel, \"Burma, cursed by rare earths\", on how the minerals that big companies, electric-car makers and green-energy countries pin their hopes on have become a curse for Burma.",
+   "excerpt": "မြေရှား ကျိန်ဇာသင့်နေသော မြန်မာ",
+   "excerpt_en": "Burma, cursed by rare earths",
+   "url": "https://t.me/PeopleSpring/111270"
+  },
+  {
+   "platform": "Bilibili",
+   "lang": "zh",
+   "added": "2026-12-15",
+   "checked": "2026-12-15",
+   "id": "P035",
+   "account": "海中石森",
+   "kind": "Individual (video)",
+   "date": "2024-11-20",
+   "themes": [
+    "supply",
+    "firsthand"
+   ],
+   "area": "chipwi",
+   "summary": "A 28-second phone video, filmed about a month after the KIA took Pangwa. It shows a long line of loaded tipper trucks parked along a road and a closed border gate behind a barrier. The title says Kachin authorities closed the Burmese side of the Pianma crossing into Yunnan, leaving trucks carrying ore and rare earths stuck by the roadside.",
+   "excerpt": "克钦关闭中缅片马口岸缅甸方面通道，运输矿石稀土的车辆停在路边",
+   "excerpt_en": "Kachin closes the Burmese side of the Pianma crossing; trucks carrying ore and rare earths park by the road",
+   "url": "https://www.bilibili.com/video/BV1YXSMYVEFK/",
+   "caveat": "The loads can't be seen in the video; that they are rare earths comes from the title. No captions; summary based on the title, tags and frames."
+  },
+  {
+   "platform": "Bilibili",
+   "lang": "zh",
+   "added": "2026-12-15",
+   "checked": "2026-12-15",
+   "id": "P036",
+   "account": "东方熊猫侠",
+   "kind": "Individual (video)",
+   "date": "2026-07-05",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "",
+   "summary": "A one-minute clip captioned \"Rare earth mining in Kachin State, Burma\". It shows workers bagging material under a tarpaulin shed, stacks of filled sacks, and a brick kiln with a fire burning, which fits the on-site drying or roasting of rare earth precipitate.",
+   "excerpt": "缅甸克钦邦稀土开采！",
+   "excerpt_en": "Rare earth mining in Kachin State, Burma!",
+   "url": "https://www.bilibili.com/video/BV1MBMM6ZEmV/",
+   "caveat": "Where and when it was filmed is not stated, and the uploader's tags also mention jade and custom videos, so it may be reposted footage. No captions; summary based on frames."
+  },
+  {
+   "platform": "Bilibili",
+   "lang": "zh",
+   "added": "2026-12-15",
+   "checked": "2026-12-15",
+   "id": "P037",
+   "account": "Deleted Bilibili account",
+   "kind": "Individual (video)",
+   "date": "2024-03-21",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "",
+   "summary": "A short personal vlog titled \"Rare earth mine in Kachin State, Burma\", from an account since deleted. Frames show a hillside leach site captioned \"rare earth mine\", with ponds and slopes under tarpaulins and white piles of precipitate. The uploader's tags suggest a personal story of hardship or searching for someone.",
+   "excerpt": "缅甸克钦邦稀土矿",
+   "excerpt_en": "Rare earth mine in Kachin State, Burma",
+   "url": "https://www.bilibili.com/video/BV1Rp421272R/",
+   "caveat": "Personal vlog; location not given beyond the title. No captions; summary based on the title, tags and frames."
+  },
+  {
+   "platform": "Telegram",
+   "account": "Shwe Phee Myay News Agency",
+   "kind": "News outlet (northern Shan State)",
+   "lang": "my",
+   "added": "2026-12-16",
+   "checked": "2026-12-16",
+   "id": "P038",
+   "date": "2026-12-13",
+   "themes": [
+    "gov",
+    "env"
+   ],
+   "area": "kok",
+   "summary": "A Shwe Phee Myay round-up on arsenic in the Kok, Sai and Ruak rivers. Thailand says it will work with Global Witness and EarthRights International on satellite tracing of mine sites, trade routes and foreign buyers. At the 24 November three-way talks, the Myanmar side rejected Thailand's call for at least a six-month halt and said all six sites it tested above Tachileik were within arsenic limits. On 4 December the Wa party (UWSP), which controls most of the mines along the Thai border, turned its industry and mining department into a central-level natural resources department, as reported by the Wa-aligned Wa News Land. The outlet notes that field checks need Wa cooperation, and questions whether the upgrade will change anything.",
+   "excerpt": "မြန်မာဖက်ကတော့ သတ္တုတွင်းလုပ်ငန်း ရပ်ဆိုင်းရေးကို လက်မခံခဲ့",
+   "excerpt_en": "The Myanmar side, however, did not accept a suspension of mining.",
+   "url": "https://t.me/spmnewsagency2019/30651",
+   "caveat": "Wa restructuring reported second-hand from Wa News Land. The post does not mention the mine halts in Wa areas that Thai accounts on X reported on 14 December."
+  },
+  {
+   "platform": "Telegram",
+   "account": "SHAN News (Shan Herald Agency for News)",
+   "kind": "News outlet (Shan State)",
+   "lang": "shn",
+   "added": "2026-12-16",
+   "checked": "2026-12-16",
+   "id": "P039",
+   "date": "2026-10-05",
+   "themes": [
+    "ops",
+    "gov",
+    "firsthand",
+    "env"
+   ],
+   "area": "",
+   "summary": "SHAN reports, citing local residents, that TNLA leaders and visiting Chinese officials inspected a site in Nong Long village tract, Muse township, about a mile off the Muse–Namkham road near the Chinese border, for a new ore refinery. A Namkham resident says it will refine ore rather than just buy it, using electricity from China, and that it is unclear whether the Chinese side is a company or the military. Residents say a refinery at a new camp in Namkham township already runs day and night, and that the TNLA and Chinese nationals mine rare earths, gold and other ores on the hills around Namkham. A woman in her 30s fears that rain will wash leaching acid into fields and rivers.",
+   "excerpt": "ပဵၼ်ႁူင်းၸၢၵ်ႈဢၼ်တေထတ်းထွင်ဢဝ်ႁႄႈ",
+   "excerpt_en": "It is a factory that will refine the ore.",
+   "url": "https://t.me/shannews47/5565",
+   "caveat": "Unnamed local sources; the post does not say which ores the new plant would process."
+  },
+  {
+   "platform": "Telegram",
+   "account": "SHAN News (Shan Herald Agency for News)",
+   "kind": "News outlet (Shan State)",
+   "lang": "shn",
+   "added": "2026-12-16",
+   "checked": "2026-12-16",
+   "id": "P040",
+   "date": "2026-10-14",
+   "themes": [
+    "ops",
+    "gov",
+    "firsthand",
+    "env"
+   ],
+   "area": "",
+   "summary": "SHAN reports that a KIA official brought Chinese bosses to inspect a mining site at Loi Hu Suea, a Tai, Kachin and Lisu area under KIA control. Residents say the bosses had been mining in Namkham township and got KIA permission to move in. One woman says about seven streams from the hills water the village's paddy all year, that the site is about four miles away, and that at least about 700 acres of fields could be lost. Residents are preparing a petition with evidence for KIA leaders.",
+   "excerpt": "ၼႃးဢၼ်တေလူႉၼႆႉ ဢေႇသုတ်းမီးမွၵ်ႈ 7 ႁဵင်ဢေႊၶိူဝ်ႊ",
+   "excerpt_en": "The fields that would be lost come to at least about 700 acres.",
+   "url": "https://t.me/shannews47/5626",
+   "caveat": "Unnamed local sources; the exact location of Loi Hu Suea is not given; the post mentions rare earths and other ores without saying which will be mined."
+  },
+  {
+   "platform": "Telegram",
+   "account": "Kachin Waves",
+   "kind": "News outlet (Kachin State)",
+   "lang": "my",
+   "added": "2026-12-16",
+   "checked": "2026-12-16",
+   "id": "P041",
+   "date": "2025-12-22",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "chipwi",
+   "summary": "Kachin Waves reports a landslide at about 5 am on 18 December 2025 at a rare earth site near Hpare village, Chipwi township, in KIO-held former Special Region 1. Workers and stallholders got away, but a young woman sleeping at a market stall was killed and three stalls were destroyed. A worker at the site denies reports in junta-aligned media that more than 100 people died, including Chinese owners. The outlet says too much water was pumped in during leaching. It notes that local opposition to mining near Hpare has caused disputes with local KIO/KIA authorities.",
+   "excerpt": "သတ္တုထုတ်ယူရာမှာ ထည့်သွင်းတဲ့ ရေပမာဏ လွန်ကဲသွားတာကြောင့် မြေပြိုခဲ့ရတာ",
+   "excerpt_en": "The landslide happened because too much water was put in during extraction.",
+   "url": "https://t.me/Kachinwaves/2317",
+   "caveat": "Eyewitness accounts; the KIO was not asked for comment."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P042",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (photos)",
+   "date": "2026-10-23",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "pangwa",
+   "summary": "Four photos captioned as finished work sheds at a rare earth mine in Burma: long timber sheds roofed with black tarpaulin on a freshly bulldozed platform, with bedding, supplies and a power pole, and men standing around. The account went on to post about a dozen clips of the same site being built over the next three weeks.",
+   "excerpt": "缅甸稀土矿厂棚已搭建好！",
+   "excerpt_en": "The sheds at the Burma rare earth mine are up!",
+   "url": "https://www.douyin.com/note/7699695975035777521",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos.",
+   "loc": {
+    "lat": 25.6388,
+    "lon": 98.3995,
+    "z": 15,
+    "label": "Likely site (unconfirmed, Sentinel-2)"
+   }
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P043",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (photos)",
+   "date": "2026-10-24",
+   "themes": [
+    "ops",
+    "firsthand",
+    "env"
+   ],
+   "area": "pangwa",
+   "summary": "Two photos captioned as impurity-removal ponds under construction. They show Sany and XCMG excavators levelling a forested ridgetop that has just been cleared, with felled trunks lying around; no ponds are dug yet.",
+   "excerpt": "缅甸稀土矿除杂池流程建中",
+   "excerpt_en": "Impurity-removal ponds under construction at the Burma rare earth mine",
+   "url": "https://www.douyin.com/note/7700204565995483323",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos.",
+   "loc": {
+    "lat": 25.6388,
+    "lon": 98.3995,
+    "z": 15,
+    "label": "Likely site (unconfirmed, Sentinel-2)"
+   }
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P044",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (video)",
+   "date": "2026-10-28",
+   "themes": [
+    "ops",
+    "firsthand",
+    "env"
+   ],
+   "area": "pangwa",
+   "summary": "A 19-second clip captioned as process ponds being built in a hurry at a Pangwa rare earth mine. It shows a long basin freshly dug into the cleared ridge, excavators and a loader at work, and cut vegetation being burned.",
+   "excerpt": "缅甸板瓦稀土矿流程池加急建设中",
+   "excerpt_en": "Process ponds being built in a hurry at the Pangwa rare earth mine, Burma",
+   "url": "https://www.douyin.com/video/7701553102701670074",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos.",
+   "loc": {
+    "lat": 25.6388,
+    "lon": 98.3995,
+    "z": 15,
+    "label": "Likely site (unconfirmed, Sentinel-2)"
+   }
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P045",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (video)",
+   "date": "2026-10-29",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "pangwa",
+   "summary": "A short clip captioned as construction speeding up at a Pangwa rare earth mine: wheel loaders pushing earth and a deep basin cut into the ridge.",
+   "excerpt": "缅甸板瓦稀土矿加速建设中",
+   "excerpt_en": "Construction speeding up at the Pangwa rare earth mine, Burma",
+   "url": "https://www.douyin.com/video/7702102190089005946",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos.",
+   "loc": {
+    "lat": 25.6388,
+    "lon": 98.3995,
+    "z": 15,
+    "label": "Likely site (unconfirmed, Sentinel-2)"
+   }
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P046",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (video)",
+   "date": "2026-10-31",
+   "themes": [
+    "ops",
+    "firsthand",
+    "env"
+   ],
+   "area": "pangwa",
+   "summary": "A one-minute clip captioned \"Into the Pangwa rare earth mines\", filmed from a vehicle on the way in. It passes an established mining area: bare and slumped hillsides, tarpaulin-covered slopes, sediment-laden streams and stacks of white plastic pipe of the kind used to carry leach solution.",
+   "excerpt": "进缅甸板瓦稀土矿山了",
+   "excerpt_en": "Heading into the Pangwa rare earth mines, Burma",
+   "url": "https://www.douyin.com/video/7702772054223477691",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos.",
+   "loc": {
+    "lat": 25.6388,
+    "lon": 98.3995,
+    "z": 15,
+    "label": "Likely site (unconfirmed, Sentinel-2)"
+   }
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P047",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (video)",
+   "date": "2026-11-01",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "pangwa",
+   "summary": "A clip captioned as laying out a pipeline route at a Pangwa rare earth mine. It shows a man walking a route through wet forest, with plastic sheeting on the ground; no pipe is visible yet.",
+   "excerpt": "缅甸板瓦稀土矿，去量管路",
+   "excerpt_en": "Pangwa rare earth mine, Burma: going to measure the pipeline route",
+   "url": "https://www.douyin.com/video/7703141343783183481",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos.",
+   "loc": {
+    "lat": 25.6388,
+    "lon": 98.3995,
+    "z": 15,
+    "label": "Likely site (unconfirmed, Sentinel-2)"
+   }
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P048",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (video)",
+   "date": "2026-11-02",
+   "themes": [
+    "ops",
+    "firsthand",
+    "env"
+   ],
+   "area": "pangwa",
+   "summary": "An 86-second clip captioned as settling ponds under construction at a Pangwa rare earth mine. It shows bulldozed terraces on the cleared ridge and, across the valley, bare scarred slopes and a road.",
+   "excerpt": "缅甸板瓦稀土矿，沉淀池建设中",
+   "excerpt_en": "Pangwa rare earth mine, Burma: settling ponds under construction",
+   "url": "https://www.douyin.com/video/7703523267151663013",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos.",
+   "loc": {
+    "lat": 25.6388,
+    "lon": 98.3995,
+    "z": 15,
+    "label": "Likely site (unconfirmed, Sentinel-2)"
+   }
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P049",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (video)",
+   "date": "2026-11-03",
+   "themes": [
+    "ops",
+    "firsthand",
+    "env"
+   ],
+   "area": "pangwa",
+   "summary": "A clip captioned as building a road for a power or cable line at a Pangwa rare earth mine. It shows chainsaw crews felling trees and clearing bamboo along the route.",
+   "excerpt": "缅甸板瓦稀土矿，修挂线的路",
+   "excerpt_en": "Pangwa rare earth mine, Burma: building the road for the overhead line",
+   "url": "https://www.douyin.com/video/7703913579029117553",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos.",
+   "loc": {
+    "lat": 25.6388,
+    "lon": 98.3995,
+    "z": 15,
+    "label": "Likely site (unconfirmed, Sentinel-2)"
+   }
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P050",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (video)",
+   "date": "2026-11-04",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "pangwa",
+   "summary": "A 20-second clip captioned \"daily life at the Pangwa rare earth mine\". It shows a truck carrying 1,000-litre plastic chemical tanks, earthworks on the ridge and a large tree being felled.",
+   "excerpt": "缅甸板瓦稀土矿日常",
+   "excerpt_en": "Daily life at the Pangwa rare earth mine, Burma",
+   "url": "https://www.douyin.com/video/7704168373580158949",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos.",
+   "loc": {
+    "lat": 25.6388,
+    "lon": 98.3995,
+    "z": 15,
+    "label": "Likely site (unconfirmed, Sentinel-2)"
+   }
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P051",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (video)",
+   "date": "2026-11-12",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "pangwa",
+   "summary": "A clip captioned \"putting up the sky bridge\": workers stringing a cable across a forested gully beside a cleared slope, apparently to carry a pipe across.",
+   "excerpt": "架天桥",
+   "excerpt_en": "Putting up the sky bridge",
+   "url": "https://www.douyin.com/video/7707239455032175225",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos.",
+   "loc": {
+    "lat": 25.6388,
+    "lon": 98.3995,
+    "z": 15,
+    "label": "Likely site (unconfirmed, Sentinel-2)"
+   }
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P052",
+   "account": "穿透心灵的明月",
+   "kind": "Individual (video)",
+   "date": "2026-11-13",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "pangwa",
+   "summary": "A one-minute clip captioned \"the sky bridge is up\". It shows a white pipe slung on cables across a gully and along a cut slope.",
+   "excerpt": "天桥架好了",
+   "excerpt_en": "The sky bridge is up",
+   "url": "https://www.douyin.com/video/7707515850542577024",
+   "caveat": "Location given only as \"Pangwa\" (板瓦) in the caption. Likely match, not confirmed: a forested ridge at about 25.639 N, 98.400 E, roughly 5 km NNE of Pangwa town, where Sentinel-2 imagery shows new roads by 25 Oct 2026 and a bare levelled pad of about 0.7 ha by 14 Nov (forest there in Dec 2025). No ponds are visible at 10 m resolution as of 17 Dec 2026. No captions beyond the title; summary based on frames and photos.",
+   "loc": {
+    "lat": 25.6388,
+    "lon": 98.3995,
+    "z": 15,
+    "label": "Likely site (unconfirmed, Sentinel-2)"
+   }
+  },
+  {
+   "platform": "Rednote",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P053",
+   "account": "蒲公英",
+   "kind": "Individual (video)",
+   "date": "2024-05-28",
+   "themes": [
+    "ops",
+    "firsthand",
+    "supply"
+   ],
+   "area": "",
+   "summary": "An 85-second clip from a Chinese visitor's trip to what the caption calls a northern Burma special region in Shan State, \"day three\" of watching rare earth mining. It shows round lined leach tanks, a brick kiln and drying floor, buckets of product, pipes running down to a muddy river, and tarpaulin sheds. A post by the same account two days earlier describes hauling Burmese rare earths back to China.",
+   "excerpt": "每天带你看真实的缅北掸邦特区，看看稀土矿的开采",
+   "excerpt_en": "Taking you every day to see the real special region of Shan State in northern Burma, and the rare earth mining",
+   "url": "https://www.xiaohongshu.com/discovery/item/665511ac00000000050046dc?xsec_token=YB23XxAzlcNNiOuFEdaurTTFGyUMDR5bsZLQJ7jbGON6Y%3D&xsec_source=app_share",
+   "caveat": "Which special region is not stated. No captions beyond the title; summary based on frames."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P054",
+   "account": "阿 Zau Lung 龙",
+   "kind": "Individual (video)",
+   "date": "2024-09-05",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "",
+   "summary": "A 30-second clip captioned \"Burma's rare earth mine\", with on-screen text saying \"this is our rare earth mine in Burma\". It shows thick white precipitate in lined tanks, a pipe outlet and workers bagging the product under a shed.",
+   "excerpt": "这个是缅甸🇲🇲的我们稀土矿",
+   "excerpt_en": "This is our rare earth mine in Burma",
+   "url": "https://www.douyin.com/video/7410861945403821350",
+   "caveat": "Location not stated. No captions beyond the title; summary based on frames."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P055",
+   "account": "小小冬梅",
+   "kind": "Individual (video)",
+   "date": "2026-02-08",
+   "themes": [
+    "ops",
+    "firsthand",
+    "env"
+   ],
+   "area": "",
+   "summary": "A two-and-a-half-minute compilation captioned as recovering rare earths from tailings water in Burma. It shows the whole processing chain: lined ponds with pumps, white precipitate settling, a large turquoise holding pond, stacked sacks, a brick kiln and a tub of dried product.",
+   "excerpt": "来个小小冬梅在缅甸捡尾水稀土的大合集",
+   "excerpt_en": "A compilation of Xiaoxiao Dongmei collecting rare earths from tailings water in Burma",
+   "url": "https://www.douyin.com/video/7604322572519533402",
+   "caveat": "Location not stated beyond \"Burma\". No captions beyond the title; summary based on frames."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P056",
+   "account": "宝平",
+   "kind": "Individual (photos)",
+   "date": "2026-02-15",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "",
+   "summary": "Seven photos posted by a homesick \"rare earth worker in Burma\". They show a timber-lined collection tunnel, a bare hillside dotted with injection holes fitted with pipes, and a handwritten survey sheet headed \"Yuanmu mine, Mountain No. 1, tunnel No. 8 data\", listing a 91.4 m main tunnel and branch tunnels, with totals of 412.4 m and 1,237.1 m.",
+   "excerpt": "缅甸稀土打工人2026/02/15。思乡",
+   "excerpt_en": "Rare earth worker in Burma, 15 Feb 2026. Homesick.",
+   "url": "https://www.douyin.com/note/7606910625378337701",
+   "caveat": "Where the \"Yuanmu\" (原木) mine is, is not stated. Summary based on the photos; figures read from a handwritten sheet."
+  },
+  {
+   "platform": "Rednote",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P057",
+   "account": "张一刀翡翠",
+   "kind": "Jade dealer (video)",
+   "date": "2026-03-01",
+   "themes": [
+    "ops",
+    "firsthand",
+    "gov",
+    "money"
+   ],
+   "area": "",
+   "summary": "A nine-and-a-half-minute video of a jade dealer's group visiting a rare earth mine, subtitled. It shows armed guards, an assay bench, a sack of brown granular product described as \"the final rare earth\", piles of chemical sacks, a pond lined with stacked sacks and an overview of \"20 ponds\". A subtitle over the sack piles mentions RMB 30–40 million.",
+   "excerpt": "张队出发稀土矿山，实拍稀土提炼过程！",
+   "excerpt_en": "Team Zhang sets off for a rare earth mine, filming the refining process!",
+   "url": "https://www.xiaohongshu.com/discovery/item/69a41496000000002603e5a6?xsec_token=YBN2efVlRXY-tvCq0NNf78BJqNwY8sOgTBHII7KbRRwM4%3D&xsec_source=app_share",
+   "caveat": "Location not stated. What the RMB 30–40 million refers to is unclear. Summary based on frames and burned-in subtitles."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P058",
+   "account": "三哥（🇲🇲）",
+   "kind": "Individual (video)",
+   "date": "2026-05-03",
+   "themes": [
+    "env",
+    "firsthand"
+   ],
+   "area": "pangwa",
+   "summary": "A 28-second clip tagged Pangwa and the Changlong River, with on-screen text reading \"landslide at a rare earth mine, Changlong River\" and \"luckily nobody was hurt\". It shows a mudflow that has buried ground and debris up to the edge of houses. The caption says rare earth mining has upsides and downsides.",
+   "excerpt": "稀土开采，有好处，也有坏处",
+   "excerpt_en": "Rare earth mining has its upsides and its downsides",
+   "url": "https://www.douyin.com/video/7635451582507121755",
+   "caveat": "Exact site and date of the landslide not stated. No captions beyond the title; summary based on frames."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P059",
+   "account": "招蔡进宝吖",
+   "kind": "Individual (photo)",
+   "date": "2026-06-08",
+   "themes": [
+    "money",
+    "supply"
+   ],
+   "area": "",
+   "summary": "A photo of ore trucks on a muddy red road, captioned with a plea to Chinese traders not to push prices down at the mines, because getting Burmese ore to China is not easy.",
+   "excerpt": "请不要在矿上面压价",
+   "excerpt_en": "Please don't push prices down at the mines",
+   "url": "https://www.douyin.com/note/7649007062559356657",
+   "caveat": "Which mineral and where are not stated."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P060",
+   "account": "三一太",
+   "kind": "Individual (video)",
+   "date": "2026-07-27",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "",
+   "summary": "A 20-second clip tagged rare earth mining in northern Burma, from an account whose bio says the author is from Anhui and living in Burma. It shows prospecting: hand-auger drilling, a crew gathered at village houses, and a glass of sample solution labelled \"18 m\", apparently a depth test.",
+   "excerpt": "#稀土矿开采 #缅北",
+   "excerpt_en": "#RareEarthMining #NorthernBurma",
+   "url": "https://www.douyin.com/video/7667070732438996404",
+   "caveat": "Location not stated beyond northern Burma. No captions beyond the title; summary based on frames."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P061",
+   "account": "金泵翁",
+   "kind": "Individual (photos)",
+   "date": "2026-09-20",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "",
+   "summary": "Seven photos captioned \"rare earth site in Burma\": round lined leach and settling tanks, a concrete drying bed covered in cracked precipitate cake, and bagged product stacked in a shed.",
+   "excerpt": "缅甸稀土场",
+   "excerpt_en": "Rare earth site, Burma",
+   "url": "https://www.douyin.com/note/7687509078721366159",
+   "caveat": "Location not stated. Summary based on the photos."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P062",
+   "account": "用户2187125005643",
+   "kind": "Individual (photos)",
+   "date": "2026-09-22",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "",
+   "summary": "Two photos captioned \"Laiza rare earth mining area\": a dirt access road with a hut and chemical drums, and a cluster of lined turquoise ponds in the valley below.",
+   "excerpt": "缅甸拉咱稀土矿区",
+   "excerpt_en": "Laiza rare earth mining area, Burma",
+   "url": "https://www.douyin.com/note/7688184173068097865",
+   "caveat": "Nothing in the photos confirms the Laiza location given in the caption. Summary based on the photos."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P063",
+   "account": "SiciIin",
+   "kind": "Mine broker (photo)",
+   "date": "2026-11-29",
+   "themes": [
+    "gov",
+    "money"
+   ],
+   "area": "pangwa",
+   "summary": "A broker whose bio offers to connect mine owners and investors posts an \"undeveloped first-hand rare earth deposit at Pangwa\", with satellite and terrain images of a five-point concession boundary over a forested ridge.",
+   "excerpt": "板瓦一手稀土矿资源待开发",
+   "excerpt_en": "First-hand rare earth deposit at Pangwa, awaiting development",
+   "url": "https://www.douyin.com/note/7713253094439571418",
+   "caveat": "An advertisement; the boundary has not been matched to a real location."
+  },
+  {
+   "platform": "Douyin",
+   "lang": "zh",
+   "added": "2026-12-17",
+   "checked": "2026-12-17",
+   "id": "P064",
+   "account": "三一太",
+   "kind": "Individual (video)",
+   "date": "2026-12-16",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "",
+   "summary": "A 19-second clip tagged rare earth ore processing in northern Burma, by the same Anhui-born author. It shows labelled soil-sample bags, a chainsaw crew cutting logs and a hillside camp, which suggests sampling rather than processing.",
+   "excerpt": "#缅北 #稀土矿选矿",
+   "excerpt_en": "#NorthernBurma #RareEarthOreProcessing",
+   "url": "https://www.douyin.com/video/7719896172589409999",
+   "caveat": "Location not stated beyond northern Burma. No captions beyond the title; summary based on frames."
+  }
+ ]
+}

@@ -37,7 +37,6 @@ def build():
         "/*REPORTS*/null": embed(read("reports.json")),
         "/*CHANGES*/null": embed(read("changes.json")),
         "{{SNAPSHOT_DATE}}": snap["short"],
-        "{{SNAPSHOT_DATE_LONG}}": snap["long"],
         "{{SNAPSHOT_UPDATED}}": snap.get("updated", ""),
     }
     for k, v in parts.items():

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Burma Rare Earth Mines</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2327500A'/%3E%3Ccircle cx='11' cy='11.5' r='5.5' fill='%235DCAA5'/%3E%3Ccircle cx='21.5' cy='15' r='4.5' fill='%239FE1CB'/%3E%3Ccircle cx='13' cy='22.5' r='4' fill='%231D9E75'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Archivo+Narrow:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -21,7 +22,7 @@ aside{display:flex;flex-direction:column;border-right:1px solid var(--line);back
 header{padding:18px 20px 12px;border-bottom:1px solid var(--line)}
 h1{font:800 24px/1.1 Archivo,sans-serif;margin:0 0 6px;text-wrap:balance}
 .sub{color:var(--mute);font-size:13px;margin:0}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
 .kpi b{display:block;font:800 clamp(20px,2.4vw,26px)/1 Archivo;color:var(--acc)}
 .kpi span{font-size:12px;color:var(--mute)}
 nav{display:flex;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
@@ -31,7 +32,7 @@ nav button:focus-visible,button:focus-visible,select:focus-visible,input:focus-v
 .tab{display:none;overflow:auto;padding:14px 20px 30px;flex:1}
 .tab.on{display:block}
 h2{font:600 15px/1.2 Archivo Narrow,sans-serif;color:var(--mute);margin:18px 0 8px}
-h2:first-child{margin-top:4px}
+h2:first-child{margin-top:18px}
 .lyr{display:grid;grid-template-columns:22px 14px 1fr auto;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
 .lyr input{width:18px;height:18px;accent-color:var(--acc)}
 .sw{width:12px;height:12px;border-radius:50%}
@@ -97,6 +98,24 @@ button,select,input{font-family:inherit}
 .arc .meta{font-size:12px;color:var(--mute)}
 .tag.claude{color:#c9b8ff;border-color:#8f7ad9}
 .tag.new{color:var(--acc);border-color:var(--acc)}
+.tag.pl{color:#ffd28a;border-color:#8a6a2e}
+.pidl{font:600 12px ui-monospace,monospace;color:var(--acc)}
+.so .orig{margin:6px 0 0;padding:6px 9px;border-left:2px solid var(--line);font-size:13px;color:#cfe0dc}
+.so .orig i{display:block;color:var(--mute);font-style:normal;font-size:12.5px;margin-top:2px}
+.pane{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;background:var(--bg)}
+.pane summary{cursor:pointer;padding:9px 12px;font:600 14px Archivo Narrow,sans-serif;color:var(--ink);min-height:40px;display:flex;align-items:center;gap:8px;list-style:none}
+.pane summary::-webkit-details-marker{display:none}
+.pane summary::before{content:"▸";color:var(--acc);transition:transform .15s}
+.pane[open] summary::before{transform:rotate(90deg)}
+.pane>:not(summary){margin:0 12px 10px}
+.lead{padding:8px 0;border-top:1px solid var(--line)}.lead:first-child{border-top:0;padding-top:0}
+.lead h3{font:600 14px/1.3 Archivo,sans-serif;margin:0 0 3px}
+.lead p{margin:0;font-size:13px;color:#cfe0dc}
+.lead .cav{font-size:12px;color:var(--warn);margin-top:2px}
+.pid{font:600 12px ui-monospace,monospace;color:var(--acc);background:none;border:1px solid var(--line);border-radius:4px;padding:1px 5px;cursor:pointer;margin:4px 4px 0 0}
+.pid:hover{border-color:var(--acc)}
+.so .cav{font-size:12px;color:var(--warn);margin-top:4px}
+.so .links{margin-top:6px}
 .cnt{margin:4px 0 10px;font-size:14px}.cnt b{color:var(--acc)}
 .arc p{margin:3px 0 0;font-size:13px;color:#cfe0dc}
 .leaflet-control-attribution{background:rgba(15,28,27,.8)!important;color:var(--mute)!important}
@@ -126,25 +145,26 @@ code{font-size:12px;overflow-wrap:anywhere}
    <div class="kpi"><b id="kS">–</b><span>Stimson sites</span></div>
    <div class="kpi"><b id="kM">–</b><span>Myanmar Witness sites</span></div>
    <div class="kpi"><b id="kR">–</b><span>reports &amp; articles<br><span id="kRn">–</span> new</span></div>
+   <div class="kpi"><b id="kP">–</b><span>social posts<br><span id="kPn">–</span> new</span></div>
   </div>
  </header>
  <nav role="tablist">
-  <button role="tab" aria-selected="true" data-t="layers">Layers</button>
-  <button role="tab" aria-selected="false" data-t="filters">Filters</button>
-  <button role="tab" aria-selected="false" data-t="areas">Areas</button>
+  <button role="tab" aria-selected="true" data-t="layers">Map Controls</button>
   <button role="tab" aria-selected="false" data-t="archive">Reports &amp; Articles</button>
-  <button role="tab" aria-selected="false" data-t="about">Data</button>
+  <button role="tab" aria-selected="false" data-t="social">Social posts</button>
  </nav>
 
  <section class="tab on" id="t-layers">
-  <h2>Layers by source</h2>
+  <h2>Data sources</h2>
   <div class="grp">Stimson Center — mining dataset (Google Sheet), filtered to Myanmar rare earth mines, split by credited source</div>
   <div id="lyrS"></div>
   <div class="grp">Myanmar Witness (CIR) &amp; Mizzima — Rare Earth Mining Map (ArcGIS)</div>
   <div id="lyrM"></div>
-  <div class="grp">Reference</div>
-  <label class="lyr"><input type="checkbox" id="oBorder" checked><span class="sw" style="background:none;border:2px dashed #fff"></span><span>Myanmar outline (Natural Earth 1:10m)</span><small></small></label>
-  <label class="lyr"><input type="checkbox" id="oAdmin" checked><span class="sw" style="background:none;border:2px solid #8dffa8"></span><span>Kachin &amp; Shan states; bordering Chinese provinces</span><small>4</small></label>
+  <div class="grp">U.S. Geological Survey: individual leach tanks marked on 2019–2025 imagery (data release, Sept 2025)</div>
+  <div id="lyrU"></div>
+  <h2>Reference</h2>
+  <label class="lyr"><input type="checkbox" id="oBorder" checked><span class="sw" style="background:none;border:2px dashed #ff9aa6"></span><span>Burma (Myanmar) outline (Natural Earth 1:10m)</span><small></small></label>
+  <label class="lyr"><input type="checkbox" id="oAdmin" checked><span class="sw" style="background:none;border:2px solid #8dffa8"></span><span>Kachin &amp; Shan states; Yunnan, China</span><small>3</small></label>
   <label class="lyr"><input type="checkbox" id="oAreas" checked><span class="sw" style="background:var(--acc)"></span><span>Mining-area labels</span><small>8</small></label>
   <label class="lyr"><input type="checkbox" id="oLabels" checked><span class="sw" style="background:#fff"></span><span>Place names &amp; borders (Esri)</span><small></small></label>
   <h2>Find a site</h2>
@@ -156,40 +176,7 @@ code{font-size:12px;overflow-wrap:anywhere}
   <div class="row" style="margin-top:10px"><button class="btn pri" id="play">▶ Play timeline</button><button class="btn" id="reset">Reset filters</button></div>
  </section>
 
- <section class="tab" id="t-filters">
-  <h2>Year range</h2>
-  <div class="range">
-   <div><label for="y0">From <b id="y0v"></b></label><input type="range" id="y0" min="2013" max="2026" value="2013"></div>
-   <div><label for="y1">To <b id="y1v"></b></label><input type="range" id="y1" min="2013" max="2026" value="2026"></div>
-  </div>
-  <label class="chk"><input type="checkbox" id="yUnk" checked> Include sites with no year recorded</label>
-  <h2>State</h2>
-  <div class="row"><label class="chk"><input type="checkbox" class="fSt" value="Kachin" checked> Kachin</label><label class="chk"><input type="checkbox" class="fSt" value="Shan" checked> Shan</label></div>
-  <h2>River basin (Stimson only)</h2>
-  <div class="row" id="fBasin"></div>
-  <h2>Sub-basin (Stimson only)</h2>
-  <select id="fSub"><option value="">All sub-basins</option></select>
-  <h2>Pits per site (Myanmar Witness only)</h2>
-  <label for="pits" class="small">At least <b id="pitsv">1</b> pits</label>
-  <input type="range" id="pits" min="1" max="30" value="1">
-  <h2>Updates (Stimson only)</h2>
-  <select id="fUpd" aria-label="Filter Stimson sites by update">
-   <option value="">All Stimson sites</option>
-   <option value="lu90">Stimson “Last Updated” in the last 90 days</option>
-   <option value="lu365">Stimson “Last Updated” in the last 12 months</option>
-   <option value="lu">Any Stimson “Last Updated” date</option>
-   <option value="chg">Changed since this dashboard began tracking</option>
-  </select>
-  <p class="small">“Last Updated” is the date Stimson enters in its sheet. It doesn't say what changed. “Changed since tracking began” comes from the daily comparison of the sheet with the previous saved copy; the Data tab lists those changes.</p>
-  <h2>Border proximity</h2>
-  <label class="chk"><input type="checkbox" id="nbOnly"> Show only points flagged near the China border</label>
-  <p class="small">Points that fall up to 4 km on the Chinese side of the coarse Natural Earth border line are kept (every source records them in Kachin State) but flagged.</p>
- </section>
 
- <section class="tab" id="t-areas">
-  <h2>Mining areas</h2>
-  <div id="areaList"></div>
- </section>
 
  <section class="tab" id="t-archive">
   <h2>Reports &amp; Articles</h2>
@@ -200,29 +187,18 @@ code{font-size:12px;overflow-wrap:anywhere}
   <div id="arList"></div>
  </section>
 
- <section class="tab" id="t-about">
-  <h2>What's mapped</h2>
-  <p><b>Stimson Center</b> — “Mining in Southeast Asia” sheet behind the Stimson mining dashboard (Planet Labs imagery). The sheet has <b id="nTot">–</b> rows covering Cambodia, Laos and Myanmar and several mining methods. Only rows with <code>Country = Myanmar</code> and <code>Metal = Rare Earth</code> are shown (<b id="nS">–</b> rows, in <span id="nSt">Kachin and Shan</span>). Laos rows, alluvial, heap-leach, gold, jade, manganese, tungsten and unknown rows are left out.</p>
-  <p><b>Myanmar Witness / Centre for Information Resilience, with Mizzima</b> — public ArcGIS layer behind the “Rare Earth Mining Map” (<b id="nM">–</b> sites in <span id="nTw">–</span>; with pit counts and the year each site was visible by).</p>
-  <p class="small">The two layers overlap heavily: Stimson credits Myanmar Witness for many Kachin points, and <b id="ovl"></b> of the <span id="nM2">–</span> Myanmar Witness sites sit within 300 m of a Stimson point. Each detail card names the nearest point in the other layer, so you can compare them.</p>
-  <h2>Live data status</h2>
-  <ul class="small" id="dsrc"></ul>
-  <p class="small">Each time the page opens, it fetches the latest Stimson sheet rows and the Myanmar Witness layer directly from their sources, so those are always current. Reports &amp; Articles are updated once a day: Claude searches for new reporting each morning, and the saved copy of the manually collected items is refreshed shortly after. If a source can't be reached, the page uses the copy saved inside it. Times are shown in your own time zone. The daily refresh runs on GitHub, and the repository owner can also <a href="https://github.com/gbut/REE_Mines/actions/workflows/refresh-data.yml" target="_blank" rel="noopener">start it there</a>. A Stimson site's ID is its row number in Stimson's sheet (S0073 is row 73), so it stays the same when Stimson edits that row or others. IDs move only if Stimson inserts or deletes rows above it; the change list below records when that happens.</p>
-  <h2>Changes to Stimson's rows</h2>
-  <p class="small" id="chgNote"></p>
-  <div id="chgList"></div>
-  <h2>Caveats</h2>
-  <ul class="small">
-   <li>Points mark mine sites, not their footprints. One site can have dozens of leach pools.</li>
-   <li>“Year” is the year in the source record: when the site first appears in imagery for Stimson, and the year it was built by for Myanmar Witness. It doesn't show whether a mine is active now.</li>
-   <li>Default satellite imagery (Esri) is often several years old. Switch to Sentinel-2 cloudless, or use the per-site Esri Wayback and Google links, for other dates.</li>
-   <li>Other mapped work, including Global Witness, Crisis Group and SHRF, is published as images or proprietary map styles, not open coordinates. Those findings are linked under Reports &amp; Articles and Areas but aren't plotted as points.</li>
-  </ul>
-  <h2>Export</h2>
-  <div class="row"><button class="btn" id="dl">Download filtered GeoJSON</button><button class="btn" id="cp">Copy filtered GeoJSON</button></div>
-  <p class="small" id="cpmsg"></p>
-  <p class="small">Saved copy retrieved 18 December 2026. Please credit Stimson Center / Planet Labs and Myanmar Witness (CIR) / Mizzima when you reuse the data.</p>
+ <section class="tab" id="t-social">
+  <h2>Social posts</h2>
+  <details class="pane"><summary>About</summary>
+  <p class="small">Public posts about rare earth supply chains, mine operations, ownership and governance, and money flows, found by Claude. Claude searches Bilibili, Telegram, Weibo (微博), X, Xueqiu (雪球) and Zhihu (知乎) every week, in English, Burmese, Chinese, Thai, Shan and Jinghpaw. Douyin (抖音) and Rednote (小红书) were searched once, in December 2026, through the Apify scraping service. The filters below list only the platforms and languages that have posts so far. Posts not in English have an English summary, and a short excerpt in the original language with Claude's translation. <b>Posts are leads, not verified facts</b>: claims flagged ⚠ are unsourced or disputed. Each post is linked to a mining area where it names one.</p></details>
+  <details class="pane" id="soLeadsBox"><summary>Summaries</summary><div id="soLeads"><p class="small">Loading…</p></div></details>
+  <input type="search" id="soQ" placeholder="Search account, summary or excerpt" aria-label="Search social posts">
+  <div class="range" style="margin-top:8px"><select id="soPl" aria-label="Filter by platform"><option value="">All platforms</option></select><select id="soTh" aria-label="Filter by theme"><option value="">All themes</option></select></div>
+  <div class="range" style="margin-top:8px"><select id="soLg" aria-label="Filter by language"><option value="">All languages</option></select><select id="soAr" aria-label="Filter by area"><option value="">All areas</option></select></div>
+  <p class="cnt" id="soCnt"></p>
+  <div id="soList"><p class="small">Loading…</p></div>
  </section>
+
 </aside>
 
 <div class="wrap">
@@ -667,7 +643,6 @@ const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","De
 let S=D.s.map(r=>({k:"s",id:r[0],row:/^S\d{4,}$/.test(r[0])?+r[0].slice(1):null,y:r[1],st:D.P[r[2]],ba:D.F[r[3]],sb:D.B[r[4]],la:r[5],lo:r[6],src:r[7],srcName:r[12]||D.S[r[7]],nb:r[8],nn:r[9],nd:r[10],lu:r[11]||""}));
 let M=D.m.map(r=>({k:"m",id:r[0],la:r[1],lo:r[2],y:r[3],pits:r[4],tw:D.T[r[5]][0],st:D.T[r[5]][1],img:r[6],nb:r[7],nn:r[8],nd:r[9]}));
 let ALL=[...S,...M], byId=Object.fromEntries(ALL.map(p=>[p.id,p]));
-document.getElementById("ovl").textContent=M.filter(m=>m.nd<300).length;
 
 /* ---------- Stimson change log (changes.json, written by the daily refresh workflow) ---------- */
 let CHG={log:{baseline:null,changes:[]},byId:{}};
@@ -684,28 +659,7 @@ const fv=v=>v===null||v===undefined||v===""?"—":esc(v);
 function chgLine(e){const f=Object.entries(e.fields||{});
  if(e.kind==="added")return `<li>${fdate(e.date)}: added to the sheet's Burma rare earth rows</li>`;
  return `<li>${fdate(e.date)}: ${f.map(([k,[a,b]])=>`${esc(k)} ${fv(a)} → ${fv(b)}`).join("; ")||"edited"}${e.prev_id?` (row was ${esc(e.prev_id)} before renumbering)`:""}</li>`}
-function renderChanges(){const {log}=CHG,list=document.getElementById("chgList"),note=document.getElementById("chgNote");
- if(!log.baseline){note.textContent="The daily comparison hasn't run yet. Once it has, edits, additions and removals in Stimson's Burma rare earth rows will be listed here.";list.innerHTML="";return}
- const real=log.changes.filter(e=>e.kind!=="renumbered");
- note.textContent=`Tracking since ${fdate(log.baseline)}. Each day the sheet is compared with the previous saved copy. ${real.length?real.length+" change"+(real.length>1?"s":"")+" recorded":"No changes recorded yet"}.`;
- const dates=[...new Set(log.changes.map(e=>e.date))].sort().reverse();
- const go=(e,id)=>e._cur&&byId[e._cur]?`<a href="#" data-go="${e._cur}">${esc(id)}</a>`:esc(id);
- list.innerHTML=dates.slice(0,12).map(d=>{const day=log.changes.filter(e=>e.date===d);
-  return `<div class="arc"><span class="meta">${fdate(d)}</span><ul class="small" style="margin:4px 0 0;padding-left:18px">${day.map(e=>{const f=Object.entries(e.fields||{});
-   if(e.kind==="renumbered")return `<li>${e.ids.length} row${e.ids.length>1?"s":""} renumbered because rows above ${e.ids.length>1?"them":"it"} were inserted or deleted (for example ${esc(e.ids[0][0])} → ${esc(e.ids[0][1])}).</li>`;
-   if(e.kind==="removed")return `<li><b>${esc(e.id)}</b> removed from the Burma rare earth rows${e.fields&&e.fields.latitude?` (was at ${fv(e.fields.latitude[0])}, ${fv(e.fields.longitude[0])}, ${fv(e.fields.state&&e.fields.state[0])})`:""}.</li>`;
-   if(e.kind==="added")return `<li><b>${go(e,e.id)}</b> added${e.fields&&e.fields.latitude?` at ${fv(e.fields.latitude[1])}, ${fv(e.fields.longitude[1])}`:""}.</li>`;
-   return `<li><b>${go(e,e.id)}</b>${e.prev_id?` (was ${esc(e.prev_id)})`:""}: ${f.map(([k,[a,b]])=>`${esc(k)} ${fv(a)} → ${fv(b)}`).join("; ")}</li>`}).join("")}</ul></div>`}).join("")+(dates.length>12?`<p class="small">Older changes are in <a href="changes.json" target="_blank" rel="noopener">changes.json</a>.</p>`:"")}
-document.getElementById("chgList").onclick=e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();select(g.dataset.go,true)}};
-
-/* ---------- counts in the Data tab, from whatever data is loaded ---------- */
 const andList=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
-function renderCounts(){const t=id=>document.getElementById(id);
- t("nTot").textContent=STIM_TOTAL?STIM_TOTAL.toLocaleString("en-US"):"several thousand";
- t("nS").textContent=S.length.toLocaleString("en-US");t("nSt").textContent=andList([...new Set(S.map(p=>p.st))].sort());
- t("nM").textContent=t("nM2").textContent=M.length;
- const tw={};M.forEach(p=>{(tw[p.st]=tw[p.st]||new Set()).add(p.tw)});
- t("nTw").textContent=Object.entries(tw).map(([s,set])=>`${andList([...set].sort())} township${set.size>1?"s":""}, ${s}`).join("; ")}
 
 /* ---------- live sources ---------- */
 const STIMSON_SHEET="1bfGeMKv3piuMtmnJJq_XW3cBwVwtYISSjX1o4jqRLZE",STIMSON_GID="1355866538";
@@ -761,11 +715,14 @@ const BM={
 let curBM=BM.esri.addTo(map);
 const labels=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,pane:"overlayPane",opacity:.85}).addTo(map);
 document.getElementById("bm").onchange=e=>{map.removeLayer(curBM);curBM=BM[e.target.value].addTo(map);curBM.bringToBack()};
-const border=L.geoJSON(D.mm,{style:{color:"#fff",weight:1.6,dashArray:"5 5",fill:false,opacity:.8},interactive:false}).addTo(map);
+const CN_STYLE={color:"#ff9aa6",weight:1.8,opacity:.9,dashArray:"7 5",fill:false};
+const border=L.geoJSON(D.mm,{style:CN_STYLE,interactive:false}).addTo(map);
+/* Tibet/Xizang is left off the map (owner's choice, 15 Dec 2026); admin1.json still holds it for main. */
+ADM.features=ADM.features.filter(f=>!/Tibet|Xizang/.test(f.properties.name));
 const admin=L.geoJSON(ADM,{interactive:false,style:f=>f.properties.c==="MM"
  ?{color:"#8dffa8",weight:2.2,opacity:.95,fillColor:"#8dffa8",fillOpacity:.04}
- :{color:"#ff9aa6",weight:1.8,opacity:.9,dashArray:"7 5",fill:false}}).addTo(map);
-const ADM_LAB={"Kachin State":[26.7,97.35],"Shan State":[21.25,97.75],"Yunnan Province":[24.6,101.3],"Tibet (Xizang) Autonomous Region":[28.95,96.1]};
+ :CN_STYLE}).addTo(map);
+const ADM_LAB={"Kachin State":[26.7,97.35],"Shan State":[21.25,97.75],"Yunnan Province":[24.6,101.3]};
 const adminLab=L.layerGroup(ADM.features.map(f=>{const n=f.properties.name;return L.circleMarker(ADM_LAB[n]||[f.properties.ly,f.properties.lx],{radius:0,opacity:0,interactive:false}).bindTooltip(f.properties.c==="CN"?n+", China":n,{permanent:true,direction:"center",className:"slab"+(f.properties.c==="CN"?" cn":"")})})).addTo(map);
 const canvas=L.canvas({padding:.5,tolerance:6});
 
@@ -836,26 +793,13 @@ function hist(){
 }
 document.getElementById("hist").onclick=e=>{const c=e.target.closest(".col");if(!c)return;const y=+c.dataset.y;st.yearOnly=st.yearOnly===y?null:y;render()};
 
-/* ---------- filters ---------- */
-const y0=document.getElementById("y0"),y1=document.getElementById("y1");
-const syncY=()=>{if(+y0.value>+y1.value){if(document.activeElement===y0)y1.value=y0.value;else y0.value=y1.value}st.y0=+y0.value;st.y1=+y1.value;document.getElementById("y0v").textContent=st.y0;document.getElementById("y1v").textContent=st.y1;render()};
-y0.oninput=y1.oninput=syncY;
-document.getElementById("yUnk").onchange=e=>{st.unk=e.target.checked;render()};
-document.querySelectorAll(".fSt").forEach(c=>c.onchange=()=>{st.states=new Set([...document.querySelectorAll(".fSt:checked")].map(x=>x.value));render()});
-/* Basin boxes are built from the loaded rows, so a basin Stimson adds or renames still shows up. */
-const fBasin=document.getElementById("fBasin");
-function fillBasins(){const order=[...D.F,...[...new Set(S.map(p=>p.ba))].filter(b=>!D.F.includes(b)).sort()].filter(b=>S.some(p=>p.ba===b));
- fBasin.innerHTML=order.map(b=>`<label class="chk"><input type="checkbox" class="fBa" value="${esc(b)}"${st.baOff.has(b)?"":" checked"}> ${esc(b||"(not given)")}</label>`).join("")}
-fBasin.onchange=()=>{st.baOff=new Set([...fBasin.querySelectorAll(".fBa:not(:checked)")].map(x=>x.value));render()};
-document.getElementById("fUpd").onchange=e=>{st.upd=e.target.value;render()};
-function fillSubs(){const f=document.getElementById("fSub"),cur=f.value;f.innerHTML='<option value="">All sub-basins</option>'+[...new Set(S.map(p=>p.sb))].sort().map(s=>`<option>${esc(s)}</option>`).join("");f.value=cur}
-document.getElementById("fSub").onchange=e=>{st.sub=e.target.value;render()};
-document.getElementById("pits").oninput=e=>{st.pits=+e.target.value;document.getElementById("pitsv").textContent=st.pits;render()};
-document.getElementById("nbOnly").onchange=e=>{st.nb=e.target.checked;render()};
-document.getElementById("reset").onclick=()=>{stopPlay();Object.assign(st,{src:[1,1,1,1,1],mw:0,y0:2013,y1:YMAX,unk:true,states:new Set(["Kachin","Shan"]),baOff:new Set(),sub:"",pits:1,nb:false,upd:"",yearOnly:null});document.getElementById("fUpd").value="";
+/* ---------- year range (driven by the timeline player and Reset filters) ---------- */
+const y0={value:2013,max:2026},y1={value:2026,max:2026};
+const syncY=()=>{if(+y0.value>+y1.value)y0.value=y1.value;st.y0=+y0.value;st.y1=+y1.value;render()};
+document.getElementById("reset").onclick=()=>{stopPlay();Object.assign(st,{src:[1,1,1,1,1],mw:0,y0:2013,y1:YMAX,unk:true,states:new Set(["Kachin","Shan"]),baOff:new Set(),sub:"",pits:1,nb:false,upd:"",yearOnly:null});
  document.querySelectorAll("aside input[type=checkbox]").forEach(c=>{c.checked=!(c.id==="nbOnly"||c.id==="mwOn")});
  border.addTo(map);admin.addTo(map);adminLab.addTo(map);areaLayer.addTo(map);labels.addTo(map);
- y0.value=2013;y1.value=YMAX;document.getElementById("fSub").value="";document.getElementById("pits").value=1;document.getElementById("pitsv").textContent=1;syncY()};
+ y0.value=2013;y1.value=YMAX;syncY()};
 
 /* ---------- timeline play ---------- */
 let timer=null;const playBtn=document.getElementById("play");
@@ -887,11 +831,11 @@ function select(id,fly){
   <tr><td>River basin</td><td>${p.ba}</td></tr><tr><td>Sub-basin</td><td>${p.sb}</td></tr>
   <tr><td>Coordinates</td><td>${fmt(p.la)}, ${fmt(p.lo)}</td></tr><tr><td>Credited source</td><td>${esc(p.srcName||D.S[p.src])}</td></tr>
   <tr><td>Stimson “Last Updated”</td><td>${p.lu?fdate(p.lu):"Not given"}</td></tr>
-  ${p.row?`<tr><td>Sheet row</td><td><a href="https://docs.google.com/spreadsheets/d/${STIMSON_SHEET}/edit#gid=${STIMSON_GID}&range=A${p.row}" target="_blank" rel="noopener">Row ${p.row} in Stimson's sheet</a></td></tr>`:""}${near}</table>
+  ${usgsRow(p)}${p.row?`<tr><td>Sheet row</td><td><a href="https://docs.google.com/spreadsheets/d/${STIMSON_SHEET}/edit#gid=${STIMSON_GID}&range=A${p.row}" target="_blank" rel="noopener">Row ${p.row} in Stimson's sheet</a></td></tr>`:""}${near}</table>
   ${(CHG.byId[p.id]||[]).length?`<div class="small"><b>Changes seen by the daily check</b></div><ul class="small" style="margin:4px 0 0;padding-left:18px">${CHG.byId[p.id].map(chgLine).join("")}</ul>`:""}`}
  else{body=`<div class="small" style="color:${MWC}">◯ Myanmar Witness / Mizzima</div><h3>Site ${p.id}</h3>${flag}
   <table><tr><td>Location</td><td>${p.tw} Township, ${p.st} State</td></tr><tr><td>Built by</td><td>${p.y} (first visible in Google Earth imagery)</td></tr>
-  <tr><td>Pits counted</td><td>${p.pits}</td></tr><tr><td>Coordinates</td><td>${fmt(p.la)}, ${fmt(p.lo)}</td></tr>${near}</table>
+  <tr><td>Pits counted</td><td>${p.pits}</td></tr><tr><td>Coordinates</td><td>${fmt(p.la)}, ${fmt(p.lo)}</td></tr>${usgsRow(p)}${near}</table>
   <a href="https://info-res.maps.arcgis.com/sharing/rest/content/items/${p.img}/data" target="_blank" rel="noopener"><img alt="Myanmar Witness satellite image of site ${p.id}" src="https://info-res.maps.arcgis.com/sharing/rest/content/items/${p.img}/data" loading="lazy" onerror="this.remove()"></a>
   <div class="small">Image: Myanmar Witness (CIR). Click to enlarge.</div>`}
  det.innerHTML=`<button class="x" aria-label="Close details">×</button>${body}${links(p)}`;det.classList.add("on");
@@ -904,14 +848,83 @@ det.onclick=e=>{
 document.getElementById("q").onkeydown=e=>{if(e.key!=="Enter")return;let v=e.target.value.trim().toUpperCase();if(/^S\d+$/.test(v))v="S"+String(+v.slice(1)).padStart(4,"0");if(/^RE\d+$/.test(v))v="RE"+v.slice(2).padStart(4,"0");
  if(byId[v])select(v,true);else e.target.value="",e.target.placeholder="No site "+v+". Try "+(Object.keys(byId).find(k=>k[0]==="S")||"S0073")+" or "+(Object.keys(byId).find(k=>k.startsWith("RE"))||"RE0045")};
 
+/* ---------- USGS leach tank points (src/data/usgs_tanks.json, Burma only; loaded in the background) ---------- */
+const UC="#3ee6ff",UOP=[.95,.7,.45];let TK=null,usgsSel=null;const usgsLayer=L.layerGroup(),usgsMk=[];
+const kmc=(la,lo,la2,lo2)=>{const dy=(la2-la)*111.0,dx=(lo2-lo)*111.0*Math.cos(la*Math.PI/180);return Math.sqrt(dx*dx+dy*dy)};
+function usgsRow(p){if(!TK)return"";let n=0,last="";for(const t of TK.t)if(Math.abs(t[0]-p.la)<.004&&kmc(p.la,p.lo,t[0],t[1])<=.3){n++;if(t[4]>last)last=t[4]}
+ return `<tr><td>USGS tanks within 300 m</td><td>${n?`${n} (latest imagery ${fdate(last)})`:"None mapped by USGS"}</td></tr>`}
+function knownSites(){return Object.values(byId).filter(p=>p&&typeof p.la==="number")}
+function nearestSite(la,lo){let b=null,bd=1e9;for(const p of knownSites()){if(Math.abs(p.la-la)>.2)continue;const d=kmc(la,lo,p.la,p.lo);if(d<bd){bd=d;b=p}}return b?{id:b.id,d:bd}:null}
+document.getElementById("lyrU").innerHTML=`<label class="lyr"><input type="checkbox" id="usgsOn"><span class="sw" style="background:${UC}"></span><span>USGS leach tanks (off by default)</span><small id="cU">loading</small></label>`;
+const usgsOn=document.getElementById("usgsOn");
+usgsOn.onchange=()=>{usgsOn.checked?usgsLayer.addTo(map):map.removeLayer(usgsLayer)};
+document.getElementById("reset").addEventListener("click",()=>{usgsOn.checked=false;map.removeLayer(usgsLayer)});
+function unselTank(){if(usgsSel!=null){const t=TK.t[usgsSel];usgsMk[usgsSel].setStyle({radius:3,color:"#062a30",weight:.6,fillOpacity:UOP[t[2]]});usgsSel=null}}
+function selTank(i){const t=TK.t[i];
+ if(st.sel&&markers.get(st.sel)){markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null}
+ unselTank();usgsSel=i;usgsMk[i].setStyle({radius:7,color:"#fff",weight:2.5,fillOpacity:1}).bringToFront();
+ const n=nearestSite(t[0],t[1]);
+ det.innerHTML=`<button class="x" aria-label="Close details">×</button><div class="small" style="color:${UC}">● U.S. Geological Survey</div><h3>Leach tank</h3>
+ <table><tr><td>What it is</td><td>One leachate collection or precipitation tank (typically 10–20 m across), marked by USGS analysts on satellite imagery</td></tr>
+ <tr><td>Confidence</td><td>${esc(TK.confidence[TK.C[t[2]]])}</td></tr>
+ <tr><td>Imagery</td><td>${esc(TK.S[t[3]])}, ${fdate(t[4])}</td></tr>
+ <tr><td>State</td><td>${esc(TK.A[t[5]])}</td></tr>
+ <tr><td>Coordinates</td><td>${fmt(t[0])}, ${fmt(t[1])}</td></tr>
+ ${n?`<tr><td>Nearest Stimson / Myanmar Witness point</td><td><a href="#" data-go="${n.id}">${n.id}</a>, ${n.d<1?Math.round(n.d*1000)+" m":n.d.toFixed(1)+" km"} away</td></tr>`:""}
+ <tr><td>Source</td><td>${esc(TK.authors)} (2025), USGS data release, <a href="${TK.doi}" target="_blank" rel="noopener">doi:10.5066/P1BSFNQ2</a>. Public domain (CC0).</td></tr></table>${links({la:t[0],lo:t[1]})}`;det.classList.add("on")}
+det.addEventListener("click",e=>{if(e.target.closest(".x")||e.target.closest("[data-go]"))unselTank()});
+fetch("src/data/usgs_tanks.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{TK=d;
+ d.t.forEach((t,i)=>{usgsMk[i]=L.circleMarker([t[0],t[1]],{renderer:canvas,radius:3,color:"#062a30",weight:.6,fillColor:UC,fillOpacity:UOP[t[2]]}).on("click",()=>selTank(i)).addTo(usgsLayer)});
+ document.getElementById("cU").textContent=d.t.length.toLocaleString()}).catch(()=>{document.getElementById("cU").textContent="unavailable"});
+
+/* ---------- social posts (src/data/social_posts.json; found by Claude; loaded in the background) ---------- */
+let SO=null;const soEls=["soQ","soPl","soTh","soLg","soAr"].map(i=>document.getElementById(i));
+function soOpts(el,first,vals){const v=el.value;el.innerHTML=`<option value="">${first}</option>`+vals.map(([k,l])=>`<option value="${esc(k)}">${esc(l)}</option>`).join("");el.value=v}
+function soFill(){const P=SO.posts,uniq=a=>[...new Set(a)];
+ soOpts(soEls[1],"All platforms",uniq(P.map(p=>p.platform)).sort().map(x=>[x,x]));
+ soOpts(soEls[2],"All themes",Object.entries(SO.themes));
+ soOpts(soEls[3],"All languages",uniq(P.map(p=>p.lang)).map(k=>[k,SO.langs[k]||k]));
+ soOpts(soEls[4],"All areas",[...uniq(P.map(p=>p.area).filter(a=>a in SO.areas)).map(k=>[k,AREAS[SO.areas[k]].n]),["none","Not tied to one area"]])}
+function soLeads(){const el=document.getElementById("soLeads"),Ls=SO.leads||[];
+ el.innerHTML=Ls.length?Ls.map(l=>`<div class="lead"><p><b>${esc(l.title)}:</b> ${esc(l.text)}</p>${l.caveat?`<div class="cav">⚠ ${esc(l.caveat)}</div>`:""}
+  <div>${l.posts.map(i=>`<button class="pid" data-pid="${esc(i)}" title="Show post ${esc(i)}">${esc(i)}</button>`).join("")}</div></div>`).join("")
+  +`<p class="small" style="margin-top:8px">Claude's reading of the posts below, last revised ${SO.leads_updated?localTime(SO.leads_updated):"–"}. Click a post ID to show that post.</p>`
+  :'<p class="small">No summaries written yet.</p>'}
+document.getElementById("soLeads").onclick=e=>{const b=e.target.closest("[data-pid]");if(!b)return;
+ soEls.forEach((x,i)=>x.value=i?"":b.dataset.pid);soRender();document.getElementById("soCnt").scrollIntoView({behavior:"smooth",block:"start"})};
+function soRender(){const [q,pl,th,lg,ar]=soEls.map(e=>e.value.trim()),ql=q.toLowerCase();
+ const L=SO.posts.filter(p=>(!pl||p.platform===pl)&&(!th||p.themes.includes(th))&&(!lg||p.lang===lg)&&(!ar||(ar==="none"?!(p.area in SO.areas):p.area===ar))
+  &&(!ql||[p.id,p.account,p.summary,p.excerpt,p.excerpt_en,p.platform].join(" ").toLowerCase().includes(ql))).sort((a,b)=>(b.date||"0").localeCompare(a.date||"0"));
+ document.getElementById("soCnt").innerHTML=`<b>${L.length}</b> of ${SO.posts.length} posts · last updated ${soWhen()}`;
+ document.getElementById("soList").innerHTML=L.length?L.map(p=>{const ai=SO.areas[p.area];
+  return `<div class="arc so"><span class="tag claude">✦ Found by Claude</span><span class="tag pl">${esc(p.platform)}</span>${p.lang!=="en"?`<span class="tag">${esc(SO.langs[p.lang]||p.lang)} → English</span>`:""}
+  <span class="meta"><b class="pidl">${esc(p.id)}</b> · ${fdate(p.date)} · ${esc(p.account)} · ${esc(p.kind)}</span><br>
+  <p>${esc(p.summary)}</p>
+  ${p.excerpt?`<div class="orig" ${p.lang!=="en"?`lang="${esc(p.lang)}"`:""}>“${esc(p.excerpt)}”${p.excerpt_en?`<i>“${esc(p.excerpt_en)}” (translated by Claude)</i>`:""}</div>`:""}
+  ${p.checked?`<div class="small" style="margin-top:4px">✓ Checked against the original post on ${fdate(p.checked)}</div>`:""}
+  ${p.caveat?`<div class="cav">⚠ ${esc(p.caveat)}</div>`:""}
+  <div class="meta" style="margin-top:4px">${p.themes.map(t=>`<span class="tag">${esc(SO.themes[t]||t)}</span>`).join("")}</div>
+  <div class="links"><a href="${esc(p.url)}" target="_blank" rel="noopener">Open post ↗</a>${p.loc?`<button data-soloc="${esc(p.id)}">Zoom to likely site</button>`:ai!=null?`<button data-soarea="${ai}">Zoom to ${esc(AREAS[ai].n.split(" – ")[0])}</button>`:""}</div></div>`}).join(""):'<p class="small">No posts match.</p>'}
+soEls.forEach(e=>e.oninput=e.onchange=()=>SO&&soRender());
+/* Posts with a `loc` (a likely site found on imagery) zoom to that point and mark it. */
+const soLocLayer=L.layerGroup().addTo(map);
+map.on("click",()=>soLocLayer.clearLayers()); /* any click on the map dismisses the likely-site marker and label */
+document.getElementById("soList").onclick=e=>{const b=e.target.closest("[data-soarea]"),c=e.target.closest("[data-soloc]");
+  if(b)flyArea(+b.dataset.soarea);
+  else if(c){const p=SO.posts.find(x=>x.id===c.dataset.soloc);if(!p||!p.loc)return;const ll=[p.loc.lat,p.loc.lon];soLocLayer.clearLayers();
+    L.circleMarker(ll,{radius:9,color:"#ff4fd8",weight:2,fill:false,dashArray:"3 3"}).bindTooltip(p.loc.label||"Likely site",{permanent:true,direction:"right",offset:[10,0]}).addTo(soLocLayer);
+    map.flyTo(ll,p.loc.z||15,{duration:1})}
+  else return;
+  if(innerWidth<820)scrollTo({top:0,behavior:"smooth"})};
+/* `updated` is a UTC timestamp (older files: a date); shown in the viewer's time zone. */
+const soWhen=()=>!SO||!SO.updated?"unknown":/T/.test(SO.updated)?localTime(SO.updated):fdate(SO.updated);
+fetch("src/data/social_posts.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{SO=d;soFill();soLeads();soRender();
+  const now=Date.now();document.getElementById("kP").textContent=d.posts.length;document.getElementById("kPn").textContent=d.posts.filter(p=>p.added&&now-new Date(p.added)<30*864e5).length;
+  status.p=1;showStatus()})
+ .catch(()=>{document.getElementById("kP").textContent="–";document.getElementById("soList").innerHTML='<p class="small">The social posts could not be loaded.</p>'});
+
 /* ---------- areas & reports ---------- */
 function flyArea(i){const a=AREAS[i];map.flyTo(a.c,a.z,{duration:1})}
-function renderAreas(){document.getElementById("areaList").innerHTML=AREAS.map((a,i)=>{
- const n=ALL.filter(p=>Math.abs(p.la-a.c[0])<(a.z>=13?.04:a.z>=12?.12:a.z>=11?.2:.3)&&Math.abs(p.lo-a.c[1])<(a.z>=13?.05:a.z>=12?.15:a.z>=11?.25:.35));
- return `<div class="card"><h3>${a.n}</h3><div class="meta">${a.st} State · ${n.filter(p=>p.k==="s").length} Stimson / ${n.filter(p=>p.k==="m").length} Myanmar Witness points in view</div><p>${a.d}</p>
- <div class="links"><button data-area="${i}">Zoom to area</button>${a.l.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}</div></div>`}).join("")}
-renderAreas();
-document.getElementById("areaList").onclick=e=>{const b=e.target.closest("[data-area]");if(b){flyArea(+b.dataset.area);if(innerWidth<820)scrollTo({top:0,behavior:"smooth"})}};
 /* Reports (reports.json) are Claude's own finds; they are merged with the manually collected items into one "Reports & Articles" list. */
 const toRep=r=>({d:r.date||"",t:r.title,s:r.org||"",a:"",n:r.note||"",u:r.url,y:r.date?r.date.slice(0,4):"Undated",type:r.type,added:r.added||"",c:1});
 let R=[];
@@ -947,14 +960,8 @@ document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(
  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t))};
 
-/* ---------- export ---------- */
-function geojson(){return JSON.stringify({type:"FeatureCollection",features:visible.map(p=>({type:"Feature",geometry:{type:"Point",coordinates:[p.lo,p.la]},
- properties:p.k==="s"?{id:p.id,dataset:"Stimson Center",method:"In-situ Leaching",metal:"Rare Earth",year:p.y,state:p.st,basin:p.ba,sub_basin:p.sb,source:p.srcName||D.S[p.src],stimson_last_updated:p.lu||null,sheet_row:p.row||null,near_border_km:p.nb||0}
- :{id:p.id,dataset:"Myanmar Witness/Mizzima",township:p.tw,state:p.st,built_by_year:p.y,pits:p.pits,near_border_km:p.nb||0}}))})}
-document.getElementById("dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([geojson()],{type:"application/geo+json"}));a.download="burma_ree_mines_filtered.geojson";document.body.appendChild(a);a.click();a.remove()};
-document.getElementById("cp").onclick=()=>{const m=document.getElementById("cpmsg");navigator.clipboard?.writeText(geojson()).then(()=>m.textContent=`Copied ${visible.length} features.`,()=>m.textContent="Clipboard blocked in this viewer. Use Download instead.")};
 
-fillBasins();fillSubs();setYears();syncY();renderCounts();renderChanges();
+setYears();syncY();
 const b=L.latLngBounds(ALL.map(p=>[p.la,p.lo]));map.fitBounds(b.pad(.08));
 
 /* ---------- load the latest data (on every page open) ---------- */
@@ -966,10 +973,8 @@ let lastOk=null,lastTry=null,lastFailed=[];
 const repLast=()=>SNAP_UPDATED?localTime(SNAP_UPDATED):SNAP_DATE;
 function showStatus(){const part=(k,lab)=>status[k]==="live"?`${lab}: live`:status[k]==="snap"?`${lab}: saved copy (${SNAP_DATE})`:`${lab}: loading…`;
  const rep=status.r?`Reports & Articles: updated daily (last ${repLast()})`:"Reports & Articles: loading…";
- document.getElementById("dstat").textContent=[part("s","Stimson"),part("m","Myanmar Witness"),rep].join(" · ");
- const d={s:status.s==="live"?"loaded live from the source":"unavailable, using the copy saved "+SNAP_DATE,m:status.m==="live"?"loaded live from the source":"unavailable, using the copy saved "+SNAP_DATE,
-  a:"saved copy, refreshed daily (last "+repLast()+")",r:status.r==="live"?"refreshed daily by Claude's search (list last refreshed "+repLast()+")":"unavailable, using the copy saved "+SNAP_DATE};
- document.getElementById("dsrc").innerHTML=Object.entries({s:"Stimson sheet",m:"Myanmar Witness ArcGIS layer",a:"Reports & Articles, manually collected",r:"Reports & Articles, found by Claude"}).map(([k,l])=>`<li>${l}: <b>${status[k]||k==="a"?d[k]:"loading"}</b>${status.err&&status.err[k]?` <span class="small">(${esc(status.err[k])})</span>`:""}</li>`).join("");
+ const soc=status.p?`Social posts: updated weekly (last ${soWhen()})`:"Social posts: loading…";
+ document.getElementById("dstat").textContent=[part("s","Stimson"),part("m","Myanmar Witness"),rep,soc].join(" · ");
  const lu=document.getElementById("lastUpd");
  if(lastOk)lu.innerHTML=`Last update: <b>${localTime(lastOk)}</b>${lastFailed.length?` <span class="small">(${esc(andList(lastFailed))} unavailable)</span>`:""}`;
  else if(lastTry)lu.innerHTML=`Last update attempt: <b>${localTime(lastTry)}</b> <span class="small">(sources unavailable; showing saved copies)</span>`}
@@ -981,8 +986,7 @@ function showStatus(){const part=(k,lab)=>status[k]==="live"?`${lab}: live`:stat
   if(rs.status==="fulfilled")S=rs.value;if(rm.status==="fulfilled")M=rm.value;
   for(const p of [...S,...M])p.nb=kmOutside(p.la,p.lo);crossRef(S,M);crossRef(M,S);
   ALL=[...S,...M];byId=Object.fromEntries(ALL.map(p=>[p.id,p]));
-  document.getElementById("ovl").textContent=M.filter(m=>m.nd<300).length;
-  const sel=st.sel;st.sel=null;buildMarkers();fillBasins();fillSubs();setYears();syncY();renderAreas();renderCounts();if(sel&&byId[sel]&&det.classList.contains("on"))select(sel,false)}
+  const sel=st.sel;st.sel=null;buildMarkers();setYears();syncY();if(sel&&byId[sel]&&det.classList.contains("on"))select(sel,false)}
  /* Fetching the saved copy picks up the latest daily refresh even if the browser cached an older page. */
  if(ra.status==="fulfilled"&&Array.isArray(ra.value)&&ra.value.length){A=ra.value.map(toArc);fillArcFilters();renderArc()}
  if(rn.status==="fulfilled"&&rn.value&&rn.value.short){SNAP_DATE=rn.value.short;SNAP_UPDATED=rn.value.updated||""}
@@ -992,7 +996,7 @@ function showStatus(){const part=(k,lab)=>status[k]==="live"?`${lab}: live`:stat
  const names={s:"Stimson",m:"Myanmar Witness",r:"Reports & Articles"};
  lastTry=Date.now();lastFailed=Object.keys(names).filter(k=>status[k]!=="live").map(k=>names[k]);
  if(lastFailed.length<3)lastOk=lastTry;
- renderChanges();showStatus()})();
+ showStatus()})();
 showStatus();
 }
 </script>
