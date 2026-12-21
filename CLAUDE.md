@@ -107,6 +107,8 @@ Calculated in the browser: the "near China border" flag and the nearest site in 
  "title": "Actual headline", "url": "https://…", "note": "One sentence in Claude's own words", "added": "YYYY-MM-DD"}
 ```
 
+Optional fields (added 21 Dec 2026): `links: [{label, url}]`, extra links shown as buttons on the card (for example the original-language story behind a repost), and `loc: {lat, lon, z, label}`, which adds a "Zoom to <label up to the first colon or bracket>" button that flies to the point and draws the same dashed, labelled marker as the social posts' likely sites. First used on the Je Gau Bum item: the location is Je Ring Yang village (KBC church, 24.3792 N, 97.6642 E, per Google Maps), so the label says "approx.". The hill itself isn't named on any map found. A clearing of about 0.4 ha at about 24.378 N, 97.682 E appeared on Sentinel-2 between 14 and 27 Nov 2026 and may be the new site (unconfirmed). The bright clearings just north of the church predate Dec 2025 and look like a quarry and road cut on high-resolution imagery.
+
 Items added in the last 30 days show a "New" tag. Keep 1-space indentation.
 
 ### `sites_snapshot.json` format
