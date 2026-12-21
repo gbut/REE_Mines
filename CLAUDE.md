@@ -30,6 +30,10 @@ This repository holds a single-page satellite-map dashboard of in-situ leach rar
 | `scripts/build_development.py` + `.github/workflows/deploy-development.yml` | Build and publish the development preview (see "Development branch"). |
 | `build.py` | Builds `index.html`. Run `python3 build.py --check` to confirm the built file is current. |
 
+## Visit stats (added 21 Dec 2026)
+
+GitHub Pages has no visitor stats, so `src/template.html` loads GoatCounter (cookie-free) in `<head>`. Stats: https://burma-ree.goatcounter.com (the owner's account; Claude can't sign in). Live and preview visits appear as separate paths (`/REE_Mines/` and `/REE_Mines/development/`). Keep the snippet when editing the head.
+
 ## Workflow for any change
 
 1. Edit `src/template.html`, files in `src/data/`, or `reports.json`.
