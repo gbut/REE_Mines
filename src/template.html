@@ -526,7 +526,8 @@ fetch("src/data/social_posts.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Pro
 /* ---------- areas & reports ---------- */
 function flyArea(i){const a=AREAS[i];map.flyTo(a.c,a.z,{duration:1})}
 /* Reports (reports.json) are Claude's own finds; they are merged with the manually collected items into one "Reports & Articles" list. */
-const toRep=r=>({d:r.date||"",t:r.title,s:r.org||"",a:"",n:r.note||"",u:r.url,y:r.date?r.date.slice(0,4):"Undated",type:r.type,added:r.added||"",c:1});
+/* Optional fields: `links` (extra links, e.g. the original-language story) and `loc` ({lat, lon, z, label} or a list of them: a "Zoom to" button that marks the places on the map). */
+const toRep=r=>({d:r.date||"",t:r.title,s:r.org||"",a:"",n:r.note||"",u:r.url,y:r.date?r.date.slice(0,4):"Undated",type:r.type,added:r.added||"",c:1,links:r.links||[],loc:r.loc||null});
 let R=[];
 function renderReports(list){R=list.map(toRep);fillArcFilters();renderArc()}
 
@@ -551,9 +552,15 @@ const isNew=x=>(/^\d{4}-\d{2}/.test(x.d)&&recent(x.d))||(x.c&&x.added>"2026-11-2
 function renderArc(){const q=arQ.value.trim().toLowerCase(),s=arSrc.value,y=arYr.value,o=arOrig.value,I=allItems();
  document.getElementById("kR").textContent=I.length;document.getElementById("kRn").textContent=I.filter(isNew).length;
  const list=I.filter(x=>(!o||(o==="claude")===!!x.c)&&(!s||x.s===s)&&(!y||x.y===y)&&(!q||(x.t+" "+x.s+" "+x.a+" "+x.n).toLowerCase().includes(q)));
- document.getElementById("arList").innerHTML=list.length?list.map(x=>`<div class="arc">${x.c?'<span class="tag claude">✦ Found by Claude</span>':""}${x.c&&x.type?`<span class="tag">${esc(x.type)}</span>`:""}${isNew(x)?'<span class="tag new">New</span>':""}<span class="meta">${fdate(x.d)}${x.s?" · "+esc(x.s):""}${x.a?" · "+esc(x.a):""}</span><br><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>${/\.pdf($|\?)/i.test(x.u)?' <span class="tag">PDF</span>':""}${x.n?`<p>${linkify(x.n)}</p>`:""}</div>`).join(""):'<p class="small">No items match.</p>'}
+ document.getElementById("arList").innerHTML=list.length?list.map(x=>`<div class="arc">${x.c?'<span class="tag claude">✦ Found by Claude</span>':""}${x.c&&x.type?`<span class="tag">${esc(x.type)}</span>`:""}${isNew(x)?'<span class="tag new">New</span>':""}<span class="meta">${fdate(x.d)}${x.s?" · "+esc(x.s):""}${x.a?" · "+esc(x.a):""}</span><br><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>${/\.pdf($|\?)/i.test(x.u)?' <span class="tag">PDF</span>':""}${x.n?`<p>${linkify(x.n)}</p>`:""}${(x.links&&x.links.length)||x.loc?`<div class="links">${(x.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}${x.loc?`<button data-arloc="${I.indexOf(x)}">Zoom to ${esc(((Array.isArray(x.loc)?x.loc[0]:x.loc).label||"site").split(/[:(]/)[0].trim())}</button>`:""}</div>`:""}</div>`).join(""):'<p class="small">No items match.</p>'}
 R=REPS_SNAP.map(toRep);fillArcFilters();
 arQ.oninput=arSrc.onchange=arYr.onchange=arOrig.onchange=renderArc;renderArc();
+/* Report items with a `loc` zoom to that point and mark it (same marker as the social posts' likely sites). */
+document.getElementById("arList").onclick=e=>{const b=e.target.closest("[data-arloc]");if(!b)return;const x=allItems()[+b.dataset.arloc];if(!x||!x.loc)return;
+  const locs=Array.isArray(x.loc)?x.loc:[x.loc];soLocLayer.clearLayers(); /* `loc` may be one point or a list; the button is named after the first */
+  const east=Math.max(...locs.map(p=>p.lon)); /* with several points, the westernmost labels sit to the left so they don't overlap */
+  locs.forEach(p=>{const w=locs.length>1&&p.lon<east;L.circleMarker([p.lat,p.lon],{radius:9,color:"#ff4fd8",weight:2,fill:false,dashArray:"3 3"}).bindTooltip(p.label||"Site",{permanent:true,direction:w?"left":"right",offset:[w?-10:10,0]}).addTo(soLocLayer)});
+  if(locs.length>1)map.flyToBounds(locs.map(p=>[p.lat,p.lon]),{padding:[300,120],maxZoom:Math.max(...locs.map(p=>p.z||14)),duration:1});else map.flyTo([locs[0].lat,locs[0].lon],locs[0].z||14,{duration:1});if(innerWidth<820)scrollTo({top:0,behavior:"smooth"})};
 
 /* ---------- tabs ---------- */
 document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;

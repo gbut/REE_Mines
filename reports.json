@@ -394,5 +394,70 @@
   "url": "https://www.chiangraitimes.com/environment/myanmar-border-mining/",
   "note": "Covers a call by independent UN human rights experts to suspend upstream rare earth and gold mining in eastern Shan for six months, lending UN weight to Thailand's stalled request for a pause.",
   "added": "2026-12-18"
+ },
+ {
+  "type": "News",
+  "org": "The Nation (Thailand)",
+  "date": "2026-11-13",
+  "title": "Myanmar pushes US to invest in its rare earths sector",
+  "url": "https://www.nationthailand.com/news/asean/40073458",
+  "note": "The junta is lobbying Washington for larger rare earth investment commitments even though the main Kachin mining areas are held by the KIA, not the regime.",
+  "added": "2026-12-19"
+ },
+ {
+  "type": "News",
+  "org": "The Nation (Thailand)",
+  "date": "2026-12-18",
+  "title": "China agrees to follow up on three Thai proposals over 50 Myanmar mines",
+  "url": "https://www.nationthailand.com/news/general/40074789",
+  "note": "Beijing agreed to act as go-between on Thai requests to identify investors and buyers behind 50 Shan State mines tied to Kok and Sai river arsenic and to set up mineral traceability, though no timetable was given.",
+  "added": "2026-12-19"
+ },
+ {
+  "type": "Analysis",
+  "org": "Observer Research Foundation",
+  "date": "2026-12-18",
+  "title": "Myanmar’s Rare Earths: Why India Must Prioritise Refining",
+  "url": "https://www.orfonline.org/expert-speak/myanmar-s-rare-earths-why-india-must-prioritise-refining",
+  "note": "An Indian think-tank argues that New Delhi gains more from building its own heavy rare earth separation capacity than from competing for Kachin ore, where China controls the processing chain.",
+  "added": "2026-12-20"
+ },
+ {
+  "type": "Analysis",
+  "org": "XenoSpectrum",
+  "date": "2026-11-29",
+  "title": "Thailand to Ban Export of Chemicals Used in Myanmar Rare Earth Mining: How Much Will It Affect China's Supply?",
+  "url": "https://xenospectrum.com/en/thailand-chemical-ban-myanmar-rare-earths/",
+  "note": "Uses UN Comtrade figures to show Thailand shipped only about 1/117 as much ammonium sulfate to Myanmar as China did in 2025, suggesting Bangkok's leaching-chemical export ban will barely dent heavy rare earth output except possibly at Shan State mines supplied via Thai transit.",
+  "added": "2026-12-21"
+ },
+ {
+  "type": "News",
+  "org": "Kachin News Group via BNI",
+  "date": "2026-12-18",
+  "title": "Residents oppose rare-earth mining preparations at Je Gau Bum in Kachin State",
+  "url": "https://www.bnionline.net/en/news/residents-oppose-rare-earth-mining-preparations-je-gau-bum-kachin-state",
+  "note": "Residents and displaced people near Inkhaungpar say KIO officials and village elders are helping Chinese firms prepare large-scale mining at Je Gau Bum, a watershed the KIO chairman had banned, after four months of test mining.",
+  "added": "2026-12-21",
+  "links": [
+   {
+    "label": "KNG Burmese original (17 Dec 2026)",
+    "url": "https://burmese.kachinnews.com/2026/12/17/ld1-378/"
+   }
+  ],
+  "loc": [
+   {
+    "lat": 24.3792,
+    "lon": 97.6642,
+    "z": 14,
+    "label": "Je Gau Bum (approx.): Je Ring Yang village"
+   },
+   {
+    "lat": 24.378,
+    "lon": 97.682,
+    "z": 15,
+    "label": "Possible new clearing (Nov 2026, unconfirmed)"
+   }
+  ]
  }
 ]
