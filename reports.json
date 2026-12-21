@@ -445,11 +445,19 @@
     "url": "https://burmese.kachinnews.com/2026/12/17/ld1-378/"
    }
   ],
-  "loc": {
-   "lat": 24.3792,
-   "lon": 97.6642,
-   "z": 14,
-   "label": "Je Gau Bum (approx.): Je Ring Yang village"
-  }
+  "loc": [
+   {
+    "lat": 24.3792,
+    "lon": 97.6642,
+    "z": 14,
+    "label": "Je Gau Bum (approx.): Je Ring Yang village"
+   },
+   {
+    "lat": 24.378,
+    "lon": 97.682,
+    "z": 15,
+    "label": "Possible new clearing (Nov 2026, unconfirmed)"
+   }
+  ]
  }
 ]
