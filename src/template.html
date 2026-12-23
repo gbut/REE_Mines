@@ -88,6 +88,7 @@ button,select,input{font-family:inherit}
 .basemap{position:absolute;top:10px;right:10px;z-index:900;background:rgba(15,28,27,.92);border:1px solid var(--line);border-radius:8px;padding:6px}
 .basemap select{min-height:36px;font-size:14px;padding:5px 8px;width:auto}
 .leaflet-container{font:13px Archivo,sans-serif}
+.cpin{background:none;border:0}
 .leaflet-tooltip.alab{background:rgba(15,28,27,.85);color:var(--ink);border:1px solid var(--acc);font:600 12px Archivo Narrow;box-shadow:none}
 .leaflet-tooltip.alab:before{display:none}
 .leaflet-tooltip.slab{background:none;border:0;box-shadow:none;color:#eafff0;font:800 15px Archivo,sans-serif;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #000;padding:0}
@@ -169,8 +170,9 @@ code{font-size:12px;overflow-wrap:anywhere}
   <label class="lyr"><input type="checkbox" id="oAdmin" checked><span class="sw" style="background:none;border:2px solid #8dffa8"></span><span>Kachin &amp; Shan states; Yunnan, China</span><small>3</small></label>
   <label class="lyr"><input type="checkbox" id="oAreas" checked><span class="sw" style="background:var(--acc)"></span><span>Mining-area labels</span><small>8</small></label>
   <label class="lyr"><input type="checkbox" id="oLabels" checked><span class="sw" style="background:#fff"></span><span>Place names &amp; borders (Esri)</span><small></small></label>
-  <h2>Find a site</h2>
-  <input type="search" id="q" placeholder="Site ID, e.g. S0073 or RE0045" aria-label="Find site by ID">
+  <h2>Find a site or coordinates</h2>
+  <input type="search" id="q" placeholder="S0073, RE0045 or 25.6388, 98.3995" aria-label="Find a site by ID, or go to coordinates">
+  <p class="hnote">A site ID, or a latitude and longitude in decimal degrees (25.6388, 98.3995) or degrees, minutes and seconds (25°38′20″N 98°23′58″E). Coordinates fly there and drop a pin. Press Enter.</p>
   <h2>Mines by first year in the record</h2>
   <div class="hist" id="hist"></div>
   <div class="hlab" id="hlab"></div>
@@ -443,12 +445,50 @@ function select(id,fly){
  det.innerHTML=`<button class="x" aria-label="Close details">×</button>${body}${links(p)}`;det.classList.add("on");
 }
 det.onclick=e=>{
- if(e.target.closest(".x")){det.classList.remove("on");if(st.sel)markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null;return}
+ if(e.target.closest(".x")){det.classList.remove("on");pinLayer.clearLayers();if(st.sel)markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null;return}
  const g=e.target.closest("[data-go]");if(g){e.preventDefault();select(g.dataset.go,true);return}
  const c=e.target.closest("[data-copy]");if(c){navigator.clipboard?.writeText(c.dataset.copy).then(()=>c.textContent="Copied",()=>c.textContent=c.dataset.copy)}
 };
-document.getElementById("q").onkeydown=e=>{if(e.key!=="Enter")return;let v=e.target.value.trim().toUpperCase();if(/^S\d+$/.test(v))v="S"+String(+v.slice(1)).padStart(4,"0");if(/^RE\d+$/.test(v))v="RE"+v.slice(2).padStart(4,"0");
- if(byId[v])select(v,true);else e.target.value="",e.target.placeholder="No site "+v+". Try "+(Object.keys(byId).find(k=>k[0]==="S")||"S0073")+" or "+(Object.keys(byId).find(k=>k.startsWith("RE"))||"RE0045")};
+/* ---------- coordinate search: "25.6388, 98.3995", "25.6388N 98.3995E", "N25°38'20\" E98°23'58\"", or a Google Maps "@lat,lon" link ---------- */
+function parseCoord(raw){
+ let s=String(raw).trim();const at=s.match(/@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/);if(at)s=at[1]+","+at[2];
+ s=s.replace(/[，、]/g,",").replace(/[’′‘´`]/g,"'").replace(/[”″“]|''/g,'"').replace(/º|˚/g,"°");
+ if(/[^\d\s.,;°'"+\-NSEWnsew]/.test(s))return null;
+ const C=[];let cur=null,pend=null;
+ for(const m of s.matchAll(/([+-]?\d+(?:\.\d+)?)\s*([°'"])?|([NSEWnsew])/g)){
+  if(m[3]){const h=m[3].toUpperCase();if(cur&&!cur.h&&cur.d!=null)cur.h=h;else pend=h;continue}
+  const v=+m[1],u=m[2]||"";
+  if(u==="'"||u==='"'){if(!cur||(u==="'"?cur.m!=null||cur.s!=null:cur.s!=null))return null;if(v<0||v>=60)return null;if(u==="'")cur.m=v;else cur.s=v;continue}
+  cur={d:v,m:null,s:null,h:pend};pend=null;C.push(cur)}
+ if(pend||C.length!==2)return null;
+ const val=c=>{if((c.m!=null||c.s!=null)&&!Number.isInteger(c.d))return NaN;const sg=c.d<0||/^-/.test(String(c.d))?-1:1;let v=Math.abs(c.d)+(c.m||0)/60+(c.s||0)/3600;if(c.h==="S"||c.h==="W"){if(sg<0)return NaN;v=-v}return sg*v};
+ let [a,b]=C,lat,lon;
+ const isLat=c=>c.h==="N"||c.h==="S",isLon=c=>c.h==="E"||c.h==="W";
+ if((isLat(a)&&isLat(b))||(isLon(a)&&isLon(b)))return null;
+ if(isLon(a)||isLat(b))[a,b]=[b,a];
+ lat=val(a);lon=val(b);
+ if(!a.h&&!b.h&&Math.abs(lat)>90&&Math.abs(lon)<=90)[lat,lon]=[lon,lat]; /* "98.3995, 25.6388" (lon, lat) is unambiguous only when one value is over 90 */
+ if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;
+ return [lat,lon]}
+const pinLayer=L.layerGroup().addTo(map);
+const PIN=L.divIcon({className:"cpin",html:'<svg width="26" height="38" viewBox="0 0 26 38" aria-hidden="true"><path d="M13 1C6.4 1 1 6.3 1 12.9 1 22 13 37 13 37s12-15 12-24.1C25 6.3 19.6 1 13 1z" fill="#ffd23f" stroke="#1b1b1b" stroke-width="1.6"/><circle cx="13" cy="13" r="4.4" fill="#1b1b1b"/></svg>',iconSize:[26,38],iconAnchor:[13,37],tooltipAnchor:[12,-24]});
+function goCoord(la,lo){
+ if(st.sel&&markers.get(st.sel))markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null;
+ const ll=`${fmt(la)}, ${fmt(lo)}`;pinLayer.clearLayers();
+ L.marker([la,lo],{icon:PIN,keyboard:false,title:ll}).bindTooltip(ll,{permanent:true,direction:"right",className:"alab"}).addTo(pinLayer);
+ map.flyTo([la,lo],Math.max(map.getZoom(),15),{duration:1});
+ const n=nearestSite(la,lo); /* nearestSite only looks within ~20 km */
+ const nRow=n?`<tr><td>Nearest known site</td><td><a href="#" data-go="${n.id}">${n.id}</a> (${byId[n.id].k==="s"?"Stimson":"Myanmar Witness"}), ${n.d<1?Math.round(n.d*1000)+" m":n.d.toFixed(1)+" km"} away</td></tr>`:`<tr><td>Nearest known site</td><td>None within about 20 km</td></tr>`;
+ det.innerHTML=`<button class="x" aria-label="Close details">×</button><div class="small" style="color:#ffd23f">📍 Searched coordinates</div><h3>${ll}</h3>
+  <table><tr><td>Latitude</td><td>${fmt(la)}° ${la<0?"S":"N"}</td></tr><tr><td>Longitude</td><td>${fmt(lo)}° ${lo<0?"W":"E"}</td></tr>${nRow}${usgsRow({la,lo})}</table>
+  <div class="small">Close this panel or clear the search box to remove the pin.</div>${links({la,lo})}`;det.classList.add("on");
+ if(innerWidth<820)scrollTo({top:0,behavior:"smooth"})}
+const qEl=document.getElementById("q"),Q_PH=qEl.placeholder;
+qEl.addEventListener("input",()=>{if(!qEl.value)pinLayer.clearLayers()}); /* the search box's clear (×) button also removes the pin */
+qEl.onkeydown=e=>{if(e.key!=="Enter")return;const raw=e.target.value.trim();if(!raw)return;let v=raw.toUpperCase();if(/^S\d+$/.test(v))v="S"+String(+v.slice(1)).padStart(4,"0");if(/^RE\d+$/.test(v))v="RE"+v.slice(2).padStart(4,"0");
+ if(byId[v]){pinLayer.clearLayers();select(v,true);return}
+ const c=/^(S|RE)\d+$/.test(v)?null:parseCoord(raw);if(c){goCoord(c[0],c[1]);return}
+ e.target.value="";e.target.placeholder=/^(S|RE)\d+$/.test(v)?"No site "+v+". Try "+(Object.keys(byId).find(k=>k[0]==="S")||"S0073")+" or "+(Object.keys(byId).find(k=>k.startsWith("RE"))||"RE0045"):"Not a site ID or coordinates. Try 25.6388, 98.3995";setTimeout(()=>{if(!qEl.value)qEl.placeholder=Q_PH},6000)};
 
 /* ---------- USGS leach tank points (src/data/usgs_tanks.json, Burma only; loaded in the background) ---------- */
 const UC="#3ee6ff",UOP=[.95,.7,.45];let TK=null,usgsSel=null;const usgsLayer=L.layerGroup(),usgsMk=[];
