@@ -80,14 +80,16 @@ Try out dashboard changes on the `development` branch before they go live.
 - Tibet/Xizang is filtered out of `admin1.json` in the template, so only Yunnan is drawn on the Chinese side. The file itself is unchanged, because the preview uses `main`'s data.
 - The Burma outline uses the same pink dashed style as Yunnan (`CN_STYLE`).
 
-## Tried and abandoned: detecting new mines in Sentinel-2 imagery (11 Dec 2026)
+## Tried and abandoned: detecting new mines in Sentinel-2 imagery (11 and 22 Dec 2026)
 
 A one-off test tried to find mines missing from both datasets. It used a Legend Geo classifier on 10 m Sentinel-2 imagery (`ree-isl-mines` v2), trained on known sites, with image-model checks of each hit. It produced 72 candidates, which were shown on the development preview (commit 5138a06, reverted). **None held up.** The owner checked many of the candidates in Esri Wayback and found no leach ponds at any of them. Why it failed:
 - At 10 m, leach pads look like landslide scars, bare ridges, clearings and cloud. Cloud read as "bright bare ground" until a cloud label was added.
 - The image model's checks were not reliable: in a stricter re-check, it called half of the known-mine control tiles "forest, no ponds".
 - Each hit was a 1.3 km tile, not a point.
 
-Don't repeat this with Sentinel-2 alone. A new attempt needs imagery of about 3 m or better (PlanetScope via Planet's Tropical Forest Observatory or its Education & Research programme, or bought sub-metre archive imagery). It also needs a validation step, run before anything is published, that is tested on known sites and on look-alikes.
+**Second try, Earth Index embeddings (22 Dec 2026):** Earth Genome's open v7 embeddings (Sentinel-2, Aug 2025 – Aug 2026, 320 m chips, CC BY 4.0, from source.coop) were downloaded for tiles 47RMJ and 47RMK (Chipwi–Pangwa). A logistic regression plus random forest was trained on USGS high-confidence tanks, Stimson and Myanmar Witness points, with background and look-alike negatives (including the 72 rejected candidates above). On known mines in held-out blocks it scored AUC 0.97 and found 70% of them. It flagged 60 sites more than 1 km from any known point. The owner reviewed a random 30 in Wayback and Google: **1 was a mine** (EI37, 25.86253, 98.38946, 1.13 km from S0467); a few others may be early-stage clearings, too early to call. The good held-out score only shows the model recognises the surroundings of known mines; it does not find new ones. Nothing was published. Working files (not in the repo): the review doc "Earth Index pilot: candidate mine review (Chipwi–Pangwa)".
+
+Don't repeat this with Sentinel-2 alone (pixels or embeddings). A new attempt needs imagery of about 3 m or better (PlanetScope via Planet's Tropical Forest Observatory or its Education & Research programme, or bought sub-metre archive imagery). It also needs a validation step, run before anything is published, that is tested on known sites and on look-alikes.
 
 ## Data sources
 
