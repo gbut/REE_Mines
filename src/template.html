@@ -89,6 +89,13 @@ button,select,input{font-family:inherit}
 .basemap select{min-height:36px;font-size:14px;padding:5px 8px;width:auto}
 .leaflet-container{font:13px Archivo,sans-serif}
 .cpin{background:none;border:0;cursor:grab}
+.qwrap{position:relative}
+.qsug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:2000;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.5);max-height:360px;overflow:auto}
+.qsug div[role=option]{padding:7px 10px;cursor:pointer;border-bottom:1px solid var(--line);font-size:14px;line-height:1.3}
+.qsug div[role=option]:last-child{border-bottom:0}
+.qsug div[role=option].on,.qsug div[role=option]:hover{background:var(--panel)}
+.qsug small{display:block;color:var(--mute);font-size:12px}
+.qsug .note{padding:7px 10px;color:var(--mute);font-size:12.5px}
 .cpin.leaflet-drag-target,.cpin:active{cursor:grabbing}
 .leaflet-tooltip.alab{background:rgba(15,28,27,.85);color:var(--ink);border:1px solid var(--acc);font:600 12px Archivo Narrow;box-shadow:none}
 .leaflet-tooltip.alab:before{display:none}
@@ -171,9 +178,9 @@ code{font-size:12px;overflow-wrap:anywhere}
   <label class="lyr"><input type="checkbox" id="oAdmin" checked><span class="sw" style="background:none;border:2px solid #8dffa8"></span><span>Kachin &amp; Shan states; Yunnan, China</span><small>3</small></label>
   <label class="lyr"><input type="checkbox" id="oAreas" checked><span class="sw" style="background:var(--acc)"></span><span>Mining-area labels</span><small>8</small></label>
   <label class="lyr"><input type="checkbox" id="oLabels" checked><span class="sw" style="background:#fff"></span><span>Place names &amp; borders (Esri)</span><small></small></label>
-  <h2>Find a site or coordinates</h2>
-  <input type="search" id="q" placeholder="S0073, RE0045 or 25.6388, 98.3995" aria-label="Find a site by ID, or go to coordinates">
-  <p class="hnote">A site ID, or a latitude and longitude in decimal degrees (25.6388, 98.3995) or degrees, minutes and seconds (25°38′20″N 98°23′58″E). Coordinates fly there and drop a pin. Press Enter.</p>
+  <h2>Find a place, site or coordinates</h2>
+  <div class="qwrap"><input type="search" id="q" placeholder="Pangwa, S0073 or 25.6388, 98.3995" aria-label="Find a place, a site by ID, or coordinates" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qSug"><div id="qSug" class="qsug" role="listbox" hidden></div></div>
+  <p class="hnote">Type a place name (village, town, township, river, mountain), a site ID (S0073, RE0045), or coordinates (25.6388, 98.3995 or 25°38′20″N 98°23′58″E), then pick a suggestion or press Enter. Places and coordinates drop a pin you can drag to adjust. Place names: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0).</p>
   <h2>Mines by first year in the record</h2>
   <div class="hist" id="hist"></div>
   <div class="hlab" id="hlab"></div>
@@ -446,7 +453,7 @@ function select(id,fly){
  det.innerHTML=`<button class="x" aria-label="Close details">×</button>${body}${links(p)}`;det.classList.add("on");
 }
 det.onclick=e=>{
- if(e.target.closest(".x")){det.classList.remove("on");pinLayer.clearLayers();if(st.sel)markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null;return}
+ if(e.target.closest(".x")){det.classList.remove("on");clearPin();if(st.sel)markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null;return}
  const g=e.target.closest("[data-go]");if(g){e.preventDefault();select(g.dataset.go,true);return}
  const c=e.target.closest("[data-copy]");if(c){navigator.clipboard?.writeText(c.dataset.copy).then(()=>c.textContent="Copied",()=>c.textContent=c.dataset.copy)}
 };
@@ -473,29 +480,88 @@ function parseCoord(raw){
  return [lat,lon]}
 const pinLayer=L.layerGroup().addTo(map);
 const PIN=L.divIcon({className:"cpin",html:'<svg width="26" height="38" viewBox="0 0 26 38" aria-hidden="true"><path d="M13 1C6.4 1 1 6.3 1 12.9 1 22 13 37 13 37s12-15 12-24.1C25 6.3 19.6 1 13 1z" fill="#ffd23f" stroke="#1b1b1b" stroke-width="1.6"/><circle cx="13" cy="13" r="4.4" fill="#1b1b1b"/></svg>',iconSize:[26,38],iconAnchor:[13,37],tooltipAnchor:[12,-24]});
-/* The pin can be dragged to correct a coarse point (an Earth Index tile centre, say) against the imagery; the panel follows it. */
-function pinPanel(la,lo){
- const ll=`${fmt(la)}, ${fmt(lo)}`,n=nearestSite(la,lo); /* nearestSite only looks within ~20 km */
+/* The pin can be dragged to correct a coarse point (an Earth Index tile centre, say) against the imagery; the panel follows it.
+   `place` (from the place-name index) adds its name, type and other names to the panel; after a drag the panel is a plain dropped pin. */
+function pinPanel(la,lo,place){
+ const ll=`${fmt(la)}, ${fmt(lo)}`,n0=nearestSite(la,lo),n=n0&&n0.d<=20?n0:null; /* nearestSite narrows by latitude only, so cap the distance here */
  const nRow=n?`<tr><td>Nearest known site</td><td><a href="#" data-go="${n.id}">${n.id}</a> (${byId[n.id].k==="s"?"Stimson":"Myanmar Witness"}), ${n.d<1?Math.round(n.d*1000)+" m":n.d.toFixed(1)+" km"} away</td></tr>`:`<tr><td>Nearest known site</td><td>None within about 20 km</td></tr>`;
- det.innerHTML=`<button class="x" aria-label="Close details">×</button><div class="small" style="color:#ffd23f">📍 Dropped pin</div><h3>${ll}</h3>
-  <table><tr><td>Latitude</td><td>${fmt(la)}° ${la<0?"S":"N"}</td></tr><tr><td>Longitude</td><td>${fmt(lo)}° ${lo<0?"W":"E"}</td></tr>${nRow}${usgsRow({la,lo})}</table>
-  <div class="small">Drag the pin to adjust it. Close this panel or clear the search box to remove it.</div>${links({la,lo})}`;det.classList.add("on")}
-function goCoord(la,lo){
+ const pl=place?plInfo(place):null;
+ const head=pl?`<div class="small" style="color:#ffd23f">📍 ${esc(pl.type)}</div><h3>${esc(pl.name)}</h3>`:`<div class="small" style="color:#ffd23f">📍 Dropped pin</div><h3>${ll}</h3>`;
+ const plRows=pl?`${pl.where?`<tr><td>Location</td><td>${esc(pl.where)}</td></tr>`:""}${pl.alts.length?`<tr><td>Other names</td><td>${esc(pl.alts.slice(0,12).join(", "))}${pl.alts.length>12?" …":""}</td></tr>`:""}<tr><td>Coordinates</td><td>${ll}</td></tr>`
+  :`<tr><td>Latitude</td><td>${fmt(la)}° ${la<0?"S":"N"}</td></tr><tr><td>Longitude</td><td>${fmt(lo)}° ${lo<0?"W":"E"}</td></tr>`;
+ det.innerHTML=`<button class="x" aria-label="Close details">×</button>${head}
+  <table>${plRows}${nRow}${usgsRow({la,lo})}</table>
+  <div class="small">${pl?'Place from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0); its point may be off by a few hundred metres. ':""}Drag the pin to adjust it. Close this panel or clear the search box to remove it.</div>${links({la,lo})}`;det.classList.add("on")}
+function goCoord(la,lo,place){
  if(st.sel&&markers.get(st.sel))markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null;
  const ll=`${fmt(la)}, ${fmt(lo)}`;pinLayer.clearLayers();
- const m=L.marker([la,lo],{icon:PIN,draggable:true,autoPan:true,keyboard:false,title:"Drag to adjust"}).bindTooltip(ll,{permanent:true,direction:"right",className:"alab"}).addTo(pinLayer);
+ const m=L.marker([la,lo],{icon:PIN,draggable:true,autoPan:true,keyboard:false,title:"Drag to adjust"}).bindTooltip(place?esc(place[0]):ll,{permanent:true,direction:"right",className:"alab"}).addTo(pinLayer);
  m.on("drag",()=>{const p=m.getLatLng();m.setTooltipContent(`${fmt(p.lat)}, ${fmt(p.lng)}`)});
  m.on("dragend",()=>{const p=m.getLatLng().wrap();m.setLatLng(p);m.setTooltipContent(`${fmt(p.lat)}, ${fmt(p.lng)}`);pinPanel(p.lat,p.lng)});
- map.flyTo([la,lo],Math.max(map.getZoom(),15),{duration:1});
- pinPanel(la,lo);
+ map.flyTo([la,lo],place?plZoom(place):Math.max(map.getZoom(),15),{duration:1});
+ pinPanel(la,lo,place);
  if(innerWidth<820)scrollTo({top:0,behavior:"smooth"})}
-const qEl=document.getElementById("q"),Q_PH=qEl.placeholder;
-qEl.addEventListener("input",()=>{if(!qEl.value)pinLayer.clearLayers()}); /* the search box's clear (×) button also removes the pin */
-qEl.onkeydown=e=>{if(e.key!=="Enter")return;const raw=e.target.value.trim();if(!raw)return;let v=raw.toUpperCase();if(/^S\d+$/.test(v))v="S"+String(+v.slice(1)).padStart(4,"0");if(/^RE\d+$/.test(v))v="RE"+v.slice(2).padStart(4,"0");
- if(byId[v]){pinLayer.clearLayers();select(v,true);return}
- const c=/^(S|RE)\d+$/.test(v)?null:parseCoord(raw);if(c){goCoord(c[0],c[1]);return}
- e.target.value="";e.target.placeholder=/^(S|RE)\d+$/.test(v)?"No site "+v+". Try "+(Object.keys(byId).find(k=>k[0]==="S")||"S0073")+" or "+(Object.keys(byId).find(k=>k.startsWith("RE"))||"RE0045"):"Not a site ID or coordinates. Try 25.6388, 98.3995";setTimeout(()=>{if(!qEl.value)qEl.placeholder=Q_PH},6000)};
 
+/* ---------- place-name search (src/data/places.json, built from GeoNames by scripts/build_places.py; fetched on first use) ----------
+   Rows: [name, lat, lon, T-index, A-index|-1, W-index|-1, "alt|alt", rank]. Matching ignores case, accents, spaces and punctuation,
+   and a "loose" key also folds common romanisation variants of Burmese, Kachin and Shan names (Pangwa/Panwa/Banwa, Laiza/Lai Zar). */
+let PL=null,plLoading=null;
+const NONLATIN=/[\u1000-\u109f\uaa60-\uaa7f\u0e00-\u0e7f\u3400-\u9fff]/;
+const akey=s=>s.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const lkey=k=>k.replace(/ng/g,"n").replace(/hp|ph|bh|b/g,"p").replace(/hk|kh|gh|g/g,"k").replace(/ht|th|dh|d/g,"t").replace(/hs|sh/g,"s")
+ .replace(/([aeiou])r(?![aeiou])/g,"$1").replace(/oe$/,"o").replace(/(.)\1+/g,"$1");
+function plLoad(){if(PL||plLoading)return plLoading;
+ plLoading=fetch("src/data/places.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  const MS=new Set(d.A.map((a,i)=>/^(Kachin|Shan) State$/.test(a)?i:-1).filter(i=>i>=0));
+  d.k=d.p.map(p=>{const names=[p[0],...(p[6]?p[6].split("|"):[])];const ks=names.map(akey);
+   return {ks,ls:ks.map(lkey),raw:names.map(n=>NONLATIN.test(n)?n.replace(/\s+/g,""):""),bonus:p[7]*6+(MS.has(p[4])?3:0)}});
+  PL=d;return d}).catch(e=>{plLoading=null;console.warn("places.json",e);return null});return plLoading}
+function plInfo(p){return {name:p[0],type:PL.T[p[3]],where:[p[5]>=0?PL.W[p[5]]:"",p[4]>=0?PL.A[p[4]]:""].filter(Boolean).join(", "),alts:p[6]?p[6].split("|"):[]}}
+function plZoom(p){const t=PL.T[p[3]];return t==="State or region"?8:/District/.test(t)?10:t==="Township"?11:/Stream|river|Reserved forest|Mountains|Hills/.test(t)?13:14}
+function lev1(a,b){/* true when a and b differ by at most one edit */if(a===b)return true;const la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;
+ let i=0;while(i<la&&i<lb&&a[i]===b[i])i++;return la===lb?a.slice(i+1)===b.slice(i+1):la>lb?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1)}
+function plSearch(q,max=8){if(!PL)return[];const out=[];
+ if(NONLATIN.test(q)){const r=q.replace(/\s+/g,"");PL.k.forEach((k,i)=>{const j=k.raw.findIndex(x=>x&&x.includes(r));if(j>=0)out.push({i,s:(k.raw[j]===r?100:60)+k.bonus-(j?5:0),j})})}
+ else{const a=akey(q);if(a.length<2)return[];const l=lkey(a);
+  PL.k.forEach((k,i)=>{let best=0,bj=0;for(let j=0;j<k.ks.length;j++){const x=k.ks[j],y=k.ls[j];let sc=
+    x===a?100:x.startsWith(a)?80-Math.min(10,(x.length-a.length)/2):y===l?70:y.startsWith(l)?58:(a.length>=3&&x.includes(a))?40:(l.length>=4&&y.includes(l))?30:0;
+   if(sc&&j)sc-=5;if(sc>best){best=sc;bj=j}}
+   if(best)out.push({i,s:best+k.bonus,j:bj})});
+  if(out.length<3&&l.length>=5)PL.k.forEach((k,i)=>{if(out.some(o=>o.i===i))return;const j=k.ls.findIndex(y=>lev1(y,l));if(j>=0)out.push({i,s:22+k.bonus,j})})}
+ return out.sort((x,y)=>y.s-x.s||PL.p[x.i][0].localeCompare(PL.p[y.i][0])).slice(0,max)}
+
+const qEl=document.getElementById("q"),qSug=document.getElementById("qSug"),Q_PH=qEl.placeholder;let qItems=[],qOn=0;
+function siteIdOf(raw){let v=raw.trim().toUpperCase();if(/^S\d+$/.test(v))v="S"+String(+v.slice(1)).padStart(4,"0");if(/^RE\d+$/.test(v))v="RE"+v.slice(2).padStart(4,"0");return v}
+function qClose(){qSug.hidden=true;qEl.setAttribute("aria-expanded","false");qItems=[]}
+function qRender(note){
+ qSug.innerHTML=qItems.map((it,k)=>`<div role="option" id="qo${k}" data-k="${k}" class="${k===qOn?"on":""}" aria-selected="${k===qOn}">${it.html}</div>`).join("")+(note?`<div class="note">${note}</div>`:"");
+ const show=qItems.length||note;qSug.hidden=!show;qEl.setAttribute("aria-expanded",show?"true":"false");if(qItems.length)qEl.setAttribute("aria-activedescendant","qo"+qOn)}
+let qLast="";
+function qSuggest(){const raw=qEl.value.trim();qLast=raw;qItems=[];qOn=0;if(!raw){qClose();return}
+ const v=siteIdOf(raw);
+ if(byId[v])qItems.push({html:`<b>Site ${v}</b><small>${byId[v].k==="s"?"Stimson Center dataset":"Myanmar Witness / Mizzima"}</small>`,go:()=>{clearPin();select(v,true)}});
+ const c=/^(S|RE)\d+$/.test(v)?null:parseCoord(raw);
+ if(c)qItems.push({html:`<b>📍 Go to ${fmt(c[0])}, ${fmt(c[1])}</b><small>Coordinates</small>`,go:()=>goCoord(c[0],c[1])});
+ if(!c&&!/^(S|RE)\d+$/.test(v)){
+  if(!PL){qRender(plLoading?"Loading place names…":"");plLoad().then(()=>{if(PL&&qEl.value.trim()===raw)qSuggest()});return}
+  for(const r of plSearch(raw)){const p=PL.p[r.i],info=plInfo(p),alt=r.j?(p[6].split("|")[r.j-1]):"";
+   qItems.push({html:`<b>${esc(p[0])}</b>${alt?` <span style="color:var(--mute)">(${esc(alt)})</span>`:""}<small>${esc([info.type,info.where].filter(Boolean).join(" · "))}</small>`,go:()=>goCoord(p[1],p[2],p)})}}
+ qRender(qItems.length?"":(PL&&!/^(S|RE)\d+$/.test(v)?"No matching place. Try another spelling, a site ID or coordinates.":/^(S|RE)\d+$/.test(v)?"No site "+v+".":""))}
+function qPick(k){const it=qItems[k];if(!it)return;qClose();qEl.blur();it.go()}
+function clearPin(){pinLayer.clearLayers()}
+let qT=null;
+qEl.addEventListener("focus",()=>{plLoad();if(qEl.value.trim())qSuggest()});
+qEl.addEventListener("input",()=>{if(!qEl.value){clearPin();qClose();return}clearTimeout(qT);qT=setTimeout(qSuggest,90)}); /* the search box's clear (×) button also removes the pin */
+qEl.addEventListener("blur",()=>setTimeout(qClose,150));
+qSug.addEventListener("mousedown",e=>{const o=e.target.closest("[data-k]");if(o){e.preventDefault();qPick(+o.dataset.k)}});
+qEl.onkeydown=e=>{
+ if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(!qItems.length)return;e.preventDefault();qOn=(qOn+(e.key==="ArrowDown"?1:qItems.length-1))%qItems.length;qRender();document.getElementById("qo"+qOn)?.scrollIntoView({block:"nearest"});return}
+ if(e.key==="Escape"){qClose();return}
+ if(e.key!=="Enter")return;e.preventDefault();clearTimeout(qT);const raw=qEl.value.trim();if(!raw)return;
+ if(raw!==qLast||!qItems.length)qSuggest(); /* keep an arrow-key choice unless the text changed */
+ if(qItems.length){qPick(qOn);return}
+ if(!PL&&plLoading){plLoading.then(()=>{qSuggest();if(qItems.length)qPick(0)});return}
+ const v=siteIdOf(raw);qEl.value="";qClose();qEl.placeholder=/^(S|RE)\d+$/.test(v)?"No site "+v+". Try "+(Object.keys(byId).find(k=>k[0]==="S")||"S0073")+" or "+(Object.keys(byId).find(k=>k.startsWith("RE"))||"RE0045"):"Nothing found. Try Pangwa or 25.6388, 98.3995";setTimeout(()=>{if(!qEl.value)qEl.placeholder=Q_PH},6000)};
 /* ---------- USGS leach tank points (src/data/usgs_tanks.json, Burma only; loaded in the background) ---------- */
 const UC="#3ee6ff",UOP=[.95,.7,.45];let TK=null,usgsSel=null;const usgsLayer=L.layerGroup(),usgsMk=[];
 const kmc=(la,lo,la2,lo2)=>{const dy=(la2-la)*111.0,dx=(lo2-lo)*111.0*Math.cos(la*Math.PI/180);return Math.sqrt(dx*dx+dy*dy)};
