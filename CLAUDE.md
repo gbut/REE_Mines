@@ -51,6 +51,15 @@ The same box (now "Find a place, site or coordinates") suggests matches as you t
 - **Attribution:** the note under the box credits GeoNames (CC BY 4.0), © OpenStreetMap contributors (ODbL) and MIMU Place Codes, and each place panel lists the sources of that place. Keep both.
 - **Still missing:** small streams that no source names (the Changlong River near Pangwa), roads, and the ~7,600 MIMU villages without coordinates.
 
+## Place-name labels layer (added 23 Dec 2026, development only)
+
+"Place names from the search index" in Map Controls → Reference, off by default (Reset filters leaves it alone, like the other Reference layers). It loads `places.json` when switched on (or reuses it if the search already loaded it) and labels Kachin, Shan and the border strip only:
+- **By zoom:** from zoom 8, towns, township/district seats, state capitals and anything with rank 2+ (so the alias hubs Pangwa, Laiza, Chipwi, Kanpaiti, Mong La, Muse, Pianma); from 11, villages, hamlets, localities and OSM rivers; from 13, streams, lakes, reservoirs, wetlands, springs, waterfalls, peaks, hills, ridges, passes, caves, islands, airports, railway stations, ferry terminals, mines and dams, with the Burmese name as a second line under Latin names.
+- **Left out:** admin areas (their GeoNames points are arbitrary), abandoned and destroyed villages (undated), schools, hotels, hospitals, markets, bus stations, helipads, rest houses, places of worship, and GeoNames-only villages within 1 km of a MIMU/OSM village (mostly the same place in an older spelling). They all stay searchable.
+- **Drawing:** redrawn on each move/zoom: at most 300 labels in view, highest priority first (tier, then rank, then number of sources, near-site villages first), skipping any whose box would overlap one already placed. Labels sit in their own pane (z 450, above the site canvas); only the label text takes clicks, which open the place panel and fixed pin. The count shown beside the checkbox is the number drawn.
+- **Near-site villages:** populated places within 2 km of a Stimson or Myanmar Witness site (recomputed when the live sites arrive) get an amber-outlined tag. Amber text was tried first and looked too much like the site dots.
+- **Esri labels:** switching this layer on turns off "Place names & borders (Esri)" (the two use different spellings); switching it off turns Esri's back on if this layer turned them off.
+
 ## Visit stats (added 21 Dec 2026)
 
 GitHub Pages has no visitor stats, so `src/template.html` loads GoatCounter (cookie-free) in `<head>`. Stats: https://burma-ree.goatcounter.com (the owner's account; Claude can't sign in). Live and preview visits appear as separate paths (`/REE_Mines/` and `/REE_Mines/development/`). Keep the snippet when editing the head.

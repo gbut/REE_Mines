@@ -91,6 +91,16 @@ button,select,input{font-family:inherit}
 .cpin{background:none;border:0;cursor:grab}
 .cpin.fixed{cursor:default}
 .qwrap{position:relative}
+.leaflet-plabels-pane{pointer-events:none}
+.plab{background:none;border:0;pointer-events:none}
+.plab div{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:auto;cursor:pointer;font:600 12px/1.15 Archivo,sans-serif;color:#f4f7f6;text-shadow:0 0 2px #000,0 0 3px #000,0 0 4px #000}
+.plab div::before{content:"";position:absolute;left:-4px;top:4px;width:7px;height:7px;border-radius:50%;background:#e9eef0;border:1.5px solid #1b1b1b}
+.plab div span{display:block;font-weight:400;font-size:11px;opacity:.9}
+.plab div.t1{font-size:13.5px;font-weight:700}
+.plab div.t3{font-weight:500;font-style:italic;color:#d9ecff}
+.plab div.near b{background:rgba(10,18,17,.88);border:1.5px solid #ffcf5a;border-radius:4px;padding:0 4px;margin-left:6px;text-shadow:none}
+.plab div.near::before{background:#ffcf5a}
+.plab div b{font-weight:inherit;margin-left:7px}
 .qsug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:2000;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.5);max-height:360px;overflow:auto}
 .qsug div[role=option]{padding:7px 10px;cursor:pointer;border-bottom:1px solid var(--line);font-size:14px;line-height:1.3}
 .qsug div[role=option]:last-child{border-bottom:0}
@@ -179,6 +189,7 @@ code{font-size:12px;overflow-wrap:anywhere}
   <label class="lyr"><input type="checkbox" id="oAdmin" checked><span class="sw" style="background:none;border:2px solid #8dffa8"></span><span>Kachin &amp; Shan states; Yunnan, China</span><small>3</small></label>
   <label class="lyr"><input type="checkbox" id="oAreas" checked><span class="sw" style="background:var(--acc)"></span><span>Mining-area labels</span><small>8</small></label>
   <label class="lyr"><input type="checkbox" id="oLabels" checked><span class="sw" style="background:#fff"></span><span>Place names &amp; borders (Esri)</span><small></small></label>
+  <label class="lyr"><input type="checkbox" id="oPlaces"><span class="sw" style="background:#e9eef0;border:2px solid #1b1b1b"></span><span>Place names from the search index (off by default; <span style="border:1.5px solid #ffcf5a;border-radius:4px;padding:0 3px">outlined</span> = village within 2 km of a known site)</span><small id="cPl"></small></label>
   <h2>Find a place, site or coordinates</h2>
   <div class="qwrap"><input type="search" id="q" placeholder="Pangwa, S0073 or 25.6388, 98.3995" aria-label="Find a place, a site by ID, or coordinates" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qSug"><div id="qSug" class="qsug" role="listbox" hidden></div></div>
   <p class="hnote">Type a place name (village, town, township, river, mountain), a site ID (S0073, RE0045), or coordinates (25.6388, 98.3995 or 25°38′20″N 98°23′58″E), then pick a suggestion or press Enter. Coordinates drop a pin you can drag to adjust; places drop a fixed pin. Place names: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0), <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL) and <a href="https://themimu.info/place-codes" target="_blank" rel="noopener">MIMU Place Codes</a> (villages in Kachin and Shan).</p>
@@ -567,6 +578,52 @@ qEl.onkeydown=e=>{
  if(qItems.length){qPick(qOn);return}
  if(!PL&&plLoading){plLoading.then(()=>{qSuggest();if(qItems.length)qPick(0)});return}
  const v=siteIdOf(raw);qEl.value="";qClose();qEl.placeholder=/^(S|RE)\d+$/.test(v)?"No site "+v+". Try "+(Object.keys(byId).find(k=>k[0]==="S")||"S0073")+" or "+(Object.keys(byId).find(k=>k.startsWith("RE"))||"RE0045"):"Nothing found. Try Pangwa or 25.6388, 98.3995";setTimeout(()=>{if(!qEl.value)qEl.placeholder=Q_PH},6000)};
+/* ---------- place-name labels (Reference layer "Place names from the search index", off by default) ----------
+   Drawn from places.json, Kachin, Shan and the border strip only, by zoom: towns, township seats and the mining hubs from
+   zoom 8; villages and rivers from 11; streams, peaks, passes, lakes, stations from 13. GeoNames-only villages within
+   1 km of a MIMU/OSM village are skipped (mostly the same place in an older spelling); abandoned or destroyed villages,
+   schools, hotels, bus stations and the like are left out. At most 300 labels; bigger places win where labels collide.
+   Villages within 2 km of a Stimson or Myanmar Witness site get an amber-outlined tag (not amber text, which looked like the site dots). Clicking a label opens its place panel. */
+map.createPane("plabels").style.zIndex=450;
+const plLayer=L.layerGroup(),oPlaces=document.getElementById("oPlaces");let PLAB=null,plEsriOff=false,plNearN=-1;
+const PL_REGION=/^(Kachin State|Shan State|Yunnan, China|Burma–China border area|Border area|Outside Burma)$/;
+const PL_POP=/^(Village or town|Village|Town|City|Hamlet|Locality|Part of a town|Township seat|District seat|State or region capital|National capital|Villages|Farm village|Religious settlement)$/;
+const PL_T3=/^(Stream|Stream or river|Distributary|Intermittent stream|Anabranch|Section of stream|Canal|Canalised stream|Confluence|Lake|Lakes|Lake or pond|Reservoir|Wetland|Marsh|Swamp|Spring|Waterfall|Rapids|Mountain|Mountains|Hill|Hills|Peak|Ridge|Pass|Spur|Valley|Cliff|Plateau|Volcano|Cave|Island|Islands|Rock|Rocks|Airport|Airfield|Railway station|Ferry terminal|Mine|Dam)$/;
+function plabBuild(){const out=[],T=PL.T,A=PL.A,grid=new Map(),gk=(la,lo)=>Math.round(la*50)+":"+Math.round(lo*50);
+ PL.p.forEach((p,i)=>{const t=T[p[3]];if(PL_POP.test(t)&&(p[8]&6)){const k=gk(p[1],p[2]);(grid.get(k)||grid.set(k,[]).get(k)).push(p)}});
+ PL.p.forEach((p,i)=>{const t=T[p[3]],a=p[4]>=0?A[p[4]]:"",src=p[8]??1;
+  if(!PL_REGION.test(a)&&!(src&6))return;
+  let tier;
+  if(PL_POP.test(t)){tier=(p[7]>=2||/seat|capital|^Town$|^City$/.test(t))?1:2;
+   if(tier===2&&src===1){const cy=Math.round(p[1]*50),cx=Math.round(p[2]*50);let dup=false; /* a GeoNames-only village next to a MIMU/OSM one */
+    for(let dy=-1;dy<=1&&!dup;dy++)for(let dx=-1;dx<=1&&!dup;dx++)for(const q of grid.get((cy+dy)+":"+(cx+dx))||[])if(kmc(p[1],p[2],q[1],q[2])<1){dup=true;break}
+    if(dup)return}}
+  else if(t==="River")tier=2;else if(PL_T3.test(t))tier=3;else return;
+  const alts=p[6]?p[6].split("|"):[],my=NONLATIN.test(p[0])?"":(alts.find(x=>/[\u1000-\u109f]/.test(x))||"");
+  out.push({i,la:p[1],lo:p[2],name:p[0],my,tier,z:tier===1?8:tier===2?11:13,pri:(4-tier)*100+p[7]*10+((src&4)?3:0)+((src&2)?2:0)+((src&1)?1:0),pop:PL_POP.test(t),near:false})});
+ return out}
+function plabNear(){if(!PLAB||plNearN===ALL.length)return;plNearN=ALL.length;const g=new Map(),gk=(a,b)=>Math.round(a*40)+":"+Math.round(b*40);
+ for(const s of ALL)if(typeof s.la==="number"){const k=gk(s.la,s.lo);(g.get(k)||g.set(k,[]).get(k)).push(s)}
+ for(const l of PLAB){l.near=false;if(!l.pop)continue;const cy=Math.round(l.la*40),cx=Math.round(l.lo*40);
+  for(let dy=-1;dy<=1&&!l.near;dy++)for(let dx=-1;dx<=1&&!l.near;dx++)for(const s of g.get((cy+dy)+":"+(cx+dx))||[])if(kmc(l.la,l.lo,s.la,s.lo)<=2){l.near=true;break}}}
+function plabDraw(){plLayer.clearLayers();if(!PLAB||!map.hasLayer(plLayer))return;plabNear();
+ const z=map.getZoom(),b=map.getBounds().pad(.15),boxes=[],MAX=300;let n=0;
+ const cand=PLAB.filter(l=>l.z<=z&&b.contains([l.la,l.lo])).sort((x,y)=>(y.pri+(y.near?5:0))-(x.pri+(x.near?5:0)));
+ for(const l of cand){if(n>=MAX)break;const pt=map.latLngToContainerPoint([l.la,l.lo]),two=z>=13&&l.my;
+  const w=Math.min(220,(l.tier===1?7.6:6.6)*Math.max(l.name.length,two?l.my.length*.7:0)+14),h=two?28:16;
+  const bx=[pt.x-6,pt.y-4,pt.x+w,pt.y+h];
+  if(boxes.some(o=>bx[0]<o[2]&&bx[2]>o[0]&&bx[1]<o[3]&&bx[3]>o[1]))continue;boxes.push(bx);n++;
+  L.marker([l.la,l.lo],{pane:"plabels",keyboard:false,interactive:false,icon:L.divIcon({className:"plab",iconSize:[0,0],iconAnchor:[0,8],
+   html:`<div class="t${l.tier}${l.near?" near":""}" data-pl="${l.i}"><b>${esc(l.name)}</b>${two?`<span style="margin-left:7px">${esc(l.my)}</span>`:""}</div>`})}).addTo(plLayer)}
+ document.getElementById("cPl").textContent=n?n+" shown":""}
+map.getPane("plabels").addEventListener("click",e=>{const d=e.target.closest("[data-pl]");if(!d||!PL)return;L.DomEvent.stop(e);const p=PL.p[+d.dataset.pl];goCoord(p[1],p[2],p)});
+map.on("moveend zoomend",()=>{if(oPlaces.checked)plabDraw()});
+oPlaces.onchange=()=>{const lab=document.getElementById("oLabels");
+ if(oPlaces.checked){plLayer.addTo(map);document.getElementById("cPl").textContent="loading";
+  if(lab.checked){lab.checked=false;lab.onchange({target:lab});plEsriOff=true} /* two label sets with different spellings would clash */
+  plLoad().then(()=>{if(!PL){document.getElementById("cPl").textContent="unavailable";return}if(!PLAB)PLAB=plabBuild();plabDraw()})}
+ else{map.removeLayer(plLayer);document.getElementById("cPl").textContent="";if(plEsriOff&&!lab.checked){lab.checked=true;lab.onchange({target:lab})}plEsriOff=false}};
+
 /* ---------- USGS leach tank points (src/data/usgs_tanks.json, Burma only; loaded in the background) ---------- */
 const UC="#3ee6ff",UOP=[.95,.7,.45];let TK=null,usgsSel=null;const usgsLayer=L.layerGroup(),usgsMk=[];
 const kmc=(la,lo,la2,lo2)=>{const dy=(la2-la)*111.0,dx=(lo2-lo)*111.0*Math.cos(la*Math.PI/180);return Math.sqrt(dx*dx+dy*dy)};
