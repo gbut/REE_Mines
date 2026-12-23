@@ -90,6 +90,7 @@ button,select,input{font-family:inherit}
 .basemap select{min-height:36px;font-size:14px;padding:5px 8px;width:auto}
 .leaflet-container{font:13px Archivo,sans-serif}
 .cpin{background:none;border:0}
+.leaflet-container.pinmode,.leaflet-container.pinmode.leaflet-grab{cursor:crosshair}
 .leaflet-tooltip.alab{background:rgba(15,28,27,.85);color:var(--ink);border:1px solid var(--acc);font:600 12px Archivo Narrow;box-shadow:none}
 .leaflet-tooltip.alab:before{display:none}
 .leaflet-tooltip.slab{background:none;border:0;box-shadow:none;color:#eafff0;font:800 15px Archivo,sans-serif;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #000;padding:0}
@@ -138,7 +139,7 @@ code{font-size:12px;overflow-wrap:anywhere}
 <body>
 <div id="dev-banner" style="position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:100000;
 background:#b45309;color:#fff;font:600 12px/1.3 system-ui,sans-serif;padding:6px 12px;border-radius:6px;
-box-shadow:0 2px 8px rgba(0,0,0,.35)">DEVELOPMENT version (691a5b8) · not the live dashboard ·
+box-shadow:0 2px 8px rgba(0,0,0,.35)">DEVELOPMENT version (b9ffc4c) · not the live dashboard ·
 <a href="https://gbut.github.io/REE_Mines/" style="color:#fff;text-decoration:underline">open live site</a>
 <button onclick="this.parentNode.remove()" aria-label="Hide" style="margin-left:8px;background:none;border:0;color:#fff;cursor:pointer;font:inherit">✕</button></div>
 
@@ -809,7 +810,7 @@ const styleOf=(p,hi)=>p.k==="s"
  ?{renderer:canvas,radius:hi?9:5,color:hi?"#fff":"#1a0d05",weight:hi?3:1,fillColor:HEX[p.src],fillOpacity:.95}
  :{renderer:canvas,radius:hi?12:Math.max(5,Math.min(11,4+Math.sqrt(p.pits)*1.3)),color:hi?"#fff":MWC,weight:hi?3.5:2.2,fill:true,fillColor:MWC,fillOpacity:hi?.35:.08};
 function buildMarkers(){for(const m of markers.values())map.removeLayer(m);markers.clear();
- for(const p of ALL){const m=L.circleMarker([p.la,p.lo],styleOf(p,false));
+ for(const p of ALL){const m=L.circleMarker([p.la,p.lo],{...styleOf(p,false),bubblingMouseEvents:false}); /* site clicks open the card and don't reach the map (which would move a dropped pin) */
   m.bindTooltip(p.id+(p.y?" · "+p.y:""),{direction:"top",offset:[0,-6]});
   m.on("click",()=>select(p.id,false));markers.set(p.id,m)}}
 buildMarkers();
@@ -917,8 +918,9 @@ function select(id,fly){
  det.innerHTML=`<button class="x" aria-label="Close details">×</button>${body}${links(p)}`;det.classList.add("on");
 }
 det.onclick=e=>{
- if(e.target.closest(".x")){det.classList.remove("on");pinLayer.clearLayers();if(st.sel)markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null;return}
+ if(e.target.closest(".x")){det.classList.remove("on");clearPin();if(st.sel)markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null;return}
  const g=e.target.closest("[data-go]");if(g){e.preventDefault();select(g.dataset.go,true);return}
+ if(e.target.closest("[data-pinback]")&&pinOrig){goCoord(pinOrig[0],pinOrig[1],true);map.panTo(pinOrig);return}
  const c=e.target.closest("[data-copy]");if(c){navigator.clipboard?.writeText(c.dataset.copy).then(()=>c.textContent="Copied",()=>c.textContent=c.dataset.copy)}
 };
 /* ---------- coordinate search: "25.6388, 98.3995", "25.6388N 98.3995E", "N25°38'20\" E98°23'58\"", or a Google Maps "@lat,lon" link ---------- */
@@ -944,21 +946,32 @@ function parseCoord(raw){
  return [lat,lon]}
 const pinLayer=L.layerGroup().addTo(map);
 const PIN=L.divIcon({className:"cpin",html:'<svg width="26" height="38" viewBox="0 0 26 38" aria-hidden="true"><path d="M13 1C6.4 1 1 6.3 1 12.9 1 22 13 37 13 37s12-15 12-24.1C25 6.3 19.6 1 13 1z" fill="#ffd23f" stroke="#1b1b1b" stroke-width="1.6"/><circle cx="13" cy="13" r="4.4" fill="#1b1b1b"/></svg>',iconSize:[26,38],iconAnchor:[13,37],tooltipAnchor:[12,-24]});
-function goCoord(la,lo){
+/* The pin: a coordinate search drops it; while it is shown, a click on the map moves it there (site and tank markers still open their own cards). */
+let pinOrig=null; /* the searched point, so the panel can show how far the pin was moved */
+function clearPin(){pinLayer.clearLayers();pinOrig=null;map.getContainer().classList.remove("pinmode")}
+const COMPASS=["N","NE","E","SE","S","SW","W","NW"];
+function moveText(la,lo){const [a,b]=pinOrig,dy=(la-a)*111.0,dx=(lo-b)*111.0*Math.cos(a*Math.PI/180),d=Math.sqrt(dx*dx+dy*dy)*1000;
+ if(d<1)return"";const dir=COMPASS[Math.round(((Math.atan2(dx,dy)*180/Math.PI)+360)%360/45)%8];
+ return `${d<1000?Math.round(d)+" m":(d/1000).toFixed(2)+" km"} ${dir}`}
+function goCoord(la,lo,moved){
  if(st.sel&&markers.get(st.sel))markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null;
- const ll=`${fmt(la)}, ${fmt(lo)}`;pinLayer.clearLayers();
+ if(!moved)pinOrig=[la,lo];
+ const ll=`${fmt(la)}, ${fmt(lo)}`;pinLayer.clearLayers();map.getContainer().classList.add("pinmode");
  L.marker([la,lo],{icon:PIN,keyboard:false,title:ll}).bindTooltip(ll,{permanent:true,direction:"right",className:"alab"}).addTo(pinLayer);
- map.flyTo([la,lo],Math.max(map.getZoom(),15),{duration:1});
+ if(!moved)map.flyTo([la,lo],Math.max(map.getZoom(),15),{duration:1});
  const n=nearestSite(la,lo); /* nearestSite only looks within ~20 km */
  const nRow=n?`<tr><td>Nearest known site</td><td><a href="#" data-go="${n.id}">${n.id}</a> (${byId[n.id].k==="s"?"Stimson":"Myanmar Witness"}), ${n.d<1?Math.round(n.d*1000)+" m":n.d.toFixed(1)+" km"} away</td></tr>`:`<tr><td>Nearest known site</td><td>None within about 20 km</td></tr>`;
- det.innerHTML=`<button class="x" aria-label="Close details">×</button><div class="small" style="color:#ffd23f">📍 Searched coordinates</div><h3>${ll}</h3>
-  <table><tr><td>Latitude</td><td>${fmt(la)}° ${la<0?"S":"N"}</td></tr><tr><td>Longitude</td><td>${fmt(lo)}° ${lo<0?"W":"E"}</td></tr>${nRow}${usgsRow({la,lo})}</table>
-  <div class="small">Close this panel or clear the search box to remove the pin.</div>${links({la,lo})}`;det.classList.add("on");
- if(innerWidth<820)scrollTo({top:0,behavior:"smooth"})}
+ const mv=moved?moveText(la,lo):"";
+ const mvRow=mv?`<tr><td>Searched point</td><td>${fmt(pinOrig[0])}, ${fmt(pinOrig[1])}<br>pin moved ${mv} <button class="btn" data-pinback style="min-height:0;padding:2px 8px;margin-top:4px">Back to searched point</button></td></tr>`:"";
+ det.innerHTML=`<button class="x" aria-label="Close details">×</button><div class="small" style="color:#ffd23f">📍 ${mv?"Adjusted pin":"Searched coordinates"}</div><h3>${ll}</h3>
+  <table><tr><td>Latitude</td><td>${fmt(la)}° ${la<0?"S":"N"}</td></tr><tr><td>Longitude</td><td>${fmt(lo)}° ${lo<0?"W":"E"}</td></tr>${mvRow}${nRow}${usgsRow({la,lo})}</table>
+  <div class="small">Click the map to move the pin. Close this panel or clear the search box to remove it.</div>${links({la,lo})}`;det.classList.add("on");
+ if(!moved&&innerWidth<820)scrollTo({top:0,behavior:"smooth"})}
+map.on("click",e=>{if(!pinOrig||!pinLayer.getLayers().length)return;const p=e.latlng.wrap();goCoord(p.lat,p.lng,true)});
 const qEl=document.getElementById("q"),Q_PH=qEl.placeholder;
-qEl.addEventListener("input",()=>{if(!qEl.value)pinLayer.clearLayers()}); /* the search box's clear (×) button also removes the pin */
+qEl.addEventListener("input",()=>{if(!qEl.value)clearPin()}); /* the search box's clear (×) button also removes the pin */
 qEl.onkeydown=e=>{if(e.key!=="Enter")return;const raw=e.target.value.trim();if(!raw)return;let v=raw.toUpperCase();if(/^S\d+$/.test(v))v="S"+String(+v.slice(1)).padStart(4,"0");if(/^RE\d+$/.test(v))v="RE"+v.slice(2).padStart(4,"0");
- if(byId[v]){pinLayer.clearLayers();select(v,true);return}
+ if(byId[v]){clearPin();select(v,true);return}
  const c=/^(S|RE)\d+$/.test(v)?null:parseCoord(raw);if(c){goCoord(c[0],c[1]);return}
  e.target.value="";e.target.placeholder=/^(S|RE)\d+$/.test(v)?"No site "+v+". Try "+(Object.keys(byId).find(k=>k[0]==="S")||"S0073")+" or "+(Object.keys(byId).find(k=>k.startsWith("RE"))||"RE0045"):"Not a site ID or coordinates. Try 25.6388, 98.3995";setTimeout(()=>{if(!qEl.value)qEl.placeholder=Q_PH},6000)};
 
@@ -988,7 +1001,7 @@ function selTank(i){const t=TK.t[i];
  <tr><td>Source</td><td>${esc(TK.authors)} (2025), USGS data release, <a href="${TK.doi}" target="_blank" rel="noopener">doi:10.5066/P1BSFNQ2</a>. Public domain (CC0).</td></tr></table>${links({la:t[0],lo:t[1]})}`;det.classList.add("on")}
 det.addEventListener("click",e=>{if(e.target.closest(".x")||e.target.closest("[data-go]"))unselTank()});
 fetch("src/data/usgs_tanks.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{TK=d;
- d.t.forEach((t,i)=>{usgsMk[i]=L.circleMarker([t[0],t[1]],{renderer:canvas,radius:3,color:"#062a30",weight:.6,fillColor:UC,fillOpacity:UOP[t[2]]}).on("click",()=>selTank(i)).addTo(usgsLayer)});
+ d.t.forEach((t,i)=>{usgsMk[i]=L.circleMarker([t[0],t[1]],{renderer:canvas,bubblingMouseEvents:false,radius:3,color:"#062a30",weight:.6,fillColor:UC,fillOpacity:UOP[t[2]]}).on("click",()=>selTank(i)).addTo(usgsLayer)});
  document.getElementById("cU").textContent=d.t.length.toLocaleString()}).catch(()=>{document.getElementById("cU").textContent="unavailable"});
 
 /* ---------- social posts (src/data/social_posts.json; found by Claude; loaded in the background) ---------- */
