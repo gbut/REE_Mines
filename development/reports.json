@@ -459,5 +459,14 @@
     "label": "Possible new clearing (Nov 2026, unconfirmed)"
    }
   ]
+ },
+ {
+  "type": "News",
+  "org": "The Nation (Thailand)",
+  "date": "2026-11-27",
+  "title": "Thailand, Myanmar agree to develop three-year plan to tackle toxic river pollution",
+  "url": "https://www.nationthailand.com/news/40073995",
+  "note": "The first Thai-Myanmar joint working group on Kok and Sai river contamination from Shan State mines agreed a three-year action plan and joint water sampling, with first samples due around the turn of the year.",
+  "added": "2026-12-23"
  }
 ]
