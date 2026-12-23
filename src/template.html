@@ -181,7 +181,7 @@ code{font-size:12px;overflow-wrap:anywhere}
   <label class="lyr"><input type="checkbox" id="oLabels" checked><span class="sw" style="background:#fff"></span><span>Place names &amp; borders (Esri)</span><small></small></label>
   <h2>Find a place, site or coordinates</h2>
   <div class="qwrap"><input type="search" id="q" placeholder="Pangwa, S0073 or 25.6388, 98.3995" aria-label="Find a place, a site by ID, or coordinates" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qSug"><div id="qSug" class="qsug" role="listbox" hidden></div></div>
-  <p class="hnote">Type a place name (village, town, township, river, mountain), a site ID (S0073, RE0045), or coordinates (25.6388, 98.3995 or 25°38′20″N 98°23′58″E), then pick a suggestion or press Enter. Coordinates drop a pin you can drag to adjust; places drop a fixed pin. Place names: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0).</p>
+  <p class="hnote">Type a place name (village, town, township, river, mountain), a site ID (S0073, RE0045), or coordinates (25.6388, 98.3995 or 25°38′20″N 98°23′58″E), then pick a suggestion or press Enter. Coordinates drop a pin you can drag to adjust; places drop a fixed pin. Place names: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0), <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL) and <a href="https://themimu.info/place-codes" target="_blank" rel="noopener">MIMU Place Codes</a> (villages in Kachin and Shan).</p>
   <h2>Mines by first year in the record</h2>
   <div class="hist" id="hist"></div>
   <div class="hlab" id="hlab"></div>
@@ -493,7 +493,7 @@ function pinPanel(la,lo,place){
   :`<tr><td>Latitude</td><td>${fmt(la)}° ${la<0?"S":"N"}</td></tr><tr><td>Longitude</td><td>${fmt(lo)}° ${lo<0?"W":"E"}</td></tr>`;
  det.innerHTML=`<button class="x" aria-label="Close details">×</button>${head}
   <table>${plRows}${nRow}${usgsRow({la,lo})}</table>
-  <div class="small">${pl?'Place from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0); its point may be off by a few hundred metres. ':"Drag the pin to adjust it. "}Close this panel or clear the search box to remove it.</div>${links({la,lo})}`;det.classList.add("on")}
+  <div class="small">${pl?`Source: ${pl.src}. Place points may be off by a few hundred metres. `:"Drag the pin to adjust it. "}Close this panel or clear the search box to remove it.</div>${links({la,lo})}`;det.classList.add("on")}
 function goCoord(la,lo,place){
  if(st.sel&&markers.get(st.sel))markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null;
  const ll=`${fmt(la)}, ${fmt(lo)}`;pinLayer.clearLayers();
@@ -518,8 +518,11 @@ function plLoad(){if(PL||plLoading)return plLoading;
   d.k=d.p.map(p=>{const names=[p[0],...(p[6]?p[6].split("|"):[])];const ks=names.map(akey);
    return {ks,ls:ks.map(lkey),raw:names.map(n=>NONLATIN.test(n)?n.replace(/\s+/g,""):""),bonus:p[7]*6+(MS.has(p[4])?3:0)}});
   PL=d;return d}).catch(e=>{plLoading=null;console.warn("places.json",e);return null});return plLoading}
-function plInfo(p){return {name:p[0],type:PL.T[p[3]],where:[p[5]>=0?PL.W[p[5]]:"",p[4]>=0?PL.A[p[4]]:""].filter(Boolean).join(", "),alts:p[6]?p[6].split("|"):[]}}
-function plZoom(p){const t=PL.T[p[3]];return t==="State or region"?8:/District/.test(t)?10:t==="Township"?11:/Stream|river|Reserved forest|Mountains|Hills/.test(t)?13:14}
+const PL_SRC=[["GeoNames","https://www.geonames.org/","CC BY 4.0"],["© OpenStreetMap contributors","https://www.openstreetmap.org/copyright","ODbL"],["MIMU Place Codes","https://themimu.info/place-codes",""]];
+function plInfo(p){const m=p[8]==null?1:p[8]; /* sources bit mask: 1 GeoNames, 2 OpenStreetMap, 4 MIMU */
+ return {name:p[0],type:PL.T[p[3]],where:[p[5]>=0?PL.W[p[5]]:"",p[4]>=0?PL.A[p[4]]:""].filter(Boolean).join(", "),alts:p[6]?p[6].split("|"):[],
+  src:PL_SRC.filter((x,i)=>m&(1<<i)).map(([n,u,l])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>${l?" ("+l+")":""}`).join(", ")}}
+function plZoom(p){const t=PL.T[p[3]];return t==="State or region"?8:/District/.test(t)?10:t==="Township"?11:/^(City|National capital)$/.test(t)?12:/Stream|[Rr]iver|Canal|Lake|Reservoir|Wetland|Reserved forest|Mountains|Hills|^Town$/.test(t)?13:14}
 function lev1(a,b){/* true when a and b differ by at most one edit */if(a===b)return true;const la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;
  let i=0;while(i<la&&i<lb&&a[i]===b[i])i++;return la===lb?a.slice(i+1)===b.slice(i+1):la>lb?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1)}
 function plSearch(q,max=8){if(!PL)return[];const out=[];
