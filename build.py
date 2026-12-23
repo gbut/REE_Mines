@@ -7,7 +7,6 @@ Usage:  python3 build.py           # writes index.html
 Inputs (all relative to the repository root):
   src/template.html               page markup, styles and script, with placeholders
   src/data/sites_snapshot.json    saved copy of the Stimson + Myanmar Witness sites and the Myanmar outline
-  src/data/admin1.json            Kachin, Shan, Yunnan and Tibet boundaries (Natural Earth 10m admin-1)
   src/data/archive_snapshot.json  saved copy of the manually collected archive (Articles and Reports section)
   src/data/snapshot.json          the date the saved copies were taken
   reports.json                    the Reports list (also fetched live by the page)
@@ -32,7 +31,6 @@ def build():
     snap = json.loads(read("src/data/snapshot.json"))
     parts = {
         "/*DATA*/null": embed(read("src/data/sites_snapshot.json")),
-        "/*ADMIN*/null": embed(read("src/data/admin1.json")),
         "/*ARCHIVE*/null": embed(read("src/data/archive_snapshot.json")),
         "/*REPORTS*/null": embed(read("reports.json")),
         "/*CHANGES*/null": embed(read("changes.json")),

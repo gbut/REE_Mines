@@ -19,7 +19,7 @@ This repository holds a single-page satellite-map dashboard of in-situ leach rar
 | `src/template.html` | The page's markup, styles and script. Make page changes here. |
 | `src/data/sites_snapshot.json` | Saved copy of the Stimson and Myanmar Witness sites, plus the Myanmar outline (compact coded format; see below). |
 | `src/data/archive_snapshot.json` | The only published copy of the manually collected archive: its "Articles and Reports" rows, `[date, title, source, author, notes, link]`. The archive sheet's Social Media rows must never be written here, or anywhere else in this public repository (Claude's own social media finds in `src/data/social_posts.json` are separate; see below). |
-| `src/data/admin1.json` | Kachin and Shan states, plus the bordering Chinese provinces Yunnan and Tibet/Xizang (Natural Earth 10m admin-1, rounded to 3 dp). |
+| `src/data/admin1.json` | Kachin and Shan states, Yunnan and Tibet/Xizang (Natural Earth 10m admin-1, rounded to 3 dp). On `development` the page no longer embeds or draws it (outlines come live from Esri); `scripts/build_places.py` still uses it, and `main` still draws it. |
 | `src/data/snapshot.json` | The date the saved copies were taken, plus `updated` (UTC time of the refresh run). Shown on the page in the viewer's time zone. |
 | `reports.json` | Claude's finds. Shown in the **Reports & Articles** tab, merged with the manually collected archive items, newest first, each tagged "✦ Found by Claude"; the tab can filter by origin. The header stat tile shows the total number of reports & articles and how many are new (published, or added by Claude, in the last 30 days). **Page text calls the manually collected archive items "manually collected"; it never names the manually collected archive.** (Until 15 Dec 2026 the page also never mentioned social media; the owner lifted that for Claude's own social media finds, which have their own tab.) The page fetches it live; a copy is also embedded at build time. |
 | `changes.json` | Stimson change log, written by `scripts/refresh_data.py`. The page fetches it live; a copy is also embedded at build time. |
@@ -59,7 +59,7 @@ The same box (now "Find a place, site or coordinates") suggests matches as you t
 - **Left out:** admin areas (their GeoNames points are arbitrary), abandoned and destroyed villages (undated), schools, hotels, hospitals, markets, bus stations, helipads, rest houses, places of worship, and GeoNames-only villages within 1 km of a MIMU/OSM village (mostly the same place in an older spelling). They all stay searchable.
 - **Drawing:** redrawn on each move/zoom: at most 300 labels in view, highest priority first (tier, then rank, then number of sources, near-site villages first), skipping any whose box would overlap one already placed. Labels sit in their own pane (z 450, above the site canvas); only the label text takes clicks, which open the place panel and fixed pin. The count shown beside the checkbox is the number drawn.
 - **Near-site villages:** populated places within 2 km of a Stimson or Myanmar Witness site (recomputed when the live sites arrive) get an amber-outlined tag. Amber text was tried first and looked too much like the site dots.
-- **Esri labels:** switching this layer on turns off "Place names & borders (Esri)" (the two use different spellings); switching it off turns Esri's back on if this layer turned them off.
+- **Esri labels:** switching this layer on turns off "Place names (Esri)" (the two use different spellings) and leaves "Borders (Esri)" alone; switching it off turns Esri's names back on if this layer turned them off.
 
 ## Visit stats (added 21 Dec 2026)
 
@@ -108,8 +108,9 @@ Try out dashboard changes on the `development` branch before they go live.
 ## Map styling (15 Dec 2026; live since 18 Dec 2026)
 
 - The Map Controls tab headings are "Data sources" and "Reference", styled like "Find a site" (`h2`).
-- Tibet/Xizang is filtered out of `admin1.json` in the template, so only Yunnan is drawn on the Chinese side. The file itself is unchanged, because the preview uses `main`'s data.
-- The Burma outline uses the same pink dashed style as Yunnan (`CN_STYLE`).
+- **Esri reference layers (22 Dec 2026, development only):** "Place names (Esri)" and "Borders (Esri)" are separate checkboxes. Esri's raster reference tiles have both in one image, so the page draws the vector tiles behind Esri's "Hybrid Reference Layer" (item `30d6b8271e1849cd9c3042060001f425`, no token) with MapLibre GL 5 and `@maplibre/maplibre-gl-leaflet`, in one map in the `esriref` pane (z 350, under the site dots). The style is fetched live and sorted by source layer (`ER_KIND`): "Boundary line" is borders; admin areas, towns and water are names; roads, railways and points of interest are dropped. It needs WebGL; if it can't load, the checkboxes say "unavailable".
+- **Kachin, Shan and Yunnan outlines (22 Dec 2026, development only):** fetched live from Esri's World Administrative Divisions (`ISO_CODE` MM11, MM17, CNYN). All three share one green outline and label style (owner's choice). Don't commit a copy: the data is under Esri's licence and this repository is public.
+- The Natural Earth outline of Burma is no longer drawn (owner's choice, 22 Dec 2026). Its geometry (`mm` in `sites_snapshot.json`) stays because the border flag is measured against it.
 
 ## Tried and abandoned: detecting new mines in Sentinel-2 imagery (11 Dec 2026)
 

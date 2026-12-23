@@ -91,7 +91,8 @@ button,select,input{font-family:inherit}
 .cpin{background:none;border:0;cursor:grab}
 .cpin.fixed{cursor:default}
 .qwrap{position:relative}
-.leaflet-plabels-pane{pointer-events:none}
+.leaflet-plabels-pane,.leaflet-esriref-pane{pointer-events:none}
+.leaflet-gl-layer{position:absolute;left:0;top:0}.leaflet-gl-layer canvas{position:absolute;left:0;top:0}
 .plab{background:none;border:0;pointer-events:none}
 .plab div{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:auto;cursor:pointer;font:600 12px/1.15 Archivo,sans-serif;color:#f4f7f6;text-shadow:0 0 2px #000,0 0 3px #000,0 0 4px #000}
 .plab div::before{content:"";position:absolute;left:-4px;top:4px;width:7px;height:7px;border-radius:50%;background:#e9eef0;border:1.5px solid #1b1b1b}
@@ -111,7 +112,6 @@ button,select,input{font-family:inherit}
 .leaflet-tooltip.alab{background:rgba(15,28,27,.85);color:var(--ink);border:1px solid var(--acc);font:600 12px Archivo Narrow;box-shadow:none}
 .leaflet-tooltip.alab:before{display:none}
 .leaflet-tooltip.slab{background:none;border:0;box-shadow:none;color:#eafff0;font:800 15px Archivo,sans-serif;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #000;padding:0}
-.leaflet-tooltip.slab.cn{color:#ffd3d8;font-weight:600;font-style:italic;font-size:14px}
 .leaflet-tooltip.slab:before{display:none}
 .arc{padding:10px 0;border-bottom:1px solid var(--line)}
 .arc a{font-weight:600;text-decoration:none}.arc a:hover{text-decoration:underline}
@@ -185,10 +185,10 @@ code{font-size:12px;overflow-wrap:anywhere}
   <div class="grp">U.S. Geological Survey: individual leach tanks marked on 2019–2025 imagery (data release, Sept 2025)</div>
   <div id="lyrU"></div>
   <h2>Reference</h2>
-  <label class="lyr"><input type="checkbox" id="oBorder" checked><span class="sw" style="background:none;border:2px dashed #ff9aa6"></span><span>Burma (Myanmar) outline (Natural Earth 1:10m)</span><small></small></label>
-  <label class="lyr"><input type="checkbox" id="oAdmin" checked><span class="sw" style="background:none;border:2px solid #8dffa8"></span><span>Kachin &amp; Shan states; Yunnan, China</span><small>3</small></label>
+  <label class="lyr"><input type="checkbox" id="oAdmin" checked><span class="sw" style="background:none;border:2px solid #8dffa8"></span><span>Kachin &amp; Shan states; Yunnan, China (Esri)</span><small id="cAdm"></small></label>
   <label class="lyr"><input type="checkbox" id="oAreas" checked><span class="sw" style="background:var(--acc)"></span><span>Mining-area labels</span><small>8</small></label>
-  <label class="lyr"><input type="checkbox" id="oLabels" checked><span class="sw" style="background:#fff"></span><span>Place names &amp; borders (Esri)</span><small></small></label>
+  <label class="lyr"><input type="checkbox" id="oLabels" checked><span class="sw" style="background:#fff"></span><span>Place names (Esri)</span><small id="cEN"></small></label>
+  <label class="lyr"><input type="checkbox" id="oEBorders" checked><span class="sw" style="background:none;border:2px solid #fff"></span><span>Borders (Esri)</span><small id="cEB"></small></label>
   <label class="lyr"><input type="checkbox" id="oPlaces"><span class="sw" style="background:#e9eef0;border:2px solid #1b1b1b"></span><span>Place names from the search index (off by default; <span style="border:1.5px solid #ffcf5a;border-radius:4px;padding:0 3px">outlined</span> = village within 2 km of a known site)</span><small id="cPl"></small></label>
   <h2>Find a place, site or coordinates</h2>
   <div class="qwrap"><input type="search" id="q" placeholder="Pangwa, S0073 or 25.6388, 98.3995" aria-label="Find a place, a site by ID, or coordinates" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qSug"><div id="qSug" class="qsug" role="listbox" hidden></div></div>
@@ -240,7 +240,6 @@ code{font-size:12px;overflow-wrap:anywhere}
 <script>
 {
 const D=/*DATA*/null;
-const ADM=/*ADMIN*/null;
 const ARC=/*ARCHIVE*/null;
 const SRC_COL=["var(--c0)","var(--c1)","var(--c2)","var(--c3)","var(--c4)"];
 const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -295,7 +294,7 @@ function parseCSV(s){const rows=[];let row=[],f="",q=false;for(let i=0;i<s.lengt
  if(f!==""||row.length){row.push(f);rows.push(row)}return rows}
 const timeout=(ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
 const getText=async u=>{const r=await fetch(u,{credentials:"omit",cache:"no-store",signal:timeout(20000)});if(!r.ok)throw Error("HTTP "+r.status);return r.text()};
-/* border distance against the Natural Earth outline */
+/* border distance against the Natural Earth outline (used only for the flag; the outline itself is no longer drawn) */
 const RINGS=(D.mm.type==="Polygon"?[D.mm.coordinates]:D.mm.coordinates).flat();
 function inPoly(lo,la){let inside=false;for(const ring of (D.mm.type==="Polygon"?[D.mm.coordinates]:D.mm.coordinates)){let c=false;const r=ring[0];
  for(let i=0,j=r.length-1;i<r.length;j=i++){const [xi,yi]=r[i],[xj,yj]=r[j];if(((yi>la)!==(yj>la))&&(lo<(xj-xi)*(la-yi)/(yj-yi)+xi))c=!c}
@@ -337,17 +336,40 @@ const BM={
  osm:L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"})
 };
 let curBM=BM.esri.addTo(map);
-const labels=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,pane:"overlayPane",opacity:.85}).addTo(map);
 document.getElementById("bm").onchange=e=>{map.removeLayer(curBM);curBM=BM[e.target.value].addTo(map);curBM.bringToBack()};
-const CN_STYLE={color:"#ff9aa6",weight:1.8,opacity:.9,dashArray:"7 5",fill:false};
-const border=L.geoJSON(D.mm,{style:CN_STYLE,interactive:false}).addTo(map);
-/* Tibet/Xizang is left off the map (owner's choice, 15 Dec 2026); admin1.json still holds it for main. */
-ADM.features=ADM.features.filter(f=>!/Tibet|Xizang/.test(f.properties.name));
-const admin=L.geoJSON(ADM,{interactive:false,style:f=>f.properties.c==="MM"
- ?{color:"#8dffa8",weight:2.2,opacity:.95,fillColor:"#8dffa8",fillOpacity:.04}
- :CN_STYLE}).addTo(map);
-const ADM_LAB={"Kachin State":[26.7,97.35],"Shan State":[21.25,97.75],"Yunnan Province":[24.6,101.3]};
-const adminLab=L.layerGroup(ADM.features.map(f=>{const n=f.properties.name;return L.circleMarker(ADM_LAB[n]||[f.properties.ly,f.properties.lx],{radius:0,opacity:0,interactive:false}).bindTooltip(f.properties.c==="CN"?n+", China":n,{permanent:true,direction:"center",className:"slab"+(f.properties.c==="CN"?" cn":"")})})).addTo(map);
+/* Esri reference layer: place names and borders as two switchable layers. Esri's raster reference tiles have both in one image, so this
+   uses the vector tiles behind Esri's "Hybrid Reference Layer" (no token), drawn by one MapLibre map under the site dots. Style layers are
+   sorted by source layer: "Boundary line" = borders; admin areas, towns and water = names; roads, railways and points of interest are dropped. */
+map.createPane("esriref").style.zIndex=350;
+const ESRI_STYLE="https://www.arcgis.com/sharing/rest/content/items/30d6b8271e1849cd9c3042060001f425/resources/styles/root.json";
+const ER_KIND=l=>{const s=l["source-layer"]||"";return s==="Boundary line"?"b":l.type==="symbol"&&/^(Admin[012] (area|point)|City |Continent|Neighborhood|Disputed label|Marine (area|waterbody)|Water (area|line|point))/.test(s)?"n":""};
+const erOn={n:true,b:true};let erLayer=null,erState="loading";
+const loadJS=(src,integrity)=>new Promise((ok,no)=>{const s=document.createElement("script");Object.assign(s,{src,integrity,crossOrigin:"anonymous",onload:ok,onerror:()=>no(Error("script "+src))});document.head.append(s)});
+const erNote=()=>{for(const [k,id] of [["n","cEN"],["b","cEB"]])document.getElementById(id).textContent=erState==="ready"||!erOn[k]?"":erState};
+function erApply(){erNote();if(!erLayer)return;const any=erOn.n||erOn.b;
+ if(!any){if(map.hasLayer(erLayer))map.removeLayer(erLayer);return}
+ for(const l of erLayer.options.style.layers)l.layout={...l.layout,visibility:erOn[ER_KIND(l)]?"visible":"none"};
+ if(!map.hasLayer(erLayer)){erLayer.addTo(map);return} /* a new MapLibre map starts from the style above */
+ const gl=erLayer.getMaplibreMap(),set=()=>{for(const l of erLayer.options.style.layers)if(gl.getLayer(l.id))gl.setLayoutProperty(l.id,"visibility",l.layout.visibility)};
+ if(gl.isStyleLoaded()||gl.getLayer(erLayer.options.style.layers[0].id))set();else gl.once("styledata",set)}
+(async()=>{try{
+ const [sty]=await Promise.all([getText(ESRI_STYLE).then(JSON.parse),
+  loadJS("https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js","sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF")]);
+ await loadJS("https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js","sha384-tXYNKOHx4T02jMP7YYCtBxPIv1B5gaA5mcVPBzqMp6d7VzWzxJgI2aWF/nJLrQdS");
+ for(const [k,s] of Object.entries(sty.sources))sty.sources[k]={type:"vector",tiles:[s.url.replace(/\/$/,"")+"/tile/{z}/{y}/{x}.pbf"],maxzoom:15};
+ sty.layers=sty.layers.filter(ER_KIND);
+ if(!["n","b"].every(k=>sty.layers.some(l=>ER_KIND(l)===k)))throw Error("Esri style layers renamed");
+ erLayer=L.maplibreGL({style:sty,pane:"esriref",attributionControl:{customAttribution:"Place names and borders: Esri, TomTom, Garmin, FAO, NOAA, USGS, © OpenStreetMap contributors, GIS User Community"}});
+ erState="ready";erApply()}
+ catch(e){console.warn("Esri reference layer:",e);erLayer=null;erState="unavailable";erNote()}})();
+
+/* Kachin, Shan and Yunnan outlines, loaded live from Esri's World Administrative Divisions (not copied into the repository: Esri licence).
+   All three share one style (owner's choice, 22 Dec 2026). */
+const ADM_URL="https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Administrative_Divisions/FeatureServer/0/query?where="+encodeURIComponent("ISO_CODE IN ('MM11','MM17','CNYN')")+"&outFields=NAME,ISO_CODE&outSR=4326&geometryPrecision=5&f=geojson";
+const admin=L.geoJSON(null,{interactive:false,attribution:"State and province outlines: Esri, Garmin",style:{color:"#8dffa8",weight:2.2,opacity:.95,fillColor:"#8dffa8",fillOpacity:.04}}).addTo(map);
+const adminLab=L.layerGroup([["Kachin State",26.7,97.35],["Shan State",21.25,97.75],["Yunnan Province, China",24.6,101.3]].map(([n,la,lo])=>L.circleMarker([la,lo],{radius:0,opacity:0,interactive:false}).bindTooltip(n,{permanent:true,direction:"center",className:"slab"}))).addTo(map);
+getText(ADM_URL).then(x=>{const g=JSON.parse(x);if(!g.features||g.features.length<3)throw Error("expected 3 outlines");admin.addData(g);admin.bringToBack();document.getElementById("cAdm").textContent=g.features.length})
+ .catch(e=>{console.warn("Esri outlines:",e);document.getElementById("cAdm").textContent="unavailable"});
 const canvas=L.canvas({padding:.5,tolerance:6});
 
 const areaLayer=L.layerGroup(AREAS.map((a,i)=>L.circleMarker(a.c,{radius:0,opacity:0}).bindTooltip(a.n,{permanent:true,direction:"right",className:"alab",offset:[10,0]}).on("click",()=>flyArea(i)))).addTo(map);
@@ -399,10 +421,10 @@ document.getElementById("mwOn").onchange=e=>{st.mw=e.target.checked?1:0;render()
 function layerCounts(){
  D.S.forEach((_,i)=>document.getElementById("cS"+i).textContent=S.filter(p=>p.src===i).length);
  document.getElementById("cM").textContent=M.length}
-document.getElementById("oBorder").onchange=e=>e.target.checked?border.addTo(map):map.removeLayer(border);
 document.getElementById("oAdmin").onchange=e=>{if(e.target.checked){admin.addTo(map);adminLab.addTo(map)}else{map.removeLayer(admin);map.removeLayer(adminLab)}};
 document.getElementById("oAreas").onchange=e=>e.target.checked?areaLayer.addTo(map):map.removeLayer(areaLayer);
-document.getElementById("oLabels").onchange=e=>e.target.checked?labels.addTo(map):map.removeLayer(labels);
+document.getElementById("oLabels").onchange=e=>{erOn.n=e.target.checked;erApply()};
+document.getElementById("oEBorders").onchange=e=>{erOn.b=e.target.checked;erApply()};
 
 /* ---------- histogram ---------- */
 let YMAX=2026;const YRS=[];const setYears=()=>{const prev=YMAX;YMAX=Math.max(2026,...ALL.map(p=>p.y||0));YRS.length=0;for(let y=2013;y<=YMAX;y++)YRS.push(y);
@@ -421,8 +443,8 @@ document.getElementById("hist").onclick=e=>{const c=e.target.closest(".col");if(
 const y0={value:2013,max:2026},y1={value:2026,max:2026};
 const syncY=()=>{if(+y0.value>+y1.value)y0.value=y1.value;st.y0=+y0.value;st.y1=+y1.value;render()};
 document.getElementById("reset").onclick=()=>{stopPlay();Object.assign(st,{src:[1,1,1,1,1],mw:0,y0:2013,y1:YMAX,unk:true,states:new Set(["Kachin","Shan"]),baOff:new Set(),sub:"",pits:1,nb:false,upd:"",yearOnly:null});
- document.querySelectorAll("aside input[type=checkbox]").forEach(c=>{c.checked=!(c.id==="nbOnly"||c.id==="mwOn")});
- border.addTo(map);admin.addTo(map);adminLab.addTo(map);areaLayer.addTo(map);labels.addTo(map);
+ document.querySelectorAll("aside input[type=checkbox]").forEach(c=>{if(c.id!=="oPlaces")c.checked=!(c.id==="nbOnly"||c.id==="mwOn"||(c.id==="oLabels"&&oPlaces.checked))});
+ admin.addTo(map);adminLab.addTo(map);areaLayer.addTo(map);erOn.n=!oPlaces.checked;erOn.b=true;erApply();
  y0.value=2013;y1.value=YMAX;syncY()};
 
 /* ---------- timeline play ---------- */
