@@ -91,7 +91,7 @@ button,select,input{font-family:inherit}
 .cpin{background:none;border:0;cursor:grab}
 .cpin.fixed{cursor:default}
 .qwrap{position:relative}
-.leaflet-plabels-pane,.leaflet-esriref-pane{pointer-events:none}
+.leaflet-plabels-pane,.leaflet-esriref-pane,.leaflet-adm-pane{pointer-events:none}.leaflet-adm-pane{transition:opacity .3s}
 .leaflet-gl-layer{position:absolute;left:0;top:0}.leaflet-gl-layer canvas{position:absolute;left:0;top:0}
 .plab{background:none;border:0;pointer-events:none}
 .plab div{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:auto;cursor:pointer;font:600 12px/1.15 Archivo,sans-serif;color:#f4f7f6;text-shadow:0 0 2px #000,0 0 3px #000,0 0 4px #000}
@@ -185,10 +185,10 @@ code{font-size:12px;overflow-wrap:anywhere}
   <div class="grp">U.S. Geological Survey: individual leach tanks marked on 2019–2025 imagery (data release, Sept 2025)</div>
   <div id="lyrU"></div>
   <h2>Reference</h2>
-  <label class="lyr"><input type="checkbox" id="oAdmin" checked><span class="sw" style="background:none;border:2px solid #8dffa8"></span><span>Kachin &amp; Shan states; Yunnan, China (Esri)</span><small id="cAdm"></small></label>
   <label class="lyr"><input type="checkbox" id="oAreas" checked><span class="sw" style="background:var(--acc)"></span><span>Mining-area labels</span><small>8</small></label>
-  <label class="lyr"><input type="checkbox" id="oLabels" checked><span class="sw" style="background:#fff"></span><span>Place names (Esri)</span><small id="cEN"></small></label>
   <label class="lyr"><input type="checkbox" id="oEBorders" checked><span class="sw" style="background:none;border:2px solid #fff"></span><span>Borders (Esri)</span><small id="cEB"></small></label>
+  <label class="lyr"><input type="checkbox" id="oAdmin" checked><span class="sw" style="background:none;border:2px solid #8dffa8"></span><span>Kachin &amp; Shan states; Yunnan, China (Esri)</span><small id="cAdm"></small></label>
+  <label class="lyr"><input type="checkbox" id="oLabels" checked><span class="sw" style="background:#fff"></span><span>Place names (Esri)</span><small id="cEN"></small></label>
   <label class="lyr"><input type="checkbox" id="oPlaces"><span class="sw" style="background:#e9eef0;border:2px solid #1b1b1b"></span><span>Place names from the search index (off by default; <span style="border:1.5px solid #ffcf5a;border-radius:4px;padding:0 3px">outlined</span> = village within 2 km of a known site)</span><small id="cPl"></small></label>
   <h2>Find a place, site or coordinates</h2>
   <div class="qwrap"><input type="search" id="q" placeholder="Pangwa, S0073 or 25.6388, 98.3995" aria-label="Find a place, a site by ID, or coordinates" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qSug"><div id="qSug" class="qsug" role="listbox" hidden></div></div>
@@ -364,11 +364,15 @@ function erApply(){erNote();if(!erLayer)return;const any=erOn.n||erOn.b;
  catch(e){console.warn("Esri reference layer:",e);erLayer=null;erState="unavailable";erNote()}})();
 
 /* Kachin, Shan and Yunnan outlines, loaded live from Esri's World Administrative Divisions (not copied into the repository: Esri licence).
-   All three share one style (owner's choice, 22 Dec 2026). */
+   All three share one style (owner's choice, 22 Dec 2026). The outlines are simplified, so they fade out from zoom 8 to 11, where they would
+   stray visibly from the finer "Borders (Esri)" line. They sit in their own SVG pane so the fade is a CSS transition; the labels stay. */
+const admPane=map.createPane("adm");admPane.style.zIndex=360;
+const admFade=z=>{admPane.style.opacity=Math.max(0,Math.min(1,(11-z)/3))};admFade(map.getZoom());
+map.on("zoomanim",e=>admFade(e.zoom));map.on("zoom zoomend",()=>admFade(map.getZoom()));
 const ADM_URL="https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Administrative_Divisions/FeatureServer/0/query?where="+encodeURIComponent("ISO_CODE IN ('MM11','MM17','CNYN')")+"&outFields=NAME,ISO_CODE&outSR=4326&geometryPrecision=5&f=geojson";
-const admin=L.geoJSON(null,{interactive:false,attribution:"State and province outlines: Esri, Garmin",style:{color:"#8dffa8",weight:2.2,opacity:.95,fillColor:"#8dffa8",fillOpacity:.04}}).addTo(map);
+const admin=L.geoJSON(null,{interactive:false,pane:"adm",renderer:L.svg({pane:"adm",padding:.5}),attribution:"State and province outlines: Esri, Garmin",style:{color:"#8dffa8",weight:2.2,opacity:.95,fillColor:"#8dffa8",fillOpacity:.04}}).addTo(map);
 const adminLab=L.layerGroup([["Kachin State",26.7,97.35],["Shan State",21.25,97.75],["Yunnan Province, China",24.6,101.3]].map(([n,la,lo])=>L.circleMarker([la,lo],{radius:0,opacity:0,interactive:false}).bindTooltip(n,{permanent:true,direction:"center",className:"slab"}))).addTo(map);
-getText(ADM_URL).then(x=>{const g=JSON.parse(x);if(!g.features||g.features.length<3)throw Error("expected 3 outlines");admin.addData(g);admin.bringToBack();document.getElementById("cAdm").textContent=g.features.length})
+getText(ADM_URL).then(x=>{const g=JSON.parse(x);if(!g.features||g.features.length<3)throw Error("expected 3 outlines");admin.addData(g);document.getElementById("cAdm").textContent=g.features.length})
  .catch(e=>{console.warn("Esri outlines:",e);document.getElementById("cAdm").textContent="unavailable"});
 const canvas=L.canvas({padding:.5,tolerance:6});
 
