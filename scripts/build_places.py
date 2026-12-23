@@ -18,7 +18,8 @@ dashboard's area); the rest of Burma is GeoNames only.
 Records for the same place from different sources are merged when they share a name (Latin spelling, a looser
 romanisation key, or the Burmese/Chinese spelling) and lie close together (populated places 4.5 km, water 15 km,
 others 2 km). MIMU villages without coordinates are placed only when exactly one OSM place with the same Burmese name
-lies within 25 km of the middle of their township. Extra names from src/data/place_aliases.json are added to
+lies within 25 km of the middle of their township. Places with only a Chinese name (OSM, on the Yunnan side) are given a pinyin name made with
+pypinyin (pip install pypinyin); the Chinese is kept as another name. Extra names from src/data/place_aliases.json are added to
 GeoNames features (by geonameid) or OSM features (by their exact OSM name, osm_name) before merging.
 
 Output (compact; see CLAUDE.md "Place-name search"):
@@ -91,7 +92,7 @@ def loosekey(k):  # same folding as the page's lkey()
 
 
 GENERIC_EN = re.compile(r"\b(village|town|township|district|city|hamlet)\b", re.I)
-GENERIC_MY = re.compile(r"(ကျေးရွာ|ရွာ|မြို့နယ်|မြို့|ခရိုင်)$")
+GENERIC_MY = re.compile(r"(ကျေးရွာ|ရွာ|မြို့နယ်|မြို့|ခရိုင်|镇|乡)$")  # Burmese village/town/township/district; Chinese town/township
 
 
 def skeleton(loose):
@@ -129,15 +130,26 @@ def allkeys(names):
     return set().union(*[keys(n) for n in names]) if names else set()
 
 
+def split_scripts(n):
+    """OSM names in the Wa and Kokang areas often hold a Burmese and a Chinese name in one field
+    ("ပန်ခမ်း 邦康"); split them so each can match its own script."""
+    if BURMESE.search(n) and HAN.search(n):
+        my = " ".join(re.findall(r"[\u1000-\u109f\uaa60-\uaa7f\ua9e0-\ua9ff][\u1000-\u109f\uaa60-\uaa7f\ua9e0-\ua9ff\u200b\u200c\s()]*", n)).strip()
+        zh = "".join(re.findall(r"[\u3400-\u9fff]+", n))
+        return [x for x in (my, zh) if x]
+    return [n]
+
+
 def split_names(*vals):
     out = []
     for v in vals:
         if v is None:
             continue
         for part in re.split(r"\s*/\s*", str(v).replace("\u200b", "").strip()):
-            part = part.strip()
-            if part and part.lower() not in ("none", "n/a", "na", "-") and part not in out:
-                out.append(part)
+            for part in split_scripts(part.strip()):
+                part = part.strip()
+                if part and part.lower() not in ("none", "n/a", "na", "-") and part not in out:
+                    out.append(part)
     return out
 
 
@@ -150,6 +162,27 @@ def keep_alt(a, name):
     if re.search(r"[^\x00-\u024f\u1e00-\u1eff ]", a):  # other scripts (Arabic, Cyrillic, ...): not useful here
         return False
     return asciikey(a) != asciikey(name)
+
+
+# Generic words that Chinese place-name pinyin writes as a separate word (GB/T 16159 style: 片马镇 -> Pianma Zhen)
+HAN_GENERIC = set("镇乡村寨街山岭峰坡梁河江溪沟湖塘桥站口坪洞湾")
+
+
+def pinyin_name(han):
+    """Pinyin for a Chinese place name: syllables joined, apostrophe before a vowel-initial syllable (Xi'an),
+    a trailing generic word (town, village, mountain, river...) split off and capitalised."""
+    from pypinyin import lazy_pinyin, Style
+    def word(chars):
+        out = ""
+        for syl in lazy_pinyin(chars, style=Style.NORMAL, v_to_u=True, errors="default"):
+            if out and syl[:1] in "aeo" and out[-1:].isalpha():
+                out += "'"
+            out += syl
+        return out[:1].upper() + out[1:]
+    han = han.strip()
+    if len(han) >= 3 and han[-1] in HAN_GENERIC and HAN.match(han[-2]):
+        return f"{word(han[:-1])} {word(han[-1])}"
+    return word(han)
 
 
 def km(a, b, c, d):
@@ -391,6 +424,11 @@ def finish(c):
     latin = [c["primary"][s] for s in (M, G, O) if s in c["primary"] and not NONLATIN.search(c["primary"][s])]
     latin += [n for n in c["names"] if not NONLATIN.search(n)]
     c["display"] = latin[0] if latin else c["names"][0]
+    han = [n for n in c["names"] if HAN.search(n) and not BURMESE.search(n)]
+    if not latin and han:
+        # no Latin name but a Chinese one (Yunnan side, and Wa/Kokang places named in Burmese and Chinese):
+        # show and search a pinyin name; the Chinese and Burmese stay among the other names
+        c["display"] = pinyin_name(han[0])
 
 
 def main():

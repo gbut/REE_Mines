@@ -599,7 +599,9 @@ function plabBuild(){const out=[],T=PL.T,A=PL.A,grid=new Map(),gk=(la,lo)=>Math.
     for(let dy=-1;dy<=1&&!dup;dy++)for(let dx=-1;dx<=1&&!dup;dx++)for(const q of grid.get((cy+dy)+":"+(cx+dx))||[])if(kmc(p[1],p[2],q[1],q[2])<1){dup=true;break}
     if(dup)return}}
   else if(t==="River")tier=2;else if(PL_T3.test(t))tier=3;else return;
-  const alts=p[6]?p[6].split("|"):[],my=NONLATIN.test(p[0])?"":(alts.find(x=>/[\u1000-\u109f]/.test(x))||"");
+  /* second line at zoom 13+: the Chinese name on the Yunnan side, otherwise the Burmese one (falling back to the other) */
+  const alts=p[6]?p[6].split("|"):[],bur=alts.find(x=>/[\u1000-\u109f]/.test(x))||"",han=alts.find(x=>/[\u3400-\u9fff]/.test(x)&&!/[\u1000-\u109f]/.test(x))||"",
+   my=NONLATIN.test(p[0])?"":(/Yunnan|China/.test(a)?(han||bur):(bur||han));
   out.push({i,la:p[1],lo:p[2],name:p[0],my,tier,z:tier===1?8:tier===2?11:13,pri:(4-tier)*100+p[7]*10+((src&4)?3:0)+((src&2)?2:0)+((src&1)?1:0),pop:PL_POP.test(t),near:false})});
  return out}
 function plabNear(){if(!PLAB||plNearN===ALL.length)return;plNearN=ALL.length;const g=new Map(),gk=(a,b)=>Math.round(a*40)+":"+Math.round(b*40);
@@ -610,7 +612,8 @@ function plabDraw(){plLayer.clearLayers();if(!PLAB||!map.hasLayer(plLayer))retur
  const z=map.getZoom(),b=map.getBounds().pad(.15),boxes=[],MAX=300;let n=0;
  const cand=PLAB.filter(l=>l.z<=z&&b.contains([l.la,l.lo])).sort((x,y)=>(y.pri+(y.near?5:0))-(x.pri+(x.near?5:0)));
  for(const l of cand){if(n>=MAX)break;const pt=map.latLngToContainerPoint([l.la,l.lo]),two=z>=13&&l.my;
-  const w=Math.min(220,(l.tier===1?7.6:6.6)*Math.max(l.name.length,two?l.my.length*.7:0)+14),h=two?28:16;
+  const w2=two?(/[\u3400-\u9fff]/.test(l.my)?12.5:4.8)*l.my.length:0, /* Chinese characters are full width; Burmese clusters are narrow */
+   w=Math.min(240,Math.max((l.tier===1?7.6:6.6)*l.name.length,w2)+14),h=two?28:16;
   const bx=[pt.x-6,pt.y-4,pt.x+w,pt.y+h];
   if(boxes.some(o=>bx[0]<o[2]&&bx[2]>o[0]&&bx[1]<o[3]&&bx[3]>o[1]))continue;boxes.push(bx);n++;
   L.marker([l.la,l.lo],{pane:"plabels",keyboard:false,interactive:false,icon:L.divIcon({className:"plab",iconSize:[0,0],iconAnchor:[0,8],
