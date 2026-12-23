@@ -88,7 +88,8 @@ button,select,input{font-family:inherit}
 .basemap{position:absolute;top:10px;right:10px;z-index:900;background:rgba(15,28,27,.92);border:1px solid var(--line);border-radius:8px;padding:6px}
 .basemap select{min-height:36px;font-size:14px;padding:5px 8px;width:auto}
 .leaflet-container{font:13px Archivo,sans-serif}
-.cpin{background:none;border:0}
+.cpin{background:none;border:0;cursor:grab}
+.cpin.leaflet-drag-target,.cpin:active{cursor:grabbing}
 .leaflet-tooltip.alab{background:rgba(15,28,27,.85);color:var(--ink);border:1px solid var(--acc);font:600 12px Archivo Narrow;box-shadow:none}
 .leaflet-tooltip.alab:before{display:none}
 .leaflet-tooltip.slab{background:none;border:0;box-shadow:none;color:#eafff0;font:800 15px Archivo,sans-serif;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #000;padding:0}
@@ -472,16 +473,21 @@ function parseCoord(raw){
  return [lat,lon]}
 const pinLayer=L.layerGroup().addTo(map);
 const PIN=L.divIcon({className:"cpin",html:'<svg width="26" height="38" viewBox="0 0 26 38" aria-hidden="true"><path d="M13 1C6.4 1 1 6.3 1 12.9 1 22 13 37 13 37s12-15 12-24.1C25 6.3 19.6 1 13 1z" fill="#ffd23f" stroke="#1b1b1b" stroke-width="1.6"/><circle cx="13" cy="13" r="4.4" fill="#1b1b1b"/></svg>',iconSize:[26,38],iconAnchor:[13,37],tooltipAnchor:[12,-24]});
+/* The pin can be dragged to correct a coarse point (an Earth Index tile centre, say) against the imagery; the panel follows it. */
+function pinPanel(la,lo){
+ const ll=`${fmt(la)}, ${fmt(lo)}`,n=nearestSite(la,lo); /* nearestSite only looks within ~20 km */
+ const nRow=n?`<tr><td>Nearest known site</td><td><a href="#" data-go="${n.id}">${n.id}</a> (${byId[n.id].k==="s"?"Stimson":"Myanmar Witness"}), ${n.d<1?Math.round(n.d*1000)+" m":n.d.toFixed(1)+" km"} away</td></tr>`:`<tr><td>Nearest known site</td><td>None within about 20 km</td></tr>`;
+ det.innerHTML=`<button class="x" aria-label="Close details">×</button><div class="small" style="color:#ffd23f">📍 Dropped pin</div><h3>${ll}</h3>
+  <table><tr><td>Latitude</td><td>${fmt(la)}° ${la<0?"S":"N"}</td></tr><tr><td>Longitude</td><td>${fmt(lo)}° ${lo<0?"W":"E"}</td></tr>${nRow}${usgsRow({la,lo})}</table>
+  <div class="small">Drag the pin to adjust it. Close this panel or clear the search box to remove it.</div>${links({la,lo})}`;det.classList.add("on")}
 function goCoord(la,lo){
  if(st.sel&&markers.get(st.sel))markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null;
  const ll=`${fmt(la)}, ${fmt(lo)}`;pinLayer.clearLayers();
- L.marker([la,lo],{icon:PIN,keyboard:false,title:ll}).bindTooltip(ll,{permanent:true,direction:"right",className:"alab"}).addTo(pinLayer);
+ const m=L.marker([la,lo],{icon:PIN,draggable:true,autoPan:true,keyboard:false,title:"Drag to adjust"}).bindTooltip(ll,{permanent:true,direction:"right",className:"alab"}).addTo(pinLayer);
+ m.on("drag",()=>{const p=m.getLatLng();m.setTooltipContent(`${fmt(p.lat)}, ${fmt(p.lng)}`)});
+ m.on("dragend",()=>{const p=m.getLatLng().wrap();m.setLatLng(p);m.setTooltipContent(`${fmt(p.lat)}, ${fmt(p.lng)}`);pinPanel(p.lat,p.lng)});
  map.flyTo([la,lo],Math.max(map.getZoom(),15),{duration:1});
- const n=nearestSite(la,lo); /* nearestSite only looks within ~20 km */
- const nRow=n?`<tr><td>Nearest known site</td><td><a href="#" data-go="${n.id}">${n.id}</a> (${byId[n.id].k==="s"?"Stimson":"Myanmar Witness"}), ${n.d<1?Math.round(n.d*1000)+" m":n.d.toFixed(1)+" km"} away</td></tr>`:`<tr><td>Nearest known site</td><td>None within about 20 km</td></tr>`;
- det.innerHTML=`<button class="x" aria-label="Close details">×</button><div class="small" style="color:#ffd23f">📍 Searched coordinates</div><h3>${ll}</h3>
-  <table><tr><td>Latitude</td><td>${fmt(la)}° ${la<0?"S":"N"}</td></tr><tr><td>Longitude</td><td>${fmt(lo)}° ${lo<0?"W":"E"}</td></tr>${nRow}${usgsRow({la,lo})}</table>
-  <div class="small">Close this panel or clear the search box to remove the pin.</div>${links({la,lo})}`;det.classList.add("on");
+ pinPanel(la,lo);
  if(innerWidth<820)scrollTo({top:0,behavior:"smooth"})}
 const qEl=document.getElementById("q"),Q_PH=qEl.placeholder;
 qEl.addEventListener("input",()=>{if(!qEl.value)pinLayer.clearLayers()}); /* the search box's clear (×) button also removes the pin */
