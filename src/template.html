@@ -372,7 +372,7 @@ const styleOf=(p,hi)=>p.k==="s"
  :{renderer:canvas,radius:hi?12:Math.max(5,Math.min(11,4+Math.sqrt(p.pits)*1.3)),color:hi?"#fff":MWC,weight:hi?3.5:2.2,fill:true,fillColor:MWC,fillOpacity:hi?.35:.08};
 function buildMarkers(){for(const m of markers.values())map.removeLayer(m);markers.clear();
  for(const p of ALL){const m=L.circleMarker([p.la,p.lo],styleOf(p,false));
-  m.bindTooltip(p.id+(p.y?" · "+p.y:""),{direction:"top",offset:[0,-6]});
+  m.bindTooltip(p.id,{direction:"top",offset:[0,-6]});
   m.on("click",()=>select(p.id,false));markers.set(p.id,m)}}
 buildMarkers();
 

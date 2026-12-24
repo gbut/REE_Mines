@@ -8,7 +8,7 @@ This repository holds a single-page satellite-map dashboard of in-situ leach rar
 
 ## Tabs and the dashboard manual
 
-- Since 18 Dec 2026 (live and development), the page has three tabs: **Map Controls** (called Layers until 18 Dec 2026, then briefly Map Layers), **Reports & Articles** and **Social posts**. The Filters, Areas and Data tabs were removed; the GeoJSON export buttons went with the Data tab. On 23 Dec 2026 (development only) the "Mines by first year in the record" histogram was removed too, with its Play timeline and Reset filters buttons, so the page has no year filter; a site's year still shows in its tooltip and details card.
+- Since 18 Dec 2026 (live and development), the page has three tabs: **Map Controls** (called Layers until 18 Dec 2026, then briefly Map Layers), **Reports & Articles** and **Social posts**. The Filters, Areas and Data tabs were removed; the GeoJSON export buttons went with the Data tab. On 23 Dec 2026 (development only) the "Mines by first year in the record" histogram was removed too, with its Play timeline and Reset filters buttons, so the page has no year filter; a site's year shows only in its details card (the hover tooltip is just the site ID, owner's choice).
 - The Areas and Data tab content now lives in the **Burma REE Dashboard manual** (a Claude doc, https://claude.ai/artifact/JFXvMoeSuNtfG2v22oaxxt). The `AREAS` array in `src/template.html` still drives the map's area labels and the Social posts area filter; when an area's text changes, update the manual too.
 
 ## Layout
