@@ -1,7 +1,7 @@
 {
- "date": "2026-12-20",
- "updated": "2026-12-20T19:23:45Z",
- "short": "20 Dec 2026",
- "long": "20 December 2026",
+ "date": "2026-12-23",
+ "updated": "2026-12-23T20:45:32Z",
+ "short": "23 Dec 2026",
+ "long": "23 December 2026",
  "note": "Date the saved copies in sites_snapshot.json and archive_snapshot.json were taken; 'updated' is the UTC time of that run."
 }
