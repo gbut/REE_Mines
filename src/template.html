@@ -23,6 +23,9 @@ header{padding:18px 20px 12px;border-bottom:1px solid var(--line)}
 h1{font:800 24px/1.1 Archivo,sans-serif;margin:0 0 6px;text-wrap:balance}
 .sub{color:var(--mute);font-size:13px;margin:0}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.kpi{display:block;align-self:start;min-width:0;margin:0;padding:0;border:0;border-radius:4px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.kpi[aria-disabled=true]{cursor:default}
+.kpi:not([aria-disabled=true]):hover>span{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .kpi b{display:block;font:800 clamp(20px,2.4vw,26px)/1 Archivo;color:var(--acc)}
 .kpi span{font-size:12px;color:var(--mute)}
 nav{display:flex;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
@@ -52,13 +55,8 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .upd .btn{flex:none;min-height:34px;padding:6px 10px;font-size:13px;white-space:nowrap}
 .upd .btn:disabled{opacity:.6;cursor:progress}
 #lastUpd b{color:var(--acc)}
-.btn.pri{background:var(--acc);color:#062421;border-color:var(--acc)}
-.hist{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:6px;border-bottom:1px solid var(--line)}
-.hist .col{flex:1;display:flex;flex-direction:column-reverse;height:100%;position:relative;cursor:pointer}
-.hist .col div{width:100%}
-.hist .col.off{opacity:.25}
-.hlab{display:flex;gap:3px;font-size:11px;color:var(--mute)}
-.hlab span{flex:1;text-align:center}
+.ver{font-size:13px}
+.ver a{color:var(--acc)}
 .hnote{font-size:12px;color:var(--mute);margin-top:6px}
 .card{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:var(--bg)}
 .card h3{margin:0 0 4px;font:600 16px/1.25 Archivo}
@@ -88,10 +86,30 @@ button,select,input{font-family:inherit}
 .basemap{position:absolute;top:10px;right:10px;z-index:900;background:rgba(15,28,27,.92);border:1px solid var(--line);border-radius:8px;padding:6px}
 .basemap select{min-height:36px;font-size:14px;padding:5px 8px;width:auto}
 .leaflet-container{font:13px Archivo,sans-serif}
+.cpin{background:none;border:0;cursor:grab}
+.cpin.fixed{cursor:default}
+.qwrap{position:relative}
+.leaflet-plabels-pane,.leaflet-esriref-pane,.leaflet-adm-pane{pointer-events:none}.leaflet-adm-pane{transition:opacity .3s}
+.leaflet-gl-layer{position:absolute;left:0;top:0}.leaflet-gl-layer canvas{position:absolute;left:0;top:0}
+.plab{background:none;border:0;pointer-events:none}
+.plab div{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:auto;cursor:pointer;font:600 12px/1.15 Archivo,sans-serif;color:#f4f7f6;text-shadow:0 0 2px #000,0 0 3px #000,0 0 4px #000}
+.plab div::before{content:"";position:absolute;left:-4px;top:4px;width:7px;height:7px;border-radius:50%;background:#e9eef0;border:1.5px solid #1b1b1b}
+.plab div span{display:block;font-weight:400;font-size:11px;opacity:.9}
+.plab div.t1{font-size:13.5px;font-weight:700}
+.plab div.t3{font-weight:500;font-style:italic;color:#d9ecff}
+.plab div.near b{background:rgba(10,18,17,.88);border:1.5px solid #ffcf5a;border-radius:4px;padding:0 4px;margin-left:6px;text-shadow:none}
+.plab div.near::before{background:#ffcf5a}
+.plab div b{font-weight:inherit;margin-left:7px}
+.qsug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:2000;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.5);max-height:360px;overflow:auto}
+.qsug div[role=option]{padding:7px 10px;cursor:pointer;border-bottom:1px solid var(--line);font-size:14px;line-height:1.3}
+.qsug div[role=option]:last-child{border-bottom:0}
+.qsug div[role=option].on,.qsug div[role=option]:hover{background:var(--panel)}
+.qsug small{display:block;color:var(--mute);font-size:12px}
+.qsug .note{padding:7px 10px;color:var(--mute);font-size:12.5px}
+.cpin.leaflet-drag-target,.cpin:active{cursor:grabbing}
 .leaflet-tooltip.alab{background:rgba(15,28,27,.85);color:var(--ink);border:1px solid var(--acc);font:600 12px Archivo Narrow;box-shadow:none}
 .leaflet-tooltip.alab:before{display:none}
 .leaflet-tooltip.slab{background:none;border:0;box-shadow:none;color:#eafff0;font:800 15px Archivo,sans-serif;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #000;padding:0}
-.leaflet-tooltip.slab.cn{color:#ffd3d8;font-weight:600;font-style:italic;font-size:14px}
 .leaflet-tooltip.slab:before{display:none}
 .arc{padding:10px 0;border-bottom:1px solid var(--line)}
 .arc a{font-weight:600;text-decoration:none}.arc a:hover{text-decoration:underline}
@@ -141,13 +159,15 @@ code{font-size:12px;overflow-wrap:anywhere}
   <div class="upd">
    <div aria-live="polite"><div id="lastUpd">Last update: loading…</div></div>
   </div>
+  <div class="ver">Dashboard version: {{VERSION}}</div>
+  <div class="ver">Contact: <a href="mailto:gregg@madnomad.com">Gregg Butensky</a></div>
   <p class="small" id="dstat" style="margin:6px 0 0">Loading the latest data…</p>
   <div class="kpis">
-   <div class="kpi"><b id="kAll">–</b><span>points shown</span></div>
-   <div class="kpi"><b id="kS">–</b><span>Stimson sites</span></div>
-   <div class="kpi"><b id="kM">–</b><span>Myanmar Witness sites</span></div>
-   <div class="kpi"><b id="kR">–</b><span>reports &amp; articles<br><span id="kRn">–</span> new</span></div>
-   <div class="kpi"><b id="kP">–</b><span>social posts<br><span id="kPn">–</span> new</span></div>
+   <button type="button" class="kpi" data-go="layers"><b id="kAll">–</b><span>points shown</span></button>
+   <button type="button" class="kpi" data-go="layers"><b id="kS">–</b><span>Stimson sites</span></button>
+   <button type="button" class="kpi" data-go="layers"><b id="kM">–</b><span>Myanmar Witness sites</span></button>
+   <button type="button" class="kpi" data-go="archive"><b id="kR">–</b><span>reports &amp; articles<br><span id="kRn">–</span> new</span></button>
+   <button type="button" class="kpi" data-go="social"><b id="kP">–</b><span>social posts<br><span id="kPn">–</span> new</span></button>
   </div>
  </header>
  <nav role="tablist">
@@ -165,17 +185,14 @@ code{font-size:12px;overflow-wrap:anywhere}
   <div class="grp">U.S. Geological Survey: individual leach tanks marked on 2019–2025 imagery (data release, Sept 2025)</div>
   <div id="lyrU"></div>
   <h2>Reference</h2>
-  <label class="lyr"><input type="checkbox" id="oBorder" checked><span class="sw" style="background:none;border:2px dashed #ff9aa6"></span><span>Burma (Myanmar) outline (Natural Earth 1:10m)</span><small></small></label>
-  <label class="lyr"><input type="checkbox" id="oAdmin" checked><span class="sw" style="background:none;border:2px solid #8dffa8"></span><span>Kachin &amp; Shan states; Yunnan, China</span><small>3</small></label>
   <label class="lyr"><input type="checkbox" id="oAreas" checked><span class="sw" style="background:var(--acc)"></span><span>Mining-area labels</span><small>8</small></label>
-  <label class="lyr"><input type="checkbox" id="oLabels" checked><span class="sw" style="background:#fff"></span><span>Place names &amp; borders (Esri)</span><small></small></label>
-  <h2>Find a site</h2>
-  <input type="search" id="q" placeholder="Site ID, e.g. S0073 or RE0045" aria-label="Find site by ID">
-  <h2>Mines by first year in the record</h2>
-  <div class="hist" id="hist"></div>
-  <div class="hlab" id="hlab"></div>
-  <p class="hnote">Stacked by layer colour. Stimson's “Year” and Myanmar Witness's “built before” year are both shown. Click a bar to filter to that single year; click again to clear.</p>
-  <div class="row" style="margin-top:10px"><button class="btn pri" id="play">▶ Play timeline</button><button class="btn" id="reset">Reset filters</button></div>
+  <label class="lyr"><input type="checkbox" id="oEBorders" checked><span class="sw" style="background:none;border:2px solid #fff"></span><span>Borders (Esri)</span><small id="cEB"></small></label>
+  <label class="lyr"><input type="checkbox" id="oAdmin" checked><span class="sw" style="background:none;border:2px solid #8dffa8"></span><span>Kachin &amp; Shan states; Yunnan, China (Esri)</span><small id="cAdm"></small></label>
+  <label class="lyr"><input type="checkbox" id="oLabels" checked><span class="sw" style="background:#fff"></span><span>Place names (Esri)</span><small id="cEN"></small></label>
+  <label class="lyr"><input type="checkbox" id="oPlaces"><span class="sw" style="background:#e9eef0;border:2px solid #1b1b1b"></span><span>Place names from the search index (off by default; <span style="border:1.5px solid #ffcf5a;border-radius:4px;padding:0 3px">outlined</span> = village within 2 km of a known site)</span><small id="cPl"></small></label>
+  <h2>Find a place, site or coordinates</h2>
+  <div class="qwrap"><input type="search" id="q" placeholder="Pangwa, S0073 or 25.6388, 98.3995" aria-label="Find a place, a site by ID, or coordinates" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qSug"><div id="qSug" class="qsug" role="listbox" hidden></div></div>
+  <p class="hnote">Type a place name (village, town, township, river, mountain), a site ID (S0073, RE0045), or coordinates (25.6388, 98.3995 or 25°38′20″N 98°23′58″E), then pick a suggestion or press Enter. Coordinates drop a pin you can drag to adjust; places drop a fixed pin. Place names: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0), <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL) and <a href="https://themimu.info/place-codes" target="_blank" rel="noopener">MIMU Place Codes</a> (villages in Kachin and Shan).</p>
  </section>
 
 
@@ -218,7 +235,6 @@ code{font-size:12px;overflow-wrap:anywhere}
 <script>
 {
 const D=/*DATA*/null;
-const ADM=/*ADMIN*/null;
 const ARC=/*ARCHIVE*/null;
 const SRC_COL=["var(--c0)","var(--c1)","var(--c2)","var(--c3)","var(--c4)"];
 const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -273,7 +289,7 @@ function parseCSV(s){const rows=[];let row=[],f="",q=false;for(let i=0;i<s.lengt
  if(f!==""||row.length){row.push(f);rows.push(row)}return rows}
 const timeout=(ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
 const getText=async u=>{const r=await fetch(u,{credentials:"omit",cache:"no-store",signal:timeout(20000)});if(!r.ok)throw Error("HTTP "+r.status);return r.text()};
-/* border distance against the Natural Earth outline */
+/* border distance against the Natural Earth outline (used only for the flag; the outline itself is no longer drawn) */
 const RINGS=(D.mm.type==="Polygon"?[D.mm.coordinates]:D.mm.coordinates).flat();
 function inPoly(lo,la){let inside=false;for(const ring of (D.mm.type==="Polygon"?[D.mm.coordinates]:D.mm.coordinates)){let c=false;const r=ring[0];
  for(let i=0,j=r.length-1;i<r.length;j=i++){const [xi,yi]=r[i],[xj,yj]=r[j];if(((yi>la)!==(yj>la))&&(lo<(xj-xi)*(la-yi)/(yj-yi)+xi))c=!c}
@@ -315,17 +331,44 @@ const BM={
  osm:L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"})
 };
 let curBM=BM.esri.addTo(map);
-const labels=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,pane:"overlayPane",opacity:.85}).addTo(map);
 document.getElementById("bm").onchange=e=>{map.removeLayer(curBM);curBM=BM[e.target.value].addTo(map);curBM.bringToBack()};
-const CN_STYLE={color:"#ff9aa6",weight:1.8,opacity:.9,dashArray:"7 5",fill:false};
-const border=L.geoJSON(D.mm,{style:CN_STYLE,interactive:false}).addTo(map);
-/* Tibet/Xizang is left off the map (owner's choice, 15 Dec 2026); admin1.json still holds it for main. */
-ADM.features=ADM.features.filter(f=>!/Tibet|Xizang/.test(f.properties.name));
-const admin=L.geoJSON(ADM,{interactive:false,style:f=>f.properties.c==="MM"
- ?{color:"#8dffa8",weight:2.2,opacity:.95,fillColor:"#8dffa8",fillOpacity:.04}
- :CN_STYLE}).addTo(map);
-const ADM_LAB={"Kachin State":[26.7,97.35],"Shan State":[21.25,97.75],"Yunnan Province":[24.6,101.3]};
-const adminLab=L.layerGroup(ADM.features.map(f=>{const n=f.properties.name;return L.circleMarker(ADM_LAB[n]||[f.properties.ly,f.properties.lx],{radius:0,opacity:0,interactive:false}).bindTooltip(f.properties.c==="CN"?n+", China":n,{permanent:true,direction:"center",className:"slab"+(f.properties.c==="CN"?" cn":"")})})).addTo(map);
+/* Esri reference layer: place names and borders as two switchable layers. Esri's raster reference tiles have both in one image, so this
+   uses the vector tiles behind Esri's "Hybrid Reference Layer" (no token), drawn by one MapLibre map under the site dots. Style layers are
+   sorted by source layer: "Boundary line" = borders; admin areas, towns and water = names; roads, railways and points of interest are dropped. */
+map.createPane("esriref").style.zIndex=350;
+const ESRI_STYLE="https://www.arcgis.com/sharing/rest/content/items/30d6b8271e1849cd9c3042060001f425/resources/styles/root.json";
+const ER_KIND=l=>{const s=l["source-layer"]||"";return s==="Boundary line"?"b":l.type==="symbol"&&/^(Admin[012] (area|point)|City |Continent|Neighborhood|Disputed label|Marine (area|waterbody)|Water (area|line|point))/.test(s)?"n":""};
+const erOn={n:true,b:true};let erLayer=null,erState="loading";
+const loadJS=(src,integrity)=>new Promise((ok,no)=>{const s=document.createElement("script");Object.assign(s,{src,integrity,crossOrigin:"anonymous",onload:ok,onerror:()=>no(Error("script "+src))});document.head.append(s)});
+const erNote=()=>{for(const [k,id] of [["n","cEN"],["b","cEB"]])document.getElementById(id).textContent=erState==="ready"||!erOn[k]?"":erState};
+function erApply(){erNote();if(!erLayer)return;const any=erOn.n||erOn.b;
+ if(!any){if(map.hasLayer(erLayer))map.removeLayer(erLayer);return}
+ for(const l of erLayer.options.style.layers)l.layout={...l.layout,visibility:erOn[ER_KIND(l)]?"visible":"none"};
+ if(!map.hasLayer(erLayer)){erLayer.addTo(map);return} /* a new MapLibre map starts from the style above */
+ const gl=erLayer.getMaplibreMap(),set=()=>{for(const l of erLayer.options.style.layers)if(gl.getLayer(l.id))gl.setLayoutProperty(l.id,"visibility",l.layout.visibility)};
+ if(gl.isStyleLoaded()||gl.getLayer(erLayer.options.style.layers[0].id))set();else gl.once("styledata",set)}
+(async()=>{try{
+ const [sty]=await Promise.all([getText(ESRI_STYLE).then(JSON.parse),
+  loadJS("https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js","sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF")]);
+ await loadJS("https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js","sha384-tXYNKOHx4T02jMP7YYCtBxPIv1B5gaA5mcVPBzqMp6d7VzWzxJgI2aWF/nJLrQdS");
+ for(const [k,s] of Object.entries(sty.sources))sty.sources[k]={type:"vector",tiles:[s.url.replace(/\/$/,"")+"/tile/{z}/{y}/{x}.pbf"],maxzoom:15};
+ sty.layers=sty.layers.filter(ER_KIND);
+ if(!["n","b"].every(k=>sty.layers.some(l=>ER_KIND(l)===k)))throw Error("Esri style layers renamed");
+ erLayer=L.maplibreGL({style:sty,pane:"esriref",attributionControl:{customAttribution:"Place names and borders: Esri, TomTom, Garmin, FAO, NOAA, USGS, © OpenStreetMap contributors, GIS User Community"}});
+ erState="ready";erApply()}
+ catch(e){console.warn("Esri reference layer:",e);erLayer=null;erState="unavailable";erNote()}})();
+
+/* Kachin, Shan and Yunnan outlines, loaded live from Esri's World Administrative Divisions (not copied into the repository: Esri licence).
+   All three share one style (owner's choice, 22 Dec 2026). The outlines are simplified, so they fade out from zoom 8 to 11, where they would
+   stray visibly from the finer "Borders (Esri)" line. They sit in their own SVG pane so the fade is a CSS transition; the labels stay. */
+const admPane=map.createPane("adm");admPane.style.zIndex=360;
+const admFade=z=>{admPane.style.opacity=Math.max(0,Math.min(1,(11-z)/3))};admFade(map.getZoom());
+map.on("zoomanim",e=>admFade(e.zoom));map.on("zoom zoomend",()=>admFade(map.getZoom()));
+const ADM_URL="https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Administrative_Divisions/FeatureServer/0/query?where="+encodeURIComponent("ISO_CODE IN ('MM11','MM17','CNYN')")+"&outFields=NAME,ISO_CODE&outSR=4326&geometryPrecision=5&f=geojson";
+const admin=L.geoJSON(null,{interactive:false,pane:"adm",renderer:L.svg({pane:"adm",padding:.5}),attribution:"State and province outlines: Esri, Garmin",style:{color:"#8dffa8",weight:2.2,opacity:.95,fillColor:"#8dffa8",fillOpacity:.04}}).addTo(map);
+const adminLab=L.layerGroup([["Kachin State",26.7,97.35],["Shan State",21.25,97.75],["Yunnan Province, China",24.6,101.3]].map(([n,la,lo])=>L.circleMarker([la,lo],{radius:0,opacity:0,interactive:false}).bindTooltip(n,{permanent:true,direction:"center",className:"slab"}))).addTo(map);
+getText(ADM_URL).then(x=>{const g=JSON.parse(x);if(!g.features||g.features.length<3)throw Error("expected 3 outlines");admin.addData(g);document.getElementById("cAdm").textContent=g.features.length})
+ .catch(e=>{console.warn("Esri outlines:",e);document.getElementById("cAdm").textContent="unavailable"});
 const canvas=L.canvas({padding:.5,tolerance:6});
 
 const areaLayer=L.layerGroup(AREAS.map((a,i)=>L.circleMarker(a.c,{radius:0,opacity:0}).bindTooltip(a.n,{permanent:true,direction:"right",className:"alab",offset:[10,0]}).on("click",()=>flyArea(i)))).addTo(map);
@@ -336,20 +379,19 @@ const styleOf=(p,hi)=>p.k==="s"
  :{renderer:canvas,radius:hi?12:Math.max(5,Math.min(11,4+Math.sqrt(p.pits)*1.3)),color:hi?"#fff":MWC,weight:hi?3.5:2.2,fill:true,fillColor:MWC,fillOpacity:hi?.35:.08};
 function buildMarkers(){for(const m of markers.values())map.removeLayer(m);markers.clear();
  for(const p of ALL){const m=L.circleMarker([p.la,p.lo],styleOf(p,false));
-  m.bindTooltip(p.id+(p.y?" · "+p.y:""),{direction:"top",offset:[0,-6]});
+  m.bindTooltip(p.id,{direction:"top",offset:[0,-6]});
   m.on("click",()=>select(p.id,false));markers.set(p.id,m)}}
 buildMarkers();
 
 /* ---------- state ---------- */
-const st={src:[1,1,1,1,1],mw:0,y0:2013,y1:2026,unk:true,states:new Set(["Kachin","Shan"]),baOff:new Set(),sub:"",pits:1,nb:false,upd:"",sel:null,yearOnly:null};
+const st={src:[1,1,1,1,1],mw:0,unk:true,states:new Set(["Kachin","Shan"]),baOff:new Set(),sub:"",pits:1,nb:false,upd:"",sel:null};
 const daysAgo=d=>{const t=Date.parse(d);return isNaN(t)?Infinity:(Date.now()-t)/864e5};
 const pass=p=>{
  if(p.k==="s"&&!st.src[p.src])return false;
  if(p.k==="m"&&!st.mw)return false;
  if(!st.states.has(p.st))return false;
  if(st.nb&&!p.nb)return false;
- if(p.y==null){if(!st.unk||st.yearOnly)return false}
- else{if(st.yearOnly&&p.y!==st.yearOnly)return false;if(p.y<st.y0||p.y>st.y1)return false}
+ if(p.y==null&&!st.unk)return false;
  if(p.k==="s"){if(st.baOff.has(p.ba))return false;if(st.sub&&p.sb!==st.sub)return false;
   if(st.upd==="lu"&&!p.lu)return false;if(st.upd==="lu90"&&!(daysAgo(p.lu)<=90))return false;if(st.upd==="lu365"&&!(daysAgo(p.lu)<=365))return false;
   if(st.upd==="chg"&&!CHG.byId[p.id])return false}
@@ -361,7 +403,7 @@ function render(){
  const vis=new Set(visible.map(p=>p.id));
  for(const [id,m] of markers){const on=vis.has(id);if(on&&!map.hasLayer(m))m.addTo(map);else if(!on&&map.hasLayer(m))map.removeLayer(m)}
  if(st.sel&&markers.get(st.sel)&&map.hasLayer(markers.get(st.sel)))markers.get(st.sel).bringToFront();
- kpi();hist();layerCounts();
+ kpi();layerCounts();
 }
 function kpi(){const n=(f)=>visible.filter(f).length;
  document.getElementById("kAll").textContent=visible.length;
@@ -377,37 +419,10 @@ document.getElementById("mwOn").onchange=e=>{st.mw=e.target.checked?1:0;render()
 function layerCounts(){
  D.S.forEach((_,i)=>document.getElementById("cS"+i).textContent=S.filter(p=>p.src===i).length);
  document.getElementById("cM").textContent=M.length}
-document.getElementById("oBorder").onchange=e=>e.target.checked?border.addTo(map):map.removeLayer(border);
 document.getElementById("oAdmin").onchange=e=>{if(e.target.checked){admin.addTo(map);adminLab.addTo(map)}else{map.removeLayer(admin);map.removeLayer(adminLab)}};
 document.getElementById("oAreas").onchange=e=>e.target.checked?areaLayer.addTo(map):map.removeLayer(areaLayer);
-document.getElementById("oLabels").onchange=e=>e.target.checked?labels.addTo(map):map.removeLayer(labels);
-
-/* ---------- histogram ---------- */
-let YMAX=2026;const YRS=[];const setYears=()=>{const prev=YMAX;YMAX=Math.max(2026,...ALL.map(p=>p.y||0));YRS.length=0;for(let y=2013;y<=YMAX;y++)YRS.push(y);
- for(const el of [y0,y1])el.max=YMAX;if(st.y1>=prev){y1.value=YMAX;st.y1=YMAX}};
-function hist(){
- const base=ALL.filter(p=>{const sv=st.yearOnly;st.yearOnly=null;const y0=st.y0,y1=st.y1;st.y0=2013;st.y1=YMAX;const r=pass(p);st.yearOnly=sv;st.y0=y0;st.y1=y1;return r});
- const cnt=YRS.map(y=>{const o=[0,0,0,0,0,0];base.forEach(p=>{if(p.y===y)o[p.k==="m"?5:p.src]++});return o});
- const max=Math.max(1,...cnt.map(c=>c.reduce((a,b)=>a+b,0)));
- document.getElementById("hist").innerHTML=cnt.map((c,i)=>{const y=YRS[i],off=(st.yearOnly&&st.yearOnly!==y)||y<st.y0||y>st.y1;const tot=c.reduce((a,b)=>a+b,0);
-  return `<div class="col${off?" off":""}" data-y="${y}" title="${y}: ${tot} sites">${c.map((v,j)=>v?`<div style="height:${v/max*100}%;background:${j===5?MWC:HEX[j]}"></div>`:"").join("")}</div>`}).join("");
- document.getElementById("hlab").innerHTML=YRS.map(y=>`<span>${(y%2===0||y===2013)?"’"+String(y).slice(2):""}</span>`).join("");
-}
-document.getElementById("hist").onclick=e=>{const c=e.target.closest(".col");if(!c)return;const y=+c.dataset.y;st.yearOnly=st.yearOnly===y?null:y;render()};
-
-/* ---------- year range (driven by the timeline player and Reset filters) ---------- */
-const y0={value:2013,max:2026},y1={value:2026,max:2026};
-const syncY=()=>{if(+y0.value>+y1.value)y0.value=y1.value;st.y0=+y0.value;st.y1=+y1.value;render()};
-document.getElementById("reset").onclick=()=>{stopPlay();Object.assign(st,{src:[1,1,1,1,1],mw:0,y0:2013,y1:YMAX,unk:true,states:new Set(["Kachin","Shan"]),baOff:new Set(),sub:"",pits:1,nb:false,upd:"",yearOnly:null});
- document.querySelectorAll("aside input[type=checkbox]").forEach(c=>{c.checked=!(c.id==="nbOnly"||c.id==="mwOn")});
- border.addTo(map);admin.addTo(map);adminLab.addTo(map);areaLayer.addTo(map);labels.addTo(map);
- y0.value=2013;y1.value=YMAX;syncY()};
-
-/* ---------- timeline play ---------- */
-let timer=null;const playBtn=document.getElementById("play");
-function stopPlay(){if(timer){clearInterval(timer);timer=null;playBtn.textContent="▶ Play timeline"}}
-playBtn.onclick=()=>{if(timer)return stopPlay();st.yearOnly=null;y0.value=2013;let y=2013;y1.value=y;syncY();playBtn.textContent="❚❚ Pause";
- timer=setInterval(()=>{y++;if(y>YMAX){stopPlay();return}y1.value=y;syncY()},900)};
+document.getElementById("oLabels").onchange=e=>{erOn.n=e.target.checked;erApply()};
+document.getElementById("oEBorders").onchange=e=>{erOn.b=e.target.checked;erApply()};
 
 /* ---------- detail ---------- */
 const det=document.getElementById("detail");
@@ -443,12 +458,167 @@ function select(id,fly){
  det.innerHTML=`<button class="x" aria-label="Close details">×</button>${body}${links(p)}`;det.classList.add("on");
 }
 det.onclick=e=>{
- if(e.target.closest(".x")){det.classList.remove("on");if(st.sel)markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null;return}
+ if(e.target.closest(".x")){det.classList.remove("on");clearPin();if(st.sel)markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null;return}
  const g=e.target.closest("[data-go]");if(g){e.preventDefault();select(g.dataset.go,true);return}
  const c=e.target.closest("[data-copy]");if(c){navigator.clipboard?.writeText(c.dataset.copy).then(()=>c.textContent="Copied",()=>c.textContent=c.dataset.copy)}
 };
-document.getElementById("q").onkeydown=e=>{if(e.key!=="Enter")return;let v=e.target.value.trim().toUpperCase();if(/^S\d+$/.test(v))v="S"+String(+v.slice(1)).padStart(4,"0");if(/^RE\d+$/.test(v))v="RE"+v.slice(2).padStart(4,"0");
- if(byId[v])select(v,true);else e.target.value="",e.target.placeholder="No site "+v+". Try "+(Object.keys(byId).find(k=>k[0]==="S")||"S0073")+" or "+(Object.keys(byId).find(k=>k.startsWith("RE"))||"RE0045")};
+/* ---------- coordinate search: "25.6388, 98.3995", "25.6388N 98.3995E", "N25°38'20\" E98°23'58\"", or a Google Maps "@lat,lon" link ---------- */
+function parseCoord(raw){
+ let s=String(raw).trim();const at=s.match(/@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/);if(at)s=at[1]+","+at[2];
+ s=s.replace(/[，、]/g,",").replace(/[’′‘´`]/g,"'").replace(/[”″“]|''/g,'"').replace(/º|˚/g,"°");
+ if(/[^\d\s.,;°'"+\-NSEWnsew]/.test(s))return null;
+ const C=[];let cur=null,pend=null;
+ for(const m of s.matchAll(/([+-]?\d+(?:\.\d+)?)\s*([°'"])?|([NSEWnsew])/g)){
+  if(m[3]){const h=m[3].toUpperCase();if(cur&&!cur.h&&cur.d!=null)cur.h=h;else pend=h;continue}
+  const v=+m[1],u=m[2]||"";
+  if(u==="'"||u==='"'){if(!cur||(u==="'"?cur.m!=null||cur.s!=null:cur.s!=null))return null;if(v<0||v>=60)return null;if(u==="'")cur.m=v;else cur.s=v;continue}
+  cur={d:v,m:null,s:null,h:pend};pend=null;C.push(cur)}
+ if(pend||C.length!==2)return null;
+ const val=c=>{if((c.m!=null||c.s!=null)&&!Number.isInteger(c.d))return NaN;const sg=c.d<0||/^-/.test(String(c.d))?-1:1;let v=Math.abs(c.d)+(c.m||0)/60+(c.s||0)/3600;if(c.h==="S"||c.h==="W"){if(sg<0)return NaN;v=-v}return sg*v};
+ let [a,b]=C,lat,lon;
+ const isLat=c=>c.h==="N"||c.h==="S",isLon=c=>c.h==="E"||c.h==="W";
+ if((isLat(a)&&isLat(b))||(isLon(a)&&isLon(b)))return null;
+ if(isLon(a)||isLat(b))[a,b]=[b,a];
+ lat=val(a);lon=val(b);
+ if(!a.h&&!b.h&&Math.abs(lat)>90&&Math.abs(lon)<=90)[lat,lon]=[lon,lat]; /* "98.3995, 25.6388" (lon, lat) is unambiguous only when one value is over 90 */
+ if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;
+ return [lat,lon]}
+const pinLayer=L.layerGroup().addTo(map);
+const PIN=L.divIcon({className:"cpin",html:'<svg width="26" height="38" viewBox="0 0 26 38" aria-hidden="true"><path d="M13 1C6.4 1 1 6.3 1 12.9 1 22 13 37 13 37s12-15 12-24.1C25 6.3 19.6 1 13 1z" fill="#ffd23f" stroke="#1b1b1b" stroke-width="1.6"/><circle cx="13" cy="13" r="4.4" fill="#1b1b1b"/></svg>',iconSize:[26,38],iconAnchor:[13,37],tooltipAnchor:[12,-24]});
+const PIN_FIXED=L.divIcon({...PIN.options,className:"cpin fixed"});
+/* The pin can be dragged to correct a coarse point (an Earth Index tile centre, say) against the imagery; the panel follows it.
+   `place` (from the place-name index) adds its name, type and other names to the panel; after a drag the panel is a plain dropped pin. */
+function pinPanel(la,lo,place){
+ const ll=`${fmt(la)}, ${fmt(lo)}`,n0=nearestSite(la,lo),n=n0&&n0.d<=20?n0:null; /* nearestSite narrows by latitude only, so cap the distance here */
+ const nRow=n?`<tr><td>Nearest known site</td><td><a href="#" data-go="${n.id}">${n.id}</a> (${byId[n.id].k==="s"?"Stimson":"Myanmar Witness"}), ${n.d<1?Math.round(n.d*1000)+" m":n.d.toFixed(1)+" km"} away</td></tr>`:`<tr><td>Nearest known site</td><td>None within about 20 km</td></tr>`;
+ const pl=place?plInfo(place):null;
+ const head=pl?`<div class="small" style="color:#ffd23f">📍 ${esc(pl.type)}</div><h3>${esc(pl.name)}</h3>`:`<div class="small" style="color:#ffd23f">📍 Dropped pin</div><h3>${ll}</h3>`;
+ const plRows=pl?`${pl.where?`<tr><td>Location</td><td>${esc(pl.where)}</td></tr>`:""}${pl.alts.length?`<tr><td>Other names</td><td>${esc(pl.alts.slice(0,12).join(", "))}${pl.alts.length>12?" …":""}</td></tr>`:""}<tr><td>Coordinates</td><td>${ll}</td></tr>`
+  :`<tr><td>Latitude</td><td>${fmt(la)}° ${la<0?"S":"N"}</td></tr><tr><td>Longitude</td><td>${fmt(lo)}° ${lo<0?"W":"E"}</td></tr>`;
+ det.innerHTML=`<button class="x" aria-label="Close details">×</button>${head}
+  <table>${plRows}${nRow}${usgsRow({la,lo})}</table>
+  <div class="small">${pl?`Source: ${pl.src}. Place points may be off by a few hundred metres. `:"Drag the pin to adjust it. "}Close this panel or clear the search box to remove it.</div>${links({la,lo})}`;det.classList.add("on")}
+function goCoord(la,lo,place){
+ if(st.sel&&markers.get(st.sel))markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null;
+ const ll=`${fmt(la)}, ${fmt(lo)}`;pinLayer.clearLayers();
+ const m=L.marker([la,lo],{icon:place?PIN_FIXED:PIN,draggable:!place,autoPan:true,keyboard:false,title:place?place[0]:"Drag to adjust"}) /* only coordinate pins can be dragged; place pins stay on the GeoNames point */.bindTooltip(place?esc(place[0]):ll,{permanent:true,direction:"right",className:"alab"}).addTo(pinLayer);
+ m.on("drag",()=>{const p=m.getLatLng();m.setTooltipContent(`${fmt(p.lat)}, ${fmt(p.lng)}`)});
+ m.on("dragend",()=>{const p=m.getLatLng().wrap();m.setLatLng(p);m.setTooltipContent(`${fmt(p.lat)}, ${fmt(p.lng)}`);pinPanel(p.lat,p.lng)});
+ map.flyTo([la,lo],place?plZoom(place):Math.max(map.getZoom(),15),{duration:1});
+ pinPanel(la,lo,place);
+ if(innerWidth<820)scrollTo({top:0,behavior:"smooth"})}
+
+/* ---------- place-name search (src/data/places.json, built from GeoNames by scripts/build_places.py; fetched on first use) ----------
+   Rows: [name, lat, lon, T-index, A-index|-1, W-index|-1, "alt|alt", rank]. Matching ignores case, accents, spaces and punctuation,
+   and a "loose" key also folds common romanisation variants of Burmese, Kachin and Shan names (Pangwa/Panwa/Banwa, Laiza/Lai Zar). */
+let PL=null,plLoading=null;
+const NONLATIN=/[\u1000-\u109f\uaa60-\uaa7f\u0e00-\u0e7f\u3400-\u9fff]/;
+const akey=s=>s.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const lkey=k=>k.replace(/ng/g,"n").replace(/hp|ph|bh|b/g,"p").replace(/hk|kh|gh|g/g,"k").replace(/ht|th|dh|d/g,"t").replace(/hs|sh/g,"s")
+ .replace(/([aeiou])r(?![aeiou])/g,"$1").replace(/oe$/,"o").replace(/(.)\1+/g,"$1");
+function plLoad(){if(PL||plLoading)return plLoading;
+ plLoading=fetch("src/data/places.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  const MS=new Set(d.A.map((a,i)=>/^(Kachin|Shan) State$/.test(a)?i:-1).filter(i=>i>=0));
+  d.k=d.p.map(p=>{const names=[p[0],...(p[6]?p[6].split("|"):[])];const ks=names.map(akey);
+   return {ks,ls:ks.map(lkey),raw:names.map(n=>NONLATIN.test(n)?n.replace(/\s+/g,""):""),bonus:p[7]*6+(MS.has(p[4])?3:0)}});
+  PL=d;return d}).catch(e=>{plLoading=null;console.warn("places.json",e);return null});return plLoading}
+const PL_SRC=[["GeoNames","https://www.geonames.org/","CC BY 4.0"],["© OpenStreetMap contributors","https://www.openstreetmap.org/copyright","ODbL"],["MIMU Place Codes","https://themimu.info/place-codes",""]];
+function plInfo(p){const m=p[8]==null?1:p[8]; /* sources bit mask: 1 GeoNames, 2 OpenStreetMap, 4 MIMU */
+ return {name:p[0],type:PL.T[p[3]],where:[p[5]>=0?PL.W[p[5]]:"",p[4]>=0?PL.A[p[4]]:""].filter(Boolean).join(", "),alts:p[6]?p[6].split("|"):[],
+  src:PL_SRC.filter((x,i)=>m&(1<<i)).map(([n,u,l])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>${l?" ("+l+")":""}`).join(", ")}}
+function plZoom(p){const t=PL.T[p[3]];return t==="State or region"?8:/District/.test(t)?10:t==="Township"?11:/^(City|National capital)$/.test(t)?12:/Stream|[Rr]iver|Canal|Lake|Reservoir|Wetland|Reserved forest|Mountains|Hills|^Town$/.test(t)?13:14}
+function lev1(a,b){/* true when a and b differ by at most one edit */if(a===b)return true;const la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;
+ let i=0;while(i<la&&i<lb&&a[i]===b[i])i++;return la===lb?a.slice(i+1)===b.slice(i+1):la>lb?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1)}
+function plSearch(q,max=8){if(!PL)return[];const out=[];
+ if(NONLATIN.test(q)){const r=q.replace(/\s+/g,"");PL.k.forEach((k,i)=>{const j=k.raw.findIndex(x=>x&&x.includes(r));if(j>=0)out.push({i,s:(k.raw[j]===r?100:60)+k.bonus-(j?5:0),j})})}
+ else{const a=akey(q);if(a.length<2)return[];const l=lkey(a);
+  PL.k.forEach((k,i)=>{let best=0,bj=0;for(let j=0;j<k.ks.length;j++){const x=k.ks[j],y=k.ls[j];let sc=
+    x===a?100:x.startsWith(a)?80-Math.min(10,(x.length-a.length)/2):y===l?70:y.startsWith(l)?58:(a.length>=3&&x.includes(a))?40:(l.length>=4&&y.includes(l))?30:0;
+   if(sc&&j)sc-=5;if(sc>best){best=sc;bj=j}}
+   if(best)out.push({i,s:best+k.bonus,j:bj})});
+  if(out.length<3&&l.length>=5)PL.k.forEach((k,i)=>{if(out.some(o=>o.i===i))return;const j=k.ls.findIndex(y=>lev1(y,l));if(j>=0)out.push({i,s:22+k.bonus,j})})}
+ return out.sort((x,y)=>y.s-x.s||PL.p[x.i][0].localeCompare(PL.p[y.i][0])).slice(0,max)}
+
+const qEl=document.getElementById("q"),qSug=document.getElementById("qSug"),Q_PH=qEl.placeholder;let qItems=[],qOn=0;
+function siteIdOf(raw){let v=raw.trim().toUpperCase();if(/^S\d+$/.test(v))v="S"+String(+v.slice(1)).padStart(4,"0");if(/^RE\d+$/.test(v))v="RE"+v.slice(2).padStart(4,"0");return v}
+function qClose(){qSug.hidden=true;qEl.setAttribute("aria-expanded","false");qItems=[]}
+function qRender(note){
+ qSug.innerHTML=qItems.map((it,k)=>`<div role="option" id="qo${k}" data-k="${k}" class="${k===qOn?"on":""}" aria-selected="${k===qOn}">${it.html}</div>`).join("")+(note?`<div class="note">${note}</div>`:"");
+ const show=qItems.length||note;qSug.hidden=!show;qEl.setAttribute("aria-expanded",show?"true":"false");if(qItems.length)qEl.setAttribute("aria-activedescendant","qo"+qOn)}
+let qLast="";
+function qSuggest(){const raw=qEl.value.trim();qLast=raw;qItems=[];qOn=0;if(!raw){qClose();return}
+ const v=siteIdOf(raw);
+ if(byId[v])qItems.push({html:`<b>Site ${v}</b><small>${byId[v].k==="s"?"Stimson Center dataset":"Myanmar Witness / Mizzima"}</small>`,go:()=>{clearPin();select(v,true)}});
+ const c=/^(S|RE)\d+$/.test(v)?null:parseCoord(raw);
+ if(c)qItems.push({html:`<b>📍 Go to ${fmt(c[0])}, ${fmt(c[1])}</b><small>Coordinates</small>`,go:()=>goCoord(c[0],c[1])});
+ if(!c&&!/^(S|RE)\d+$/.test(v)){
+  if(!PL){qRender(plLoading?"Loading place names…":"");plLoad().then(()=>{if(PL&&qEl.value.trim()===raw)qSuggest()});return}
+  for(const r of plSearch(raw)){const p=PL.p[r.i],info=plInfo(p),alt=r.j?(p[6].split("|")[r.j-1]):"";
+   qItems.push({html:`<b>${esc(p[0])}</b>${alt?` <span style="color:var(--mute)">(${esc(alt)})</span>`:""}<small>${esc([info.type,info.where].filter(Boolean).join(" · "))}</small>`,go:()=>goCoord(p[1],p[2],p)})}}
+ qRender(qItems.length?"":(PL&&!/^(S|RE)\d+$/.test(v)?"No matching place. Try another spelling, a site ID or coordinates.":/^(S|RE)\d+$/.test(v)?"No site "+v+".":""))}
+function qPick(k){const it=qItems[k];if(!it)return;qClose();qEl.blur();it.go()}
+function clearPin(){pinLayer.clearLayers()}
+let qT=null;
+qEl.addEventListener("focus",()=>{plLoad();if(qEl.value.trim())qSuggest()});
+qEl.addEventListener("input",()=>{if(!qEl.value){clearPin();qClose();return}clearTimeout(qT);qT=setTimeout(qSuggest,90)}); /* the search box's clear (×) button also removes the pin */
+qEl.addEventListener("blur",()=>setTimeout(qClose,150));
+qSug.addEventListener("mousedown",e=>{const o=e.target.closest("[data-k]");if(o){e.preventDefault();qPick(+o.dataset.k)}});
+qEl.onkeydown=e=>{
+ if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(!qItems.length)return;e.preventDefault();qOn=(qOn+(e.key==="ArrowDown"?1:qItems.length-1))%qItems.length;qRender();document.getElementById("qo"+qOn)?.scrollIntoView({block:"nearest"});return}
+ if(e.key==="Escape"){qClose();return}
+ if(e.key!=="Enter")return;e.preventDefault();clearTimeout(qT);const raw=qEl.value.trim();if(!raw)return;
+ if(raw!==qLast||!qItems.length)qSuggest(); /* keep an arrow-key choice unless the text changed */
+ if(qItems.length){qPick(qOn);return}
+ if(!PL&&plLoading){plLoading.then(()=>{qSuggest();if(qItems.length)qPick(0)});return}
+ const v=siteIdOf(raw);qEl.value="";qClose();qEl.placeholder=/^(S|RE)\d+$/.test(v)?"No site "+v+". Try "+(Object.keys(byId).find(k=>k[0]==="S")||"S0073")+" or "+(Object.keys(byId).find(k=>k.startsWith("RE"))||"RE0045"):"Nothing found. Try Pangwa or 25.6388, 98.3995";setTimeout(()=>{if(!qEl.value)qEl.placeholder=Q_PH},6000)};
+/* ---------- place-name labels (Reference layer "Place names from the search index", off by default) ----------
+   Drawn from places.json, Kachin, Shan and the border strip only, by zoom: towns, township seats and the mining hubs from
+   zoom 8; villages and rivers from 11; streams, peaks, passes, lakes, stations from 13. GeoNames-only villages within
+   1 km of a MIMU/OSM village are skipped (mostly the same place in an older spelling); abandoned or destroyed villages,
+   schools, hotels, bus stations and the like are left out. At most 300 labels; bigger places win where labels collide.
+   Villages within 2 km of a Stimson or Myanmar Witness site get an amber-outlined tag (not amber text, which looked like the site dots). Clicking a label opens its place panel. */
+map.createPane("plabels").style.zIndex=450;
+const plLayer=L.layerGroup(),oPlaces=document.getElementById("oPlaces");let PLAB=null,plEsriOff=false,plNearN=-1;
+const PL_REGION=/^(Kachin State|Shan State|Yunnan, China|Burma–China border area|Border area|Outside Burma)$/;
+const PL_POP=/^(Village or town|Village|Town|City|Hamlet|Locality|Part of a town|Township seat|District seat|State or region capital|National capital|Villages|Farm village|Religious settlement)$/;
+const PL_T3=/^(Stream|Stream or river|Distributary|Intermittent stream|Anabranch|Section of stream|Canal|Canalised stream|Confluence|Lake|Lakes|Lake or pond|Reservoir|Wetland|Marsh|Swamp|Spring|Waterfall|Rapids|Mountain|Mountains|Hill|Hills|Peak|Ridge|Pass|Spur|Valley|Cliff|Plateau|Volcano|Cave|Island|Islands|Rock|Rocks|Airport|Airfield|Railway station|Ferry terminal|Mine|Dam)$/;
+function plabBuild(){const out=[],T=PL.T,A=PL.A,grid=new Map(),gk=(la,lo)=>Math.round(la*50)+":"+Math.round(lo*50);
+ PL.p.forEach((p,i)=>{const t=T[p[3]];if(PL_POP.test(t)&&(p[8]&6)){const k=gk(p[1],p[2]);(grid.get(k)||grid.set(k,[]).get(k)).push(p)}});
+ PL.p.forEach((p,i)=>{const t=T[p[3]],a=p[4]>=0?A[p[4]]:"",src=p[8]??1;
+  if(!PL_REGION.test(a)&&!(src&6))return;
+  let tier;
+  if(PL_POP.test(t)){tier=(p[7]>=2||/seat|capital|^Town$|^City$/.test(t))?1:2;
+   if(tier===2&&src===1){const cy=Math.round(p[1]*50),cx=Math.round(p[2]*50);let dup=false; /* a GeoNames-only village next to a MIMU/OSM one */
+    for(let dy=-1;dy<=1&&!dup;dy++)for(let dx=-1;dx<=1&&!dup;dx++)for(const q of grid.get((cy+dy)+":"+(cx+dx))||[])if(kmc(p[1],p[2],q[1],q[2])<1){dup=true;break}
+    if(dup)return}}
+  else if(t==="River")tier=2;else if(PL_T3.test(t))tier=3;else return;
+  /* second line at zoom 13+: the Chinese name on the Yunnan side, otherwise the Burmese one (falling back to the other) */
+  const alts=p[6]?p[6].split("|"):[],bur=alts.find(x=>/[\u1000-\u109f]/.test(x))||"",han=alts.find(x=>/[\u3400-\u9fff]/.test(x)&&!/[\u1000-\u109f]/.test(x))||"",
+   my=NONLATIN.test(p[0])?"":(/Yunnan|China/.test(a)?(han||bur):(bur||han));
+  out.push({i,la:p[1],lo:p[2],name:p[0],my,tier,z:tier===1?8:tier===2?11:13,pri:(4-tier)*100+p[7]*10+((src&4)?3:0)+((src&2)?2:0)+((src&1)?1:0),pop:PL_POP.test(t),near:false})});
+ return out}
+function plabNear(){if(!PLAB||plNearN===ALL.length)return;plNearN=ALL.length;const g=new Map(),gk=(a,b)=>Math.round(a*40)+":"+Math.round(b*40);
+ for(const s of ALL)if(typeof s.la==="number"){const k=gk(s.la,s.lo);(g.get(k)||g.set(k,[]).get(k)).push(s)}
+ for(const l of PLAB){l.near=false;if(!l.pop)continue;const cy=Math.round(l.la*40),cx=Math.round(l.lo*40);
+  for(let dy=-1;dy<=1&&!l.near;dy++)for(let dx=-1;dx<=1&&!l.near;dx++)for(const s of g.get((cy+dy)+":"+(cx+dx))||[])if(kmc(l.la,l.lo,s.la,s.lo)<=2){l.near=true;break}}}
+function plabDraw(){plLayer.clearLayers();if(!PLAB||!map.hasLayer(plLayer))return;plabNear();
+ const z=map.getZoom(),b=map.getBounds().pad(.15),boxes=[],MAX=300;let n=0;
+ const cand=PLAB.filter(l=>l.z<=z&&b.contains([l.la,l.lo])).sort((x,y)=>(y.pri+(y.near?5:0))-(x.pri+(x.near?5:0)));
+ for(const l of cand){if(n>=MAX)break;const pt=map.latLngToContainerPoint([l.la,l.lo]),two=z>=13&&l.my;
+  const w2=two?(/[\u3400-\u9fff]/.test(l.my)?12.5:4.8)*l.my.length:0, /* Chinese characters are full width; Burmese clusters are narrow */
+   w=Math.min(240,Math.max((l.tier===1?7.6:6.6)*l.name.length,w2)+14),h=two?28:16;
+  const bx=[pt.x-6,pt.y-4,pt.x+w,pt.y+h];
+  if(boxes.some(o=>bx[0]<o[2]&&bx[2]>o[0]&&bx[1]<o[3]&&bx[3]>o[1]))continue;boxes.push(bx);n++;
+  L.marker([l.la,l.lo],{pane:"plabels",keyboard:false,interactive:false,icon:L.divIcon({className:"plab",iconSize:[0,0],iconAnchor:[0,8],
+   html:`<div class="t${l.tier}${l.near?" near":""}" data-pl="${l.i}"><b>${esc(l.name)}</b>${two?`<span style="margin-left:7px">${esc(l.my)}</span>`:""}</div>`})}).addTo(plLayer)}
+ document.getElementById("cPl").textContent=n?n+" shown":""}
+map.getPane("plabels").addEventListener("click",e=>{const d=e.target.closest("[data-pl]");if(!d||!PL)return;L.DomEvent.stop(e);const p=PL.p[+d.dataset.pl];goCoord(p[1],p[2],p)});
+map.on("moveend zoomend",()=>{if(oPlaces.checked)plabDraw()});
+oPlaces.onchange=()=>{const lab=document.getElementById("oLabels");
+ if(oPlaces.checked){plLayer.addTo(map);document.getElementById("cPl").textContent="loading";
+  if(lab.checked){lab.checked=false;lab.onchange({target:lab});plEsriOff=true} /* two label sets with different spellings would clash */
+  plLoad().then(()=>{if(!PL){document.getElementById("cPl").textContent="unavailable";return}if(!PLAB)PLAB=plabBuild();plabDraw()})}
+ else{map.removeLayer(plLayer);document.getElementById("cPl").textContent="";if(plEsriOff&&!lab.checked){lab.checked=true;lab.onchange({target:lab})}plEsriOff=false}};
 
 /* ---------- USGS leach tank points (src/data/usgs_tanks.json, Burma only; loaded in the background) ---------- */
 const UC="#3ee6ff",UOP=[.95,.7,.45];let TK=null,usgsSel=null;const usgsLayer=L.layerGroup(),usgsMk=[];
@@ -460,7 +630,6 @@ function nearestSite(la,lo){let b=null,bd=1e9;for(const p of knownSites()){if(Ma
 document.getElementById("lyrU").innerHTML=`<label class="lyr"><input type="checkbox" id="usgsOn"><span class="sw" style="background:${UC}"></span><span>USGS leach tanks (off by default)</span><small id="cU">loading</small></label>`;
 const usgsOn=document.getElementById("usgsOn");
 usgsOn.onchange=()=>{usgsOn.checked?usgsLayer.addTo(map):map.removeLayer(usgsLayer)};
-document.getElementById("reset").addEventListener("click",()=>{usgsOn.checked=false;map.removeLayer(usgsLayer)});
 function unselTank(){if(usgsSel!=null){const t=TK.t[usgsSel];usgsMk[usgsSel].setStyle({radius:3,color:"#062a30",weight:.6,fillOpacity:UOP[t[2]]});usgsSel=null}}
 function selTank(i){const t=TK.t[i];
  if(st.sel&&markers.get(st.sel)){markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null}
@@ -567,10 +736,16 @@ document.getElementById("arList").onclick=e=>{const b=e.target.closest("[data-ar
 /* ---------- tabs ---------- */
 document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;
  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
- document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t))};
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t));kpiLinks()};
+/* header stats open their tab; those for the open tab are switched off (aria-disabled, not disabled, so keyboard focus isn't lost) */
+const kpiLinks=()=>{const open=document.querySelector("nav button[aria-selected=true]");
+ document.querySelectorAll(".kpi").forEach(k=>{const on=k.dataset.go===open.dataset.t;k.setAttribute("aria-disabled",on);
+  if(on)k.removeAttribute("title");else k.title="Open "+document.querySelector(`nav button[data-t="${k.dataset.go}"]`).textContent})};
+kpiLinks();
+document.querySelector(".kpis").onclick=e=>{const k=e.target.closest(".kpi");if(k&&k.getAttribute("aria-disabled")!=="true")document.querySelector(`nav button[data-t="${k.dataset.go}"]`).click()};
 
 
-setYears();syncY();
+render();
 const b=L.latLngBounds(ALL.map(p=>[p.la,p.lo]));map.fitBounds(b.pad(.08));
 
 /* ---------- load the latest data (on every page open) ---------- */
@@ -595,7 +770,7 @@ function showStatus(){const part=(k,lab)=>status[k]==="live"?`${lab}: live`:stat
   if(rs.status==="fulfilled")S=rs.value;if(rm.status==="fulfilled")M=rm.value;
   for(const p of [...S,...M])p.nb=kmOutside(p.la,p.lo);crossRef(S,M);crossRef(M,S);
   ALL=[...S,...M];byId=Object.fromEntries(ALL.map(p=>[p.id,p]));
-  const sel=st.sel;st.sel=null;buildMarkers();setYears();syncY();if(sel&&byId[sel]&&det.classList.contains("on"))select(sel,false)}
+  const sel=st.sel;st.sel=null;buildMarkers();render();if(sel&&byId[sel]&&det.classList.contains("on"))select(sel,false)}
  /* Fetching the saved copy picks up the latest daily refresh even if the browser cached an older page. */
  if(ra.status==="fulfilled"&&Array.isArray(ra.value)&&ra.value.length){A=ra.value.map(toArc);fillArcFilters();renderArc()}
  if(rn.status==="fulfilled"&&rn.value&&rn.value.short){SNAP_DATE=rn.value.short;SNAP_UPDATED=rn.value.updated||""}

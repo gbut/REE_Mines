@@ -1,0 +1,10 @@
+{"note": "Extra names for GeoNames features (by geonameid, from MM.txt) or OpenStreetMap features (by osm_name, the feature's exact OSM name), added to src/data/places.json by scripts/build_places.py. Optionally rank (0-3, raises it in search results) and state (when GeoNames leaves it blank). Add only names confirmed in a source; say which in why.",
+ "aliases": [
+  {"geonameid": 8432743, "names": ["Pangwa", "Pang War", "Pangwar", "板瓦", "ပန်ဝါ", "ปางวา"], "rank": 3, "state": "Kachin State", "why": "GeoNames lists the Pangwa rare earth hub only as Banwa/Panwa, with no state; Pangwa, Pang War, 板瓦, ပန်ဝါ and ปางวา are the spellings in the reporting and social posts behind this dashboard (see CLAUDE.md)."},
+  {"geonameid": 12452748, "names": ["Laiza", "拉咱"], "rank": 3, "why": "GeoNames spells the KIO headquarters town Lai Zar; reporting uses Laiza (Chinese 拉咱)."},
+  {"geonameid": 1327118, "names": [], "rank": 2, "why": "Chipwi town, a township seat in the main mining area; GeoNames codes it as an ordinary village."},
+  {"geonameid": 12523174, "names": ["Kanpaiti", "Kanpiketi", "甘拜地"], "rank": 2, "why": "Border town on the Chipwi mining road; common spellings in reporting."},
+  {"geonameid": 1847826, "names": ["勐拉"], "rank": 2, "why": "Mong La, Shan State Special Region 4; Chinese name used on Chinese platforms."},
+  {"geonameid": 1308318, "names": ["Muse", "木姐"], "rank": 2, "why": "Muse border town; Chinese name used on Chinese platforms."},
+  {"osm_name": "片马镇", "names": ["Pianma", "Pian Ma"], "rank": 2, "why": "Pianma (片马), the Chinese border town on the Kachin rare earth trade route; reporting and the social posts (Pianma crossing) use this spelling. OSM has only the Chinese name."}
+ ]}

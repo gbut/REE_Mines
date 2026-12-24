@@ -7,7 +7,6 @@ Usage:  python3 build.py           # writes index.html
 Inputs (all relative to the repository root):
   src/template.html               page markup, styles and script, with placeholders
   src/data/sites_snapshot.json    saved copy of the Stimson + Myanmar Witness sites and the Myanmar outline
-  src/data/admin1.json            Kachin, Shan, Yunnan and Tibet boundaries (Natural Earth 10m admin-1)
   src/data/archive_snapshot.json  saved copy of the manually collected archive (Articles and Reports section)
   src/data/snapshot.json          the date the saved copies were taken
   reports.json                    the Reports list (also fetched live by the page)
@@ -15,7 +14,8 @@ Inputs (all relative to the repository root):
 
 The saved copies are only fallbacks: the page loads every source live when it opens.
 """
-import json, pathlib, sys
+import datetime, json, pathlib, re, sys
+from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / "src"
@@ -27,15 +27,23 @@ def embed(text):
     json.loads(text)
     return text.strip().replace("</", "<\\/")
 
-def build():
+def today():
+    # "Dashboard version" in the header: the build date as YYMMDD, in the owner's time zone.
+    return datetime.datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%y%m%d")
+
+def built_version(html):
+    m = re.search(r"Dashboard version: (\d{6})", html)
+    return m.group(1) if m else today()
+
+def build(version):
     t = read("src/template.html")
     snap = json.loads(read("src/data/snapshot.json"))
     parts = {
         "/*DATA*/null": embed(read("src/data/sites_snapshot.json")),
-        "/*ADMIN*/null": embed(read("src/data/admin1.json")),
         "/*ARCHIVE*/null": embed(read("src/data/archive_snapshot.json")),
         "/*REPORTS*/null": embed(read("reports.json")),
         "/*CHANGES*/null": embed(read("changes.json")),
+        "{{VERSION}}": version,
         "{{SNAPSHOT_DATE}}": snap["short"],
         "{{SNAPSHOT_UPDATED}}": snap.get("updated", ""),
     }
@@ -46,11 +54,13 @@ def build():
     return t
 
 if __name__ == "__main__":
-    out = build()
     target = ROOT / "index.html"
     if "--check" in sys.argv:
-        same = target.exists() and target.read_text(encoding="utf-8") == out
+        # Compare using the built file's own version date, so a file built on an earlier day still counts as current.
+        old = target.read_text(encoding="utf-8") if target.exists() else ""
+        same = old == build(built_version(old))
         print("index.html is up to date" if same else "index.html is OUT OF DATE: run python3 build.py")
         sys.exit(0 if same else 1)
+    out = build(today())
     target.write_text(out, encoding="utf-8")
     print(f"wrote index.html ({len(out):,} bytes)")
