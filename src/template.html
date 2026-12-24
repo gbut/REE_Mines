@@ -52,13 +52,6 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .upd .btn{flex:none;min-height:34px;padding:6px 10px;font-size:13px;white-space:nowrap}
 .upd .btn:disabled{opacity:.6;cursor:progress}
 #lastUpd b{color:var(--acc)}
-.btn.pri{background:var(--acc);color:#062421;border-color:var(--acc)}
-.hist{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:6px;border-bottom:1px solid var(--line)}
-.hist .col{flex:1;display:flex;flex-direction:column-reverse;height:100%;position:relative;cursor:pointer}
-.hist .col div{width:100%}
-.hist .col.off{opacity:.25}
-.hlab{display:flex;gap:3px;font-size:11px;color:var(--mute)}
-.hlab span{flex:1;text-align:center}
 .hnote{font-size:12px;color:var(--mute);margin-top:6px}
 .card{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:var(--bg)}
 .card h3{margin:0 0 4px;font:600 16px/1.25 Archivo}
@@ -193,11 +186,6 @@ code{font-size:12px;overflow-wrap:anywhere}
   <h2>Find a place, site or coordinates</h2>
   <div class="qwrap"><input type="search" id="q" placeholder="Pangwa, S0073 or 25.6388, 98.3995" aria-label="Find a place, a site by ID, or coordinates" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qSug"><div id="qSug" class="qsug" role="listbox" hidden></div></div>
   <p class="hnote">Type a place name (village, town, township, river, mountain), a site ID (S0073, RE0045), or coordinates (25.6388, 98.3995 or 25°38′20″N 98°23′58″E), then pick a suggestion or press Enter. Coordinates drop a pin you can drag to adjust; places drop a fixed pin. Place names: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0), <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL) and <a href="https://themimu.info/place-codes" target="_blank" rel="noopener">MIMU Place Codes</a> (villages in Kachin and Shan).</p>
-  <h2>Mines by first year in the record</h2>
-  <div class="hist" id="hist"></div>
-  <div class="hlab" id="hlab"></div>
-  <p class="hnote">Stacked by layer colour. Stimson's “Year” and Myanmar Witness's “built before” year are both shown. Click a bar to filter to that single year; click again to clear.</p>
-  <div class="row" style="margin-top:10px"><button class="btn pri" id="play">▶ Play timeline</button><button class="btn" id="reset">Reset filters</button></div>
  </section>
 
 
@@ -389,15 +377,14 @@ function buildMarkers(){for(const m of markers.values())map.removeLayer(m);marke
 buildMarkers();
 
 /* ---------- state ---------- */
-const st={src:[1,1,1,1,1],mw:0,y0:2013,y1:2026,unk:true,states:new Set(["Kachin","Shan"]),baOff:new Set(),sub:"",pits:1,nb:false,upd:"",sel:null,yearOnly:null};
+const st={src:[1,1,1,1,1],mw:0,unk:true,states:new Set(["Kachin","Shan"]),baOff:new Set(),sub:"",pits:1,nb:false,upd:"",sel:null};
 const daysAgo=d=>{const t=Date.parse(d);return isNaN(t)?Infinity:(Date.now()-t)/864e5};
 const pass=p=>{
  if(p.k==="s"&&!st.src[p.src])return false;
  if(p.k==="m"&&!st.mw)return false;
  if(!st.states.has(p.st))return false;
  if(st.nb&&!p.nb)return false;
- if(p.y==null){if(!st.unk||st.yearOnly)return false}
- else{if(st.yearOnly&&p.y!==st.yearOnly)return false;if(p.y<st.y0||p.y>st.y1)return false}
+ if(p.y==null&&!st.unk)return false;
  if(p.k==="s"){if(st.baOff.has(p.ba))return false;if(st.sub&&p.sb!==st.sub)return false;
   if(st.upd==="lu"&&!p.lu)return false;if(st.upd==="lu90"&&!(daysAgo(p.lu)<=90))return false;if(st.upd==="lu365"&&!(daysAgo(p.lu)<=365))return false;
   if(st.upd==="chg"&&!CHG.byId[p.id])return false}
@@ -409,7 +396,7 @@ function render(){
  const vis=new Set(visible.map(p=>p.id));
  for(const [id,m] of markers){const on=vis.has(id);if(on&&!map.hasLayer(m))m.addTo(map);else if(!on&&map.hasLayer(m))map.removeLayer(m)}
  if(st.sel&&markers.get(st.sel)&&map.hasLayer(markers.get(st.sel)))markers.get(st.sel).bringToFront();
- kpi();hist();layerCounts();
+ kpi();layerCounts();
 }
 function kpi(){const n=(f)=>visible.filter(f).length;
  document.getElementById("kAll").textContent=visible.length;
@@ -429,33 +416,6 @@ document.getElementById("oAdmin").onchange=e=>{if(e.target.checked){admin.addTo(
 document.getElementById("oAreas").onchange=e=>e.target.checked?areaLayer.addTo(map):map.removeLayer(areaLayer);
 document.getElementById("oLabels").onchange=e=>{erOn.n=e.target.checked;erApply()};
 document.getElementById("oEBorders").onchange=e=>{erOn.b=e.target.checked;erApply()};
-
-/* ---------- histogram ---------- */
-let YMAX=2026;const YRS=[];const setYears=()=>{const prev=YMAX;YMAX=Math.max(2026,...ALL.map(p=>p.y||0));YRS.length=0;for(let y=2013;y<=YMAX;y++)YRS.push(y);
- for(const el of [y0,y1])el.max=YMAX;if(st.y1>=prev){y1.value=YMAX;st.y1=YMAX}};
-function hist(){
- const base=ALL.filter(p=>{const sv=st.yearOnly;st.yearOnly=null;const y0=st.y0,y1=st.y1;st.y0=2013;st.y1=YMAX;const r=pass(p);st.yearOnly=sv;st.y0=y0;st.y1=y1;return r});
- const cnt=YRS.map(y=>{const o=[0,0,0,0,0,0];base.forEach(p=>{if(p.y===y)o[p.k==="m"?5:p.src]++});return o});
- const max=Math.max(1,...cnt.map(c=>c.reduce((a,b)=>a+b,0)));
- document.getElementById("hist").innerHTML=cnt.map((c,i)=>{const y=YRS[i],off=(st.yearOnly&&st.yearOnly!==y)||y<st.y0||y>st.y1;const tot=c.reduce((a,b)=>a+b,0);
-  return `<div class="col${off?" off":""}" data-y="${y}" title="${y}: ${tot} sites">${c.map((v,j)=>v?`<div style="height:${v/max*100}%;background:${j===5?MWC:HEX[j]}"></div>`:"").join("")}</div>`}).join("");
- document.getElementById("hlab").innerHTML=YRS.map(y=>`<span>${(y%2===0||y===2013)?"’"+String(y).slice(2):""}</span>`).join("");
-}
-document.getElementById("hist").onclick=e=>{const c=e.target.closest(".col");if(!c)return;const y=+c.dataset.y;st.yearOnly=st.yearOnly===y?null:y;render()};
-
-/* ---------- year range (driven by the timeline player and Reset filters) ---------- */
-const y0={value:2013,max:2026},y1={value:2026,max:2026};
-const syncY=()=>{if(+y0.value>+y1.value)y0.value=y1.value;st.y0=+y0.value;st.y1=+y1.value;render()};
-document.getElementById("reset").onclick=()=>{stopPlay();Object.assign(st,{src:[1,1,1,1,1],mw:0,y0:2013,y1:YMAX,unk:true,states:new Set(["Kachin","Shan"]),baOff:new Set(),sub:"",pits:1,nb:false,upd:"",yearOnly:null});
- document.querySelectorAll("aside input[type=checkbox]").forEach(c=>{if(c.id!=="oPlaces")c.checked=!(c.id==="nbOnly"||c.id==="mwOn"||(c.id==="oLabels"&&oPlaces.checked))});
- admin.addTo(map);adminLab.addTo(map);areaLayer.addTo(map);erOn.n=!oPlaces.checked;erOn.b=true;erApply();
- y0.value=2013;y1.value=YMAX;syncY()};
-
-/* ---------- timeline play ---------- */
-let timer=null;const playBtn=document.getElementById("play");
-function stopPlay(){if(timer){clearInterval(timer);timer=null;playBtn.textContent="▶ Play timeline"}}
-playBtn.onclick=()=>{if(timer)return stopPlay();st.yearOnly=null;y0.value=2013;let y=2013;y1.value=y;syncY();playBtn.textContent="❚❚ Pause";
- timer=setInterval(()=>{y++;if(y>YMAX){stopPlay();return}y1.value=y;syncY()},900)};
 
 /* ---------- detail ---------- */
 const det=document.getElementById("detail");
@@ -663,7 +623,6 @@ function nearestSite(la,lo){let b=null,bd=1e9;for(const p of knownSites()){if(Ma
 document.getElementById("lyrU").innerHTML=`<label class="lyr"><input type="checkbox" id="usgsOn"><span class="sw" style="background:${UC}"></span><span>USGS leach tanks (off by default)</span><small id="cU">loading</small></label>`;
 const usgsOn=document.getElementById("usgsOn");
 usgsOn.onchange=()=>{usgsOn.checked?usgsLayer.addTo(map):map.removeLayer(usgsLayer)};
-document.getElementById("reset").addEventListener("click",()=>{usgsOn.checked=false;map.removeLayer(usgsLayer)});
 function unselTank(){if(usgsSel!=null){const t=TK.t[usgsSel];usgsMk[usgsSel].setStyle({radius:3,color:"#062a30",weight:.6,fillOpacity:UOP[t[2]]});usgsSel=null}}
 function selTank(i){const t=TK.t[i];
  if(st.sel&&markers.get(st.sel)){markers.get(st.sel).setStyle(styleOf(byId[st.sel],false));st.sel=null}
@@ -773,7 +732,7 @@ document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(
  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t))};
 
 
-setYears();syncY();
+render();
 const b=L.latLngBounds(ALL.map(p=>[p.la,p.lo]));map.fitBounds(b.pad(.08));
 
 /* ---------- load the latest data (on every page open) ---------- */
@@ -798,7 +757,7 @@ function showStatus(){const part=(k,lab)=>status[k]==="live"?`${lab}: live`:stat
   if(rs.status==="fulfilled")S=rs.value;if(rm.status==="fulfilled")M=rm.value;
   for(const p of [...S,...M])p.nb=kmOutside(p.la,p.lo);crossRef(S,M);crossRef(M,S);
   ALL=[...S,...M];byId=Object.fromEntries(ALL.map(p=>[p.id,p]));
-  const sel=st.sel;st.sel=null;buildMarkers();setYears();syncY();if(sel&&byId[sel]&&det.classList.contains("on"))select(sel,false)}
+  const sel=st.sel;st.sel=null;buildMarkers();render();if(sel&&byId[sel]&&det.classList.contains("on"))select(sel,false)}
  /* Fetching the saved copy picks up the latest daily refresh even if the browser cached an older page. */
  if(ra.status==="fulfilled"&&Array.isArray(ra.value)&&ra.value.length){A=ra.value.map(toArc);fillArcFilters();renderArc()}
  if(rn.status==="fulfilled"&&rn.value&&rn.value.short){SNAP_DATE=rn.value.short;SNAP_UPDATED=rn.value.updated||""}
