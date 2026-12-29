@@ -555,5 +555,20 @@
     "url": "https://transbordernews.in.th/home/?p=48771"
    }
   ]
+ },
+ {
+  "type": "News",
+  "org": "Chiang Rai Times",
+  "date": "2026-12-29",
+  "title": "Anutin Hands China Report on Chiang Rai River Pollution",
+  "url": "https://www.chiangraitimes.com/environment/china-chiang-rai-river-pollution/",
+  "note": "Takes the dispute to the top level: Thailand's prime minister gave China's premier a file on 33 mines in the Kok and Sai basins and proposed joint water testing inside Myanmar, in a region where rare earth demand has driven unregulated pits.",
+  "added": "2026-12-29",
+  "links": [
+   {
+    "label": "The Nation's report (28 Dec 2026)",
+    "url": "https://www.nationthailand.com/news/asean/40075174"
+   }
+  ]
  }
 ]
