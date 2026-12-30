@@ -2,10 +2,12 @@
 """Build index.html from src/template.html and the saved data copies.
 
 Usage:  python3 build.py           # writes index.html
+        python3 build.py --release # also sets the dashboard version to today; only when promoting development to live
         python3 build.py --check   # exits 1 if index.html is out of date
 
 Inputs (all relative to the repository root):
   src/template.html               page markup, styles and script, with placeholders
+  src/version.txt                 the dashboard version (YYMMDD), changed only by --release
   src/data/sites_snapshot.json    saved copy of the Stimson + Myanmar Witness sites and the Myanmar outline
   src/data/archive_snapshot.json  saved copy of the manually collected archive (Articles and Reports section)
   src/data/snapshot.json          the date the saved copies were taken
@@ -28,14 +30,17 @@ def embed(text):
     return text.strip().replace("</", "<\\/")
 
 def today():
-    # "Dashboard version" in the header: the build date as YYMMDD, in the owner's time zone.
+    # Today as YYMMDD, in the owner's time zone.
     return datetime.datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%y%m%d")
 
-def built_version(html):
-    m = re.search(r"Dashboard version: (\d{6})", html)
-    return m.group(1) if m else today()
+def version():
+    # "Dashboard version" in the header: the date the dashboard itself last changed, not its content.
+    v = read("src/version.txt").strip()
+    if not re.fullmatch(r"\d{6}", v):
+        sys.exit(f"build.py: src/version.txt should hold a YYMMDD date, found {v!r}")
+    return v
 
-def build(version):
+def build():
     t = read("src/template.html")
     snap = json.loads(read("src/data/snapshot.json"))
     parts = {
@@ -43,7 +48,7 @@ def build(version):
         "/*ARCHIVE*/null": embed(read("src/data/archive_snapshot.json")),
         "/*REPORTS*/null": embed(read("reports.json")),
         "/*CHANGES*/null": embed(read("changes.json")),
-        "{{VERSION}}": version,
+        "{{VERSION}}": version(),
         "{{SNAPSHOT_DATE}}": snap["short"],
         "{{SNAPSHOT_UPDATED}}": snap.get("updated", ""),
     }
@@ -56,11 +61,11 @@ def build(version):
 if __name__ == "__main__":
     target = ROOT / "index.html"
     if "--check" in sys.argv:
-        # Compare using the built file's own version date, so a file built on an earlier day still counts as current.
-        old = target.read_text(encoding="utf-8") if target.exists() else ""
-        same = old == build(built_version(old))
+        same = target.exists() and target.read_text(encoding="utf-8") == build()
         print("index.html is up to date" if same else "index.html is OUT OF DATE: run python3 build.py")
         sys.exit(0 if same else 1)
-    out = build(today())
+    if "--release" in sys.argv:
+        (SRC / "version.txt").write_text(today() + "\n", encoding="utf-8")
+    out = build()
     target.write_text(out, encoding="utf-8")
     print(f"wrote index.html ({len(out):,} bytes)")
