@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-21T17:39:40Z",
+ "updated": "2026-12-30T23:09:12Z",
  "note": "Public social media posts about rare earth mining in Burma, found by Claude (first sweep, 15 Dec 2026). Summaries and translations are Claude's own; excerpts are kept short. Posts are leads, not verified facts.",
- "leads_updated": "2026-12-18T23:45:00Z",
+ "leads_updated": "2026-12-30T23:09:12Z",
  "leads": [
   {
    "title": "Who runs Pangwa's mines",
@@ -29,7 +29,7 @@
   },
   {
    "title": "Eastern Shan: expansion, pollution, forced labour",
-   "text": "New Chinese-run mines in Wa and NDAA areas, Kok and Sai river contamination, alleged forced labour of people from scam compounds, and a Wa mining-oversight upgrade as Myanmar rejects Thailand's call for a halt.",
+   "text": "New Chinese-run mines in Wa and NDAA areas, Kok and Sai river contamination, alleged forced labour of people from scam compounds, a Wa mining-oversight upgrade as Myanmar rejects Thailand's call for a halt, and a junta-aligned border guard force said to be rafting ore into NDAA territory at night.",
    "posts": [
     "P020",
     "P021",
@@ -37,8 +37,10 @@
     "P023",
     "P028",
     "P025",
-    "P038"
-   ]
+    "P038",
+    "P066"
+   ],
+   "caveat": "The rafting claim rests on unnamed local sources."
   },
   {
    "title": "Conditions in KIA-held Pangwa",
@@ -53,13 +55,15 @@
     "P046",
     "P050",
     "P052",
-    "P058"
+    "P058",
+    "P068",
+    "P069"
    ],
    "caveat": "Most clips have no stated location beyond \"Pangwa\"; the new site is a likely, unconfirmed match for a ridge clearing about 5 km NNE of Pangwa town on Sentinel-2 imagery."
   },
   {
    "title": "Stopped or running?",
-   "text": "Claims of a full Kachin stoppage and an end-2025 mining ban conflict with posts describing mining resuming, and with 2026 clips of leach sites processing ore, new tunnels and fresh prospecting.",
+   "text": "Claims of a full Kachin stoppage and an end-2025 mining ban conflict with posts describing mining resuming, with 2026 clips of leach sites processing ore, new tunnels and fresh prospecting, and with a December 2026 report that a halted Chipwi project is being restarted against villagers' wishes.",
    "posts": [
     "P019",
     "P012",
@@ -68,18 +72,20 @@
     "P055",
     "P056",
     "P061",
-    "P060"
+    "P060",
+    "P067"
    ],
-   "caveat": "Neither claim is verified."
+   "caveat": "None of these claims is verified."
   },
   {
    "title": "Northern Shan: TNLA and KIA bring in Chinese miners",
-   "text": "Residents say the TNLA and Chinese officials are planning an ore refinery near Muse while another runs in Namkham, and that Chinese bosses have moved to a KIA-held site whose run-off threatens about 700 acres of paddy.",
+   "text": "Residents say the TNLA and Chinese officials are planning an ore refinery near Muse while another runs in Namkham, that Chinese-speaking crews have drilled more than 75 test holes in three Namkham villages, and that Chinese bosses have moved to a KIA-held site whose run-off threatens about 700 acres of paddy.",
    "posts": [
     "P039",
-    "P040"
+    "P040",
+    "P065"
    ],
-   "caveat": "Unnamed local sources."
+   "caveat": "Unnamed local sources; no one has been confirmed as behind the test drilling."
   }
  ],
  "themes": {
@@ -1426,6 +1432,111 @@
    "excerpt_en": "#NorthernBurma #RareEarthOreProcessing",
    "url": "https://www.douyin.com/video/7719896172589409999",
    "caveat": "Location not stated beyond northern Burma. No captions beyond the title; summary based on frames."
+  },
+  {
+   "platform": "Facebook",
+   "lang": "my",
+   "added": "2026-12-30",
+   "checked": "2026-12-30",
+   "id": "P065",
+   "account": "Voice of Myanmar",
+   "kind": "News outlet",
+   "date": "2026-11-28",
+   "themes": [
+    "ops",
+    "firsthand",
+    "gov",
+    "env"
+   ],
+   "area": "",
+   "summary": "Voice of Myanmar reports test drilling for rare earths in tea gardens at three villages in Namkham township, citing residents and a Ta'ang environmental monitoring group. The group says Chinese-speaking crews have been driving iron pipes into the ground since about May 2026, leaving at least 16 holes at Man Sat, 20 at Man Pu and more than 40 at Man Pan. The holes are about 4 inches wide and 1 to 30 feet deep, unfilled and unfenced, and mostly near the villages' springs. A resident says Chinese teams have also tested hills in Hsenwi and Lashio townships but did not go on to mine there. Who is behind the drilling is not known.",
+   "excerpt": "တရုတ်တွေ မြေယူ စမ်းသပ်မှုပြုလုပ်နေတာ ကြာပြီ",
+   "excerpt_en": "The Chinese have been taking soil and testing it for a long time",
+   "url": "https://www.facebook.com/VoiceofMyanmarNews/posts/pfbid02PUt64T2BfBXf8H2YcabjSNjRh15ggiPRmDzuhMtqdKLDKCrdxwL5SWWkUGcR2dNol",
+   "caveat": "Residents are unnamed, and the outlet says it could not confirm the project's scale, operator or plans."
+  },
+  {
+   "platform": "Facebook",
+   "lang": "my",
+   "added": "2026-12-30",
+   "checked": "2026-12-30",
+   "id": "P066",
+   "account": "The One",
+   "kind": "News outlet",
+   "date": "2026-12-11",
+   "themes": [
+    "ops",
+    "gov",
+    "supply",
+    "firsthand"
+   ],
+   "area": "mongyawng",
+   "summary": "Residents of the Mong Yu area in Mong Yawng township say the junta's Border Guard Force 1008 and Chinese businesspeople are jointly digging for gold and rare earths on a large scale, under the protection of the force's commander. Sources say the ore is rafted across the Nam Lwe at night into Special Region 4, held by the NDAA (Mong La group). Residents also say Burmese workers are paid irregularly, get no overtime and are exploited.",
+   "excerpt": "သတ္တုများကို ညဘက်တွင် ဖောင်များဖြင့် နမ့်လွေမြစ်ကို ဖြတ်ကာ",
+   "excerpt_en": "[Carrying] the minerals across the Nam Lwe River on rafts at night",
+   "url": "https://www.facebook.com/Theone24hour/posts/pfbid02RRUdjQ9pokK7bBtXMJVPPKHeTz417j3sLLmiCL4reVGTrP9uQDox1CeE6SVzGwJjl",
+   "caveat": "Unnamed local sources, credited to MeKong News, whose original report was not seen. The claims are not independently confirmed."
+  },
+  {
+   "platform": "Facebook",
+   "lang": "my",
+   "added": "2026-12-30",
+   "checked": "2026-12-30",
+   "id": "P067",
+   "account": "မြစ်ဆုံသတင်း (Myitsone News)",
+   "kind": "News outlet (Kachin State)",
+   "date": "2026-12-23",
+   "themes": [
+    "ops",
+    "gov",
+    "env"
+   ],
+   "area": "chipwi",
+   "summary": "Residents of a village in Chipwi township (ဂျိတ်လွယ်, roughly \"Gyit Lwe\") fear that a rare earth project halted by their objections is being restarted. The page says some local authorities are trying to reopen it. On-screen text says test digging resumed after a five-month pause, in partnership with a Chinese operator, and that only 3 of 36 households agree. Residents fear for their farmland and say they will keep opposing it.",
+   "excerpt": "အိမ်ခြေ ၃၆ အိမ်မှာ ၃ အိမ်ပဲ သဘောတူတယ်",
+   "excerpt_en": "Only 3 of 36 households agree",
+   "url": "https://www.facebook.com/reel/2386316582219167/",
+   "caveat": "Unnamed residents, and it is not clear who runs the page. Summary based on the caption, the page's matching text post and on-screen text in sampled frames; the audio was not checked. Some images look like stock or AI-made illustrations. The village has not been located on a map."
+  },
+  {
+   "platform": "Facebook",
+   "lang": "my",
+   "added": "2026-12-30",
+   "checked": "2026-12-30",
+   "id": "P068",
+   "account": "LIFE LOG",
+   "kind": "Individual (video)",
+   "date": "2026-12-27",
+   "themes": [
+    "ops",
+    "firsthand"
+   ],
+   "area": "pangwa",
+   "summary": "An 81-second clip captioned as rare earth from Pangwa, for people who have never seen it. It shows wet, pinkish-beige material settling and cracking in large cloth-lined wooden frames under a tarpaulin roof, with a pipe feeding one frame, stacks of filled sacks in the same kind of shed, and a hand stirring the thick paste.",
+   "excerpt": "ပန်ဝါက မြေရှားသတ္တု မမြင်ဖူးတဲ့သူတွေတွက်",
+   "excerpt_en": "Rare earth from Pangwa, for those who have never seen it",
+   "url": "https://www.facebook.com/groups/cnninternationall/posts/1972336437171780/",
+   "caveat": "Posted in a public group that uses CNN's name but is not evidently CNN's. The location rests on the caption, the filming date is unknown and the clip may be a repost. Summary based on frames."
+  },
+  {
+   "platform": "Facebook",
+   "lang": "my",
+   "added": "2026-12-30",
+   "checked": "2026-12-30",
+   "id": "P069",
+   "account": "PC Reaction",
+   "kind": "Repost page (video)",
+   "date": "2026-12-29",
+   "themes": [
+    "ops",
+    "env"
+   ],
+   "area": "pangwa",
+   "summary": "A 68-second clip captioned as the big green ponds of a Pangwa rare earth site. It shows plastic-lined ponds of green-blue water edged with sandbags, dozens of pipes running down to them, and a freshly cut bare slope beside forest. The caption says people worry about the damage to the environment.",
+   "excerpt": "ပန်ဝါ မြေရှားလုပ်ကွက် ကန်စိမ်းကြီးတွေ",
+   "excerpt_en": "The big green ponds of the Pangwa rare earth site",
+   "url": "https://www.facebook.com/reel/1510448967944501/",
+   "caveat": "Reposted from TikTok; the original was not checked. The date is the repost's, the filming date is unknown and the location rests on the caption. Summary based on frames; the audio was not checked."
   }
  ]
 }
