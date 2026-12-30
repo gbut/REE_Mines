@@ -570,5 +570,23 @@
     "url": "https://www.nationthailand.com/news/asean/40075174"
    }
   ]
+ },
+ {
+  "type": "News",
+  "org": "Reuters via DVB",
+  "date": "2026-12-30",
+  "title": "Thailand hands Myanmar report on 33 sites tied to river pollution",
+  "url": "https://english.dvb.no/thailand-hands-myanmar-report-on-33-sites-tied-to-river-pollution/",
+  "note": "Thailand's prime minister put the same 33-site list directly to Min Aung Hlaing and proposed suspending suspect mines; the talks also covered joint monitoring, including six testing sites inside Myanmar.",
+  "added": "2026-12-30"
+ },
+ {
+  "type": "Analysis",
+  "org": "The Frontier Manipur",
+  "date": "2026-12-30",
+  "title": "Myanmar’s Rare Earths: Where Indian, American and Myanmar Interests Could Converge",
+  "url": "https://thefrontiermanipur.com/myanmars-rare-earths-where-indian-american-and-myanmar-interests-could-converge/",
+  "note": "An opinion piece by engineer James Shwe arguing that any Indian or US interest in Kachin rare earths should rest on local consent, open contracts and funded land rehabilitation, with India building its own processing.",
+  "added": "2026-12-30"
  }
 ]
